@@ -529,10 +529,10 @@ body.nresing .watch { transition: none; }
 .axw.noy > .fig { margin-left: 0; }
 .axsel { display: flex; align-items: center; justify-content: center; min-width: 0; }
 .axsel.ax-y { grid-column: 1; grid-row: 1; width: 34px; overflow: visible; }
-.axsel.ax-x { grid-column: 2; grid-row: 2; margin-top: -6px; }
+.axsel.ax-x { grid-column: 2; grid-row: 2; }
 .axsel select { appearance: none; -webkit-appearance: none; border: 1px dashed var(--line2); border-radius: 8px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center; color: var(--ink); font: 600 13px/1 inherit; height: 28px; padding: 0 24px 0 10px; cursor: pointer; max-width: 260px; white-space: nowrap; }
 .axsel select:hover, .axsel select:focus-visible { border-style: solid; border-color: var(--ink); outline: none; }
-.axsel.ax-y select { transform: rotate(-90deg); flex: none; }
+.axsel.ax-y select { transform: rotate(-90deg); flex: none; position: relative; z-index: 2; }
 .vpanel { margin-top: 12px; }
 .vhint { margin: 10px 0 0; }
 .obt { font-size: 16px; font-weight: 700; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
@@ -915,6 +915,72 @@ span.opk.off { color: var(--mut); font-size: 12.5px; }
 .eg .et { display: block; width: 112px; height: 26px; font-size: 12px; border: 1px solid var(--line2); border-radius: 6px; background: var(--bg); color: var(--ink); }
 .epanel { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
 
+/* 실행 대기 단계 */
+.vcard.wait .thumb, .thumb.wait { filter: saturate(.45) brightness(.8); }
+.vcard.wait:hover .thumb, .thumb.wait:hover { filter: none; }
+.waitrun { padding: 56px 20px; text-align: center; }
+.waitrun p { margin: 0 0 8px; }
+.waitrun .btn { margin-top: 12px; }
+
+/* 색 막대(등고선 · 곡면 등) 설정 */
+.cbk { cursor: pointer; outline: none; }
+.cbhit { fill: transparent; stroke: transparent; }
+.cbk:hover .cbhit, .cbk:focus-visible .cbhit { fill: color-mix(in srgb, var(--c1) 8%, transparent); stroke: var(--c1); stroke-dasharray: 4 3; }
+.cbdlg { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 14px 18px; }
+.cbdlg > .hint, .cbdlg > .zfoot, .cbdlg > .err { grid-column: 1 / -1; margin: 0; }
+.cbdlg h4 { margin: 12px 0 6px; font-size: 13px; color: var(--mut); } .cbdlg h4:first-child { margin-top: 0; }
+.cbth { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cbth label { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; font-size: 12px; cursor: pointer; }
+.cbth label:has(input:checked) { border-color: var(--c1); box-shadow: inset 0 0 0 1px var(--c1); }
+.cbth label:has(input:focus-visible) { outline: 2px solid var(--c1); outline-offset: 1px; }
+.cbth input { position: absolute; opacity: 0; pointer-events: none; }
+.cbth i { display: block; height: 14px; border-radius: 4px; }
+.cbchk { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 8px; font-size: 13px; } .cbchk label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.cbchk input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
+.cbpv { border: 1px solid var(--line); border-radius: 10px; padding: 8px; align-self: start; position: sticky; top: 0; } .cbpv svg { display: block; width: 100%; height: 300px; }
+.cbdlg [hidden] { display: none !important; }
+@media (max-width: 640px) { .cbdlg { grid-template-columns: minmax(0, 1fr); } .cbpv { order: -1; position: static; } .cbpv svg { height: 180px; } }
+
+/* ---------- 저장한 분석 결과 (의사결정 > 분석 기록) ---------- */
+.recs, .recl { list-style: none; margin: 0; padding: 0; }
+.ritem { position: relative; display: flex; align-items: center; gap: 2px; border-radius: 6px; }
+.ritem .rnm { flex: 1; min-width: 0; text-align: left; cursor: pointer; user-select: none; }
+.rb { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; padding: 0; }
+.rb .ico { width: 16px; height: 16px; }
+.rb:hover, .rb:focus-visible { background: rgba(128,128,128,.25); }
+.ritem [hidden] { display: none !important; }
+.rin { flex: 1; min-width: 0; font: inherit; padding: 4px 8px; border: 1px solid var(--c1); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.ritem.drag { opacity: .75; outline: 2px solid #3ea6ff; outline-offset: -2px; }
+body.recdrag, body.recdrag * { cursor: grabbing !important; user-select: none; }
+.pnav .recs { margin: 0 0 4px 20px; border-left: 1px solid #444; padding-left: 4px; }
+.pnav .ritem button::before { display: none; }
+.pnav .ritem .rnm { padding: 5px 8px; font-size: 12.5px; }
+.pnav .ritem .rtt { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pnav .ritem .rb { display: inline-flex; width: 24px; height: 24px; padding: 0; opacity: 0; border-radius: 50%; }
+.pnav .ritem:hover .rb, .pnav .ritem .rb:focus-visible, .pnav .ritem.on .rb { opacity: 1; }
+.pnav .ritem .rb .ico { width: 14px; height: 14px; }
+.pnav .ritem.on { background: #3d3d3d; }
+.pnav .ritem.on .rnm { color: #fff; font-weight: 500; }
+.pnav .rin { margin: 2px 0; font-size: 12.5px; background: #0f0f0f; color: #fff; }
+.recl { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.recl .ritem { padding: 6px 10px; border-radius: 0; background: var(--paper); }
+.recl .ritem + .ritem { border-top: 1px solid var(--line); }
+.recl .ritem:hover { background: rgba(128,128,128,.08); }
+.recl .rnm { border: 0; background: none; color: inherit; font: inherit; padding: 4px 6px; }
+.recl .rtt { display: block; font-weight: 600; }
+.recl .rnm small { display: block; color: var(--mut); overflow-wrap: anywhere; }
+.recl .rin { margin: 8px 6px; }
+.rgrip { flex: none; color: var(--mut); cursor: grab; touch-action: none; padding: 8px 6px; font-size: 18px; line-height: 1; }
+.rvh { flex-wrap: wrap; gap: 6px 8px; margin: 0 0 22px; padding: 0 0 10px; border-radius: 0; border-bottom: 2px solid var(--line2); }
+.rvh .rvt { margin: 0 0 0 4px; font-size: 18px; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+.rvh p { flex-basis: 100%; margin: 0; color: var(--mut); font-size: 13px; }
+.rview .rsv { display: inline-block; font-weight: 600; color: var(--ink); }
+.rview .fld { cursor: default; }
+.rview .chip span { display: inline-flex; align-items: center; border: 1px solid var(--line2); }
+.rview .axsel.ax-y .rsv { transform: rotate(-90deg); white-space: nowrap; flex: none; font-size: 13px; }
+.rview .axsel.ax-x .rsv { font-size: 13px; }
+.rview .fig svg [data-tip] { cursor: default; }
+
 </style>
 <meta name="theme-color" content="#0f0f0f">
 <script>try{var t=JSON.parse(localStorage.getItem("statlab.theme")||"null");if(t&&t.mode){document.documentElement.dataset.theme=t.mode==="white"?"light":t.mode==="black"?"dark":(t.bg&&parseInt(t.bg.slice(1,3),16)+parseInt(t.bg.slice(3,5),16)+parseInt(t.bg.slice(5,7),16)<300?"dark":"light");}}catch(e){}</script>
@@ -1073,13 +1139,26 @@ const D = (() => {
     return { name: '용량 반응', note: '두 약물의 용량별 반응(%)을 흉내 낸 가상 실험 54건 (EC50 A = 1, B = 4)', cols: [C_('약물', 'cat'), C_('용량', 'num'), C_('반응', 'num')], rows };
   }
 
+  /* 시계열 연습용: 하루(24시점) 주기의 부하 → 온도는 부하를 늦게 따라가고, 최근 온도가 높게 이어지면 '주의' */
+  function sensor() {
+    const g = gen(61), rows = []; let ar = 0, temp = 60, vib = 2; const hist = [];
+    for (let t = 1; t <= 300; t++) {
+      ar = .7 * ar + g.n(0, 2.2); const load = 50 + 14 * Math.sin(2 * Math.PI * t / 24) + ar;
+      temp = .75 * temp + .25 * (28 + .65 * load) + g.n(0, .5); vib = .6 * vib + .4 * (1 + .02 * load) + g.n(0, .08); hist.push(temp);
+      const m = hist.slice(-4).reduce((a, b) => a + b, 0) / Math.min(4, hist.length);
+      rows.push({ 시점: t, 부하: rd(load, 1), 온도: rd(temp, 2), 진동: rd(vib, 3), 상태: m + g.n(0, .4) > 62.5 ? '주의' : '정상' });
+    }
+    return { name: '설비 센서', note: '시드 고정 난수로 만든 가상 설비 센서 시계열 300시점 (24시점 주기, RNN · LSTM 연습용)', cols: [C_('시점', 'num'), C_('부하', 'num'), C_('온도', 'num'), C_('진동', 'num'), C_('상태', 'cat')], rows };
+  }
+
   const SAMPLES = {
     students: { name: '학생 성적', title: '학생 성적 (n=120)', col: '#0b57d0', make: students },
     marketing: { name: 'A/B 마케팅', title: 'A/B 마케팅 · 설문 · 리뷰 (n=200)', col: '#c5221f', make: marketing },
     flowers: { name: '꽃 측정', title: '꽃 측정 (n=150)', col: '#137333', make: flowers },
     process: { name: '공정 품질', title: '공정 품질 · 신뢰성 (n=100)', col: '#b45309', make: process },
     mixture: { name: '혼합물 배합', title: '혼합물 배합 실험 (n=36)', col: '#6d28d9', make: mixture },
-    dose: { name: '용량 반응', title: '용량 반응 실험 (n=54)', col: '#0e7490', make: dose }
+    dose: { name: '용량 반응', title: '용량 반응 실험 (n=54)', col: '#0e7490', make: dose },
+    sensor: { name: '설비 센서', title: '설비 센서 시계열 (n=300)', col: '#374151', make: sensor }
   };
 
   const NA = /^(|na|n\/a|nan|null|none|-|\.)$/i;
@@ -1098,7 +1177,7 @@ const D = (() => {
   function fromTable(table, name = '데이터', types = null) {
     const data = table.map(r => r.map(c => c === null || c === undefined ? '' : String(c))).filter(r => r.some(c => c.trim() !== ''));
     if (data.length < 2) throw new Error('첫 행의 변수 이름과 1행 이상의 데이터가 필요합니다');
-    const w = Math.max(...data.map(r => r.length)), seen = {};
+    const w = data.reduce((m, r) => Math.max(m, r.length), 0), seen = {};
     const head = Array.from({ length: w }, (_, i) => { let n = (data[0][i] || '').trim() || 'V' + (i + 1); if (seen[n]) n += '_' + (++seen[n]); else seen[n] = 1; return n; });
     const body = data.slice(1);
     const raw = head.map((h, j) => body.map(r => { const v = (r[j] ?? '').trim(); return NA.test(v) ? null : v; }));
@@ -1714,7 +1793,7 @@ const ML = (() => {
       atRisk -= d + c;
     }
     const med = (tab.find(r => r.S <= .5) || {}).t;
-    return { steps, cens, tab, median: med, events: e.filter(Boolean).length, n: t.length, tmax: Math.max(...t) };
+    return { steps, cens, tab, median: med, events: e.filter(Boolean).length, n: t.length, tmax: t.reduce((a, b) => Math.max(a, b), -Infinity) };
   }
   function logrank(groups) {
     const all = []; groups.forEach((g, gi) => g.t.forEach((t, i) => all.push([t, g.e[i], gi])));
@@ -1808,6 +1887,15 @@ const C = (() => {
     const t = esc(trunc(s, k.ang ? 14 : n)), st = k.fs !== 12.5 ? ` style="font-size:${k.fs}px"` : '', y = H - A.m.b + 6 + k.fs;
     return k.ang ? `<text x="${r1(x)}" y="${r1(y)}" text-anchor="end" transform="rotate(${-k.ang} ${r1(x)} ${r1(y - k.fs * .35)})" class="tk"${st}><title>${esc(s)}</title>${t}</text>` : `<text x="${r1(x)}" y="${r1(y)}" text-anchor="middle" class="tk"${st}><title>${esc(s)}</title>${t}</text>`;
   }
+  /* 축 설정 클릭 영역: 눈금 글자가 있는 띠만 잡아 축 이름 · 축 이름 선택 상자와 겹치지 않게 함 (모든 그래프 공통) */
+  function axHitX(m, W, H, fs, xl, ang, tip) {
+    const room = m.b - 3 - (xl ? 24 : 7), h = Math.max(12, ang ? room : Math.min(room, fs + 10));
+    return `<rect class="axhit" data-ax="x" x="${m.l}" y="${r1(H - m.b + 3)}" width="${Math.max(1, W - m.l - m.r)}" height="${r1(h)}" rx="4"><title>${tip}</title></rect>`;
+  }
+  function axHitY(m, H) {
+    const x = Math.max(0, Math.min(23, m.l - 18));
+    return `<rect class="axhit" data-ax="y" x="${x}" y="${m.t}" width="${Math.max(10, m.l - 2 - x)}" height="${Math.max(1, H - m.t - m.b)}" rx="4"><title>Y축 설정 (클릭)</title></rect>`;
+  }
   function axes(W, H, xd, yd, o = {}) {
     const ck = o.catX ? catAxis(o) : null;
     const m = { l: o.ml ?? (o.compact ? 38 : o.yl ? 62 : 50), r: o.mr ?? 16, t: o.mt ?? (o.compact ? 8 : 14), b: ck ? Math.max(o.mb ?? 0, ck.mb) : (o.mb ?? (o.compact ? 24 : o.xl ? 50 : 30)) };
@@ -1828,9 +1916,9 @@ const C = (() => {
     /* 축 클릭 영역 + 현재 축 정보 기록 */
     if (AX.key && !o.compact) {
       const stp = t => t.length > 1 ? +(t[1] - t[0]).toPrecision(6) : NaN;
-      if (!o.noX) { AX.info[AX.key + '|x'] = { ...(AX.info[AX.key + '|x'] || {}), lo: xs.lo, hi: xs.hi, step: stp(xs.t) }; g += `<rect class="axhit" data-ax="x" x="${m.l}" y="${H - m.b + 2}" width="${Math.max(1, W - m.l - m.r)}" height="${Math.max(10, m.b - 2)}" rx="4"><title>X축 설정 (클릭)</title></rect>`; }
-      else if (ck) { AX.info[AX.key + '|x'] = { cat: true, n: Array.isArray(o.catX) ? o.catX.length : 0 }; g += `<rect class="axhit" data-ax="x" x="${m.l}" y="${H - m.b + 2}" width="${Math.max(1, W - m.l - m.r)}" height="${Math.max(10, m.b - 2)}" rx="4"><title>X축 글자 설정 (클릭)</title></rect>`; }
-      if (!o.noY) { AX.info[AX.key + '|y'] = { ...(AX.info[AX.key + '|y'] || {}), lo: ys.lo, hi: ys.hi, step: stp(ys.t) }; g += `<rect class="axhit" data-ax="y" x="0" y="${m.t}" width="${Math.max(10, m.l - 2)}" height="${Math.max(1, H - m.t - m.b)}" rx="4"><title>Y축 설정 (클릭)</title></rect>`; }
+      if (!o.noX) { AX.info[AX.key + '|x'] = { ...(AX.info[AX.key + '|x'] || {}), lo: xs.lo, hi: xs.hi, step: stp(xs.t) }; g += axHitX(m, W, H, cx && cx.font ? +cx.font : 12.5, o.xl, 0, 'X축 설정 (클릭)'); }
+      else if (ck) { AX.info[AX.key + '|x'] = { cat: true, n: Array.isArray(o.catX) ? o.catX.length : 0 }; g += axHitX(m, W, H, ck.fs, o.xl, ck.ang, 'X축 글자 설정 (클릭)'); }
+      if (!o.noY) { AX.info[AX.key + '|y'] = { ...(AX.info[AX.key + '|y'] || {}), lo: ys.lo, hi: ys.hi, step: stp(ys.t) }; g += axHitY(m, H); }
       AX.plot = { l: m.l, t: m.t, r: W - m.r, b: H - m.b, W, H };
       AX.custom = !!((cx && (isFinite(cx.min) || isFinite(cx.max))) || (cy && (isFinite(cy.min) || isFinite(cy.max))));
       AX.clipX = !!(cx && (isFinite(cx.min) || isFinite(cx.max))); AX.clipY = !!(cy && (isFinite(cy.min) || isFinite(cy.max)));
@@ -2228,7 +2316,7 @@ const C = (() => {
     return g;
   }
 
-  return { AX, fmtWith, legendTR, lgOf, catAxis, catLabel, marker, SHAPES, esc, PAL, HL, fmt, trunc, axes, empty, hist, box, scatter, lines, bars, qq, heat, dist, forest, network, miniDots, miniBell, miniGrid, miniP };
+  return { AX, fmtWith, legendTR, lgOf, axHitX, catAxis, catLabel, marker, SHAPES, esc, PAL, HL, fmt, trunc, axes, empty, hist, box, scatter, lines, bars, qq, heat, dist, forest, network, miniDots, miniBell, miniGrid, miniP };
 })();
 
 </script>
@@ -2242,11 +2330,49 @@ Object.assign(C, (() => {
   /* 차가움-따뜻함 색상 척도 0..1 */
   const STOPS = [[59, 76, 192], [124, 159, 249], [221, 221, 221], [244, 154, 123], [180, 4, 38]];
   function cw(t) { t = Math.max(0, Math.min(1, isFinite(t) ? t : .5)) * (STOPS.length - 1); const i = Math.min(STOPS.length - 2, Math.floor(t)), f = t - i, a = STOPS[i], b = STOPS[i + 1]; return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`; }
-  function colorBar(x, y, h, lo, hi, label) {
-    let g = `<defs><linearGradient id="cb${Math.round(x)}" x1="0" y1="1" x2="0" y2="0">${STOPS.map((s, i) => `<stop offset="${i / (STOPS.length - 1)}" stop-color="rgb(${s.join(',')})"/>`).join('')}</linearGradient></defs>`;
-    g += `<rect x="${x}" y="${y}" width="12" height="${h}" rx="3" fill="url(#cb${Math.round(x)})"/><text x="${x + 17}" y="${y + 9}" class="tk">${fmt(hi)}</text><text x="${x + 17}" y="${y + h}" class="tk">${fmt(lo)}</text>`;
-    if (label) g += `<text x="${x + 6}" y="${y - 8}" text-anchor="middle" class="tk lg">${esc(trunc(label, 8))}</text>`;
-    return g;
+  /* ---------- 색 막대: 값 범위 · 구간(bin) · 색 유형을 사용자가 바꿀 수 있음 (클릭 → colorbar.js 설정 창, 설정은 AX.cfg[key|cb]) ---------- */
+  const THEMES = {
+    cw: ['파랑 – 회색 – 빨강 (기본)', STOPS], br: ['파랑 – 회색 – 빨강 (선명)', [[40, 60, 255], [190, 190, 190], [255, 10, 10]]],
+    jet: ['무지개', [[0, 0, 143], [0, 90, 255], [0, 220, 220], [120, 255, 120], [255, 230, 0], [255, 100, 0], [150, 0, 0]]],
+    gyr: ['초록 – 노랑 – 빨강', [[26, 152, 80], [166, 217, 106], [255, 240, 150], [253, 174, 97], [215, 48, 39]]],
+    viridis: ['보라 – 초록 – 노랑 (Viridis)', [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]]],
+    plasma: ['남색 – 분홍 – 노랑 (Plasma)', [[13, 8, 135], [126, 3, 168], [204, 71, 120], [248, 149, 64], [240, 249, 33]]],
+    blues: ['흰색 → 파랑', [[240, 246, 255], [107, 174, 214], [8, 48, 107]]], reds: ['흰색 → 빨강', [[255, 244, 238], [251, 106, 74], [103, 0, 13]]], gray: ['흰색 → 검정', [[245, 245, 245], [130, 130, 130], [25, 25, 25]]]
+  };
+  const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const cbStops = c => { const s = c.theme === 'custom' && c.cols ? c.cols.map(hexRgb) : (THEMES[c.theme] || THEMES.cw)[1]; return c.rev ? s.slice().reverse() : s; };
+  const ramp = (st, t) => { t = Math.max(0, Math.min(1, isFinite(t) ? t : .5)) * (st.length - 1); const i = Math.min(st.length - 2, Math.floor(t)), f = t - i; return `rgb(${st[i].map((v, k) => Math.round(v + (st[i + 1][k] - v) * f)).join(',')})`; };
+  /* zl·zh = 데이터 범위, d = { L 기본 구간 수, mode 'step'|'grad', label 제목, line 등고선 여부 }, cfg0 = 미리보기용 설정 */
+  function cbar(zl, zh, d = {}, cfg0) {
+    const AX = C.AX, c = cfg0 || (AX.key && AX.cfg[AX.key + '|cb']) || {};
+    let lo = isFinite(c.min) ? c.min : zl, hi = isFinite(c.max) ? c.max : zh, E;
+    if (!(hi > lo)) { lo = zl; hi = zh; }
+    if (c.edges && c.edges.length > 1) E = c.edges.slice();
+    else if (c.step > 0 && (hi - lo) / c.step <= 60) {
+      const a = isFinite(c.min) ? lo : Math.floor(lo / c.step + 1e-9) * c.step, b = isFinite(c.max) ? hi : Math.ceil(hi / c.step - 1e-9) * c.step; E = [];
+      for (let k = 0; k <= 62 && a + k * c.step < b - c.step * 1e-6; k++) E.push(+(a + k * c.step).toPrecision(12)); E.push(+b.toPrecision(12));
+    } else { const n = c.nbin > 0 ? Math.min(60, Math.round(c.nbin)) : d.L || 8; E = [...Array(n + 1)].map((_, k) => lo + (hi - lo) * k / n); }
+    lo = E[0]; hi = E[E.length - 1];
+    const n = E.length - 1, mode = c.mode || (c.edges || c.step > 0 || c.nbin > 0 ? 'step' : d.mode || 'step'), st = cbStops(c);
+    const binCol = k => ramp(st, n > 1 ? k / (n - 1) : .5);
+    const col = z => { if (mode === 'grad') return ramp(st, (z - lo) / (hi - lo)); if (!isFinite(z)) return ramp(st, .5); let k = 0; while (k < n - 1 && z >= E[k + 1]) k++; return binCol(k); };
+    const title = c.title || d.label || '', fs = c.font > 0 ? +c.font : 12.5, f = c.fmt ? fmtWith(c) : fmt;
+    const tk = mode === 'step' ? E : [0, .25, .5, .75, 1].map(q => lo + (hi - lo) * q), lw = Math.max(...tk.map(v => String(f(v)).length)) * 7.2 * fs / 12.5, w = 12 + 6 + lw + 2;
+    if (!cfg0 && AX.key) AX.info[AX.key + '|cb'] = { zl, zh, lo, hi, n, edges: E, mode, label: d.label || '', L: d.L || 8, dmode: d.mode || 'step', line: !!d.line };
+    /* xr = 오른쪽 끝, y·h = 막대 위치와 높이 */
+    function draw(xr, y, h) {
+      const x = xr - w, up = zh > hi + (hi - lo) * 1e-9, dn = zl < lo - (hi - lo) * 1e-9, y1 = y + (up ? 9 : 0), y2 = y + h - (dn ? 9 : 0), Y = v => y2 - (v - lo) / (hi - lo) * (y2 - y1);
+      let g = '';
+      if (mode === 'step') for (let k = 0; k < n; k++) g += `<rect x="${r1(x)}" y="${r1(Y(E[k + 1]))}" width="12" height="${r1(Y(E[k]) - Y(E[k + 1]) + .4)}" fill="${binCol(k)}"/>`;
+      else for (let k = 0; k < 48; k++) g += `<rect x="${r1(x)}" y="${r1(y2 - (k + 1) / 48 * (y2 - y1))}" width="12" height="${r1((y2 - y1) / 48 + .5)}" fill="${ramp(st, k / 47)}"/>`;
+      if (up) g += `<path d="M${r1(x)} ${r1(y1)}h12l-6 -9z" fill="${ramp(st, n > 1 || mode === 'grad' ? 1 : .5)}"/>`;
+      if (dn) g += `<path d="M${r1(x)} ${r1(y2)}h12l-6 9z" fill="${ramp(st, n > 1 || mode === 'grad' ? 0 : .5)}"/>`;
+      let last = Infinity; const top = Y(hi);
+      tk.forEach((v, i) => { const q = Y(v); if (last - q < fs + 1 || (i < tk.length - 1 && q - top < fs + 1)) return; last = q; g += `<line x1="${r1(x + 12)}" x2="${r1(x + 15)}" y1="${r1(q)}" y2="${r1(q)}" stroke="var(--mut)"/><text x="${r1(x + 18)}" y="${r1(q + fs * .35)}" class="tk" style="font-size:${fs}px">${esc(f(v))}</text>`; });
+      if (title) g += `<text x="${r1(xr)}" y="${r1(y - 15)}" text-anchor="end" class="tk lg" style="font-size:${fs}px">${esc(trunc(title, 16))}</text>`;
+      return cfg0 ? g : `<g class="lgd cbk" role="button" tabindex="0" aria-label="색 범위 설정"><title>색 범위 · 색 유형 설정 (클릭)</title><rect class="cbhit" x="${r1(x - 5)}" y="${r1(y - 28)}" width="${r1(w + 9)}" height="${r1(h + 37)}" rx="5"/>${g}</g>`;
+    }
+    return { col, edges: E, w, draw, line: c.line !== false, mode, lo, hi };
   }
 
   function splom(W, H, o) {
@@ -2306,15 +2432,15 @@ Object.assign(C, (() => {
 
   function cells(W, H, o) {
     const k = o.cols.length, n = o.cols[0] ? o.cols[0].length : 0; if (!k || !n) return empty(W, H);
-    const top = 28, lw = o.labels ? Math.min(90, W * .18) : 0, cw_ = (W - lw - 70) / k, rh = (H - top - 4) / n;
+    const CB = cbar(-2.5, 2.5, { L: 10, mode: 'grad', label: 'z' }), top = 28, lw = o.labels ? Math.min(90, W * .18) : 0, cw_ = (W - lw - Math.max(70, CB.w + 18)) / k, rh = (H - top - 4) / n;
     const Z = o.cols.map(c => { const v = c.filter(isFinite), m = v.reduce((a, b) => a + b, 0) / v.length, s = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, v.length - 1)) || 1; return c.map(x => isFinite(x) ? (x - m) / s : NaN); });
     let g = '';
     o.names.forEach((nm, j) => { g += `<text x="${r1(lw + j * cw_ + cw_ / 2)}" y="18" text-anchor="middle" class="tk lg" font-weight="500">${esc(trunc(nm, Math.max(2, Math.floor(cw_ / 9))))}</text>`; });
     for (let q = 0; q < n; q++) {
-      for (let j = 0; j < k; j++) { const z = Z[j][q]; g += `<rect x="${r1(lw + j * cw_)}" y="${r1(top + q * rh)}" width="${r1(cw_ - (cw_ > 20 ? 1 : 0))}" height="${r1(Math.max(.6, rh - (rh > 5 ? 1 : 0)))}" fill="${isFinite(z) ? cw((z + 2.5) / 5) : 'var(--grid)'}"><title>${esc(o.names[j])}: ${isFinite(o.cols[j][q]) ? fmt(o.cols[j][q]) : '결측'}</title></rect>`; }
+      for (let j = 0; j < k; j++) { const z = Z[j][q]; g += `<rect x="${r1(lw + j * cw_)}" y="${r1(top + q * rh)}" width="${r1(cw_ - (cw_ > 20 ? 1 : 0))}" height="${r1(Math.max(.6, rh - (rh > 5 ? 1 : 0)))}" fill="${isFinite(z) ? CB.col(z) : 'var(--grid)'}"><title>${esc(o.names[j])}: ${isFinite(o.cols[j][q]) ? fmt(o.cols[j][q]) : '결측'}</title></rect>`; }
       if (o.labels && rh >= 11) g += `<text x="${lw - 6}" y="${r1(top + q * rh + rh / 2 + 4)}" text-anchor="end" class="tk" font-size="11">${esc(trunc(o.labels[q], 10))}</text>`;
     }
-    return g + colorBar(W - 50, top + 16, Math.min(160, H - top - 40), -2.5, 2.5, 'z');
+    return g + CB.draw(W - 6, top + 16, Math.min(160, H - top - 40));
   }
 
   /* 3D 투영: 점과 곡면(mesh) */
@@ -2348,14 +2474,14 @@ Object.assign(C, (() => {
     });
     const CE = [[[-1, -1, -1], [1, -1, -1]], [[-1, 1, -1], [1, 1, -1]], [[-1, -1, 1], [1, -1, 1]], [[-1, 1, 1], [1, 1, 1]], [[-1, -1, -1], [-1, 1, -1]], [[1, -1, -1], [1, 1, -1]], [[-1, -1, 1], [-1, 1, 1]], [[1, -1, 1], [1, 1, 1]], [[-1, -1, -1], [-1, -1, 1]], [[1, -1, -1], [1, -1, 1]], [[-1, 1, -1], [-1, 1, 1]], [[1, 1, -1], [1, 1, 1]]];
     CE.forEach(([a, b]) => { g += ln(a, b, 'stroke="var(--mut)" stroke-opacity=".5" stroke-width="1"'); });
-    const items = [];
+    const items = [], CB = mesh ? cbar(R[2][0], R[2][1], { L: 10, mode: 'grad', label: (o.labels || [])[2] }) : null;
     if (mesh) {
-      const { xs: mx, ys: my, Z } = mesh, [zl, zh] = R[2];
+      const { xs: mx, ys: my, Z } = mesh;
       for (let j = 0; j < my.length - 1; j++) for (let i = 0; i < mx.length - 1; i++) {
         const n4 = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => [nz(mx[a], 0), nz(my[b], 1), nz(Z[b][a], 2)]);
         if (custom && !n4.every(inside)) continue;
         const c4 = n4.map(q => pr(...q)), zm = (Z[j][i] + Z[j][i + 1] + Z[j + 1][i + 1] + Z[j + 1][i]) / 4;
-        items.push({ d: c4.reduce((s, p) => s + p[2], 0) / 4, s: `<path d="M${c4.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}Z" fill="${cw((zm - zl) / (zh - zl))}" fill-opacity=".9" stroke="var(--paper)" stroke-opacity=".5" stroke-width=".6"/>` });
+        items.push({ d: c4.reduce((s, p) => s + p[2], 0) / 4, s: `<path d="M${c4.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}Z" fill="${CB.col(zm)}" fill-opacity=".9" stroke="var(--paper)" stroke-opacity=".5" stroke-width=".6"/>` });
       }
     }
     /* 점: 작은 점 (집단이 없으면 글자색 한 가지), 가까울수록 살짝 크게 */
@@ -2389,7 +2515,7 @@ Object.assign(C, (() => {
         if (AX.key) g += `<rect class="axhit" data-ax="${a}" x="${r1(lp[0] - tw / 2)}" y="${r1(lp[1] - 11)}" width="${r1(tw)}" height="22" rx="5"><title>${a.toUpperCase()}축(${nm}) 설정 (클릭)</title></rect>`;
       });
     });
-    if (mesh) g += colorBar(W - 46, 30, Math.min(150, H - 70), R[2][0], R[2][1], L[2]);
+    if (mesh) g += CB.draw(W - 6, 34, Math.min(170, H - 74));
     /* 회전 구(gizmo): 드래그로 자유 회전, 더블클릭 = 처음 시점 */
     if (!o.noGizmo) {
       const gr = 26, gx = 12 + gr, gy = H - gr - 28, gid = 'gz' + Math.round(W) + '_' + Math.round(H);
@@ -2410,17 +2536,23 @@ Object.assign(C, (() => {
   const SEG = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 0], [1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[0, 2]], 10: [[0, 1], [2, 3]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[0, 3]] };
   function contour(W, H, o) {
     const { xs, ys, Z } = o; if (!xs || xs.length < 2) return empty(W, H);
-    const zf = Z.flat().filter(isFinite), [zl, zh] = mm(zf), L = o.levels || 8;
-    const A = axes(W, H, [xs[0], xs[xs.length - 1]], [ys[0], ys[ys.length - 1]], { xl: o.xl, yl: o.yl, xfix: true, yfix: true, mr: 70 }); let g = '';
-    for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < xs.length - 1; i++) {
-      const z = (Z[j][i] + Z[j][i + 1] + Z[j + 1][i] + Z[j + 1][i + 1]) / 4, lev = Math.min(L - 1, Math.floor((z - zl) / (zh - zl) * L));
-      const x0 = A.X(xs[i]), x1 = A.X(xs[i + 1]), y0 = A.Y(ys[j + 1]), y1 = A.Y(ys[j]);
-      g += `<rect x="${r1(x0)}" y="${r1(y0)}" width="${r1(x1 - x0 + .6)}" height="${r1(y1 - y0 + .6)}" fill="${cw((lev + .5) / L)}"/>`;
-      if (o.lim !== undefined && isFinite(o.lim) && (o.limDir === 'above' ? z > o.lim : z < o.lim)) g += `<rect x="${r1(x0)}" y="${r1(y0)}" width="${r1(x1 - x0 + .6)}" height="${r1(y1 - y0 + .6)}" fill="#555" fill-opacity=".55"/>`;
+    const zf = Z.flat().filter(isFinite), [zl, zh] = mm(zf), CB = cbar(zl, zh, { L: o.levels || 8, label: o.zl, line: true });
+    const A = axes(W, H, [xs[0], xs[xs.length - 1]], [ys[0], ys[ys.length - 1]], { xl: o.xl, yl: o.yl, xfix: true, yfix: true, mt: 36, mr: Math.max(70, CB.w + 24) }); let g = '';
+    /* 채움: 격자를 4배로 보간해 색 경계가 등고선을 따라가게 하고, 같은 색이 이어지면 한 칸으로 합침 */
+    const Q = 4, nx = (xs.length - 1) * Q, ny = (ys.length - 1) * Q, hasLim = o.lim !== undefined && isFinite(o.lim), at = (a, k) => { const c = Math.min(a.length - 2, Math.floor(k)); return a[c] + (a[c + 1] - a[c]) * (k - c); };
+    for (let v = 0; v < ny; v++) {
+      const gy = (v + .5) / Q, j = Math.floor(gy), fy = gy - j, y0 = A.Y(at(ys, (v + 1) / Q)), y1 = A.Y(at(ys, v / Q)); let s0 = 0, pk = null, pc = '', pl = false;
+      for (let q = 0; q <= nx; q++) {
+        let c = '', l = false;
+        if (q < nx) { const gx = (q + .5) / Q, i = Math.floor(gx), fx = gx - i, z = (Z[j][i] * (1 - fx) + Z[j][i + 1] * fx) * (1 - fy) + (Z[j + 1][i] * (1 - fx) + Z[j + 1][i + 1] * fx) * fy; c = CB.col(z); l = hasLim && (o.limDir === 'above' ? z > o.lim : z < o.lim); }
+        const k = q < nx ? c + l : null; if (k === pk) continue;
+        if (pk !== null) { const x0 = A.X(at(xs, s0 / Q)), x1 = A.X(at(xs, q / Q)), box = `x="${r1(x0)}" y="${r1(y0)}" width="${r1(x1 - x0 + .6)}" height="${r1(y1 - y0 + .6)}"`; g += `<rect ${box} fill="${pc}"/>`; if (pl) g += `<rect ${box} fill="#555" fill-opacity=".55"/>`; }
+        s0 = q; pk = k; pc = c; pl = l;
+      }
     }
     const pt = (i, j, e, t) => { const v = [Z[j][i], Z[j][i + 1], Z[j + 1][i + 1], Z[j + 1][i]], P = [[xs[i], ys[j]], [xs[i + 1], ys[j]], [xs[i + 1], ys[j + 1]], [xs[i], ys[j + 1]]], a = e, b = (e + 1) % 4, f = (t - v[a]) / ((v[b] - v[a]) || 1e-12); return [A.X(P[a][0] + (P[b][0] - P[a][0]) * f), A.Y(P[a][1] + (P[b][1] - P[a][1]) * f)]; };
-    for (let l = 1; l < L; l++) {
-      const t = zl + (zh - zl) * l / L; let d = '';
+    for (const t of CB.line ? CB.edges.filter(q => q > zl + (zh - zl) * 1e-9 && q < zh - (zh - zl) * 1e-9) : []) {
+      let d = '';
       for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < xs.length - 1; i++) {
         const c = (Z[j][i] > t ? 1 : 0) | (Z[j][i + 1] > t ? 2 : 0) | (Z[j + 1][i + 1] > t ? 4 : 0) | (Z[j + 1][i] > t ? 8 : 0);
         (SEG[c] || []).forEach(([e1, e2]) => { const p = pt(i, j, e1, t), q = pt(i, j, e2, t); d += `M${r1(p[0])} ${r1(p[1])}L${r1(q[0])} ${r1(q[1])}`; });
@@ -2429,26 +2561,28 @@ Object.assign(C, (() => {
     }
     (o.pts || []).forEach(p => { g += `<circle cx="${r1(A.X(p.x))}" cy="${r1(A.Y(p.y))}" r="3.2" fill="#fff" stroke="#111" stroke-width="1.2">${p.t ? `<title>${esc(p.t)}</title>` : ''}</circle>`; });
     if (o.mark) { const x = r1(A.X(o.mark.x)), y = r1(A.Y(o.mark.y)); g += `<path d="M${x - 9} ${y}H${x + 9}M${x} ${y - 9}V${y + 9}" stroke="#fff" stroke-width="5"/><path d="M${x - 9} ${y}H${x + 9}M${x} ${y - 9}V${y + 9}" stroke="${HL}" stroke-width="2.5"/>`; }
-    return A.g.replace(/class="gl"/g, 'class="gl" stroke-opacity="0"') + g + colorBar(W - 52, A.m.t + 20, Math.min(160, H - A.m.t - A.m.b - 30), zl, zh, o.zl);
+    return A.g.replace(/class="gl"/g, 'class="gl" stroke-opacity="0"') + g + CB.draw(W - 6, A.m.t, Math.min(Math.max(170, CB.edges.length * 17), H - A.m.t - A.m.b));
   }
 
   /* 삼각(Ternary) 그래프: 점 또는 함수 f(a,b,c) 채움 */
   function ternary(W, H, o) {
-    const side = Math.max(60, Math.min(W - 120, (H - 56) / .866)), h = side * .866, cx = (W - (o.fn ? 60 : 0)) / 2, top = 26;
+    const side = Math.max(60, Math.min(W - 120, (H - 56) / .866)), h = side * .866, cx = (W - (o.fn || o.zl ? 60 : 0)) / 2, top = 26;
     const Av = [cx, top], Bv = [cx - side / 2, top + h], Cv = [cx + side / 2, top + h];
     const P = (a, b, c) => { const s = a + b + c || 1; a /= s; b /= s; c /= s; return [a * Av[0] + b * Bv[0] + c * Cv[0], a * Av[1] + b * Bv[1] + c * Cv[1]]; };
     let g = '';
+    const ZP = !o.fn && o.zl ? (o.pts || []).map(p => p.z).filter(isFinite) : [], ZC = ZP.length ? cbar(...mm(ZP), { L: 8, mode: 'grad', label: o.zl }) : null;
+    if (ZC) g += ZC.draw(W - 6, top + 20, Math.min(170, h - 20));
     if (o.fn) {
-      const n = 28, vals = [], tris = [];
+      const n = 64, vals = [], tris = [];
       const add = (q) => { const cen = q.reduce((s, p) => [s[0] + p[0] / 3, s[1] + p[1] / 3, s[2] + p[2] / 3], [0, 0, 0]); const z = o.fn(...cen); vals.push(z); tris.push([q, z]); };
       for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) {
         const pt = (ii, jj) => [1 - (ii + jj) / n, ii / n, jj / n];
         add([pt(i, j), pt(i + 1, j), pt(i, j + 1)]);
         if (i + j + 2 <= n) add([pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)]);
       }
-      const [zl, zh] = mm(vals), L = o.levels || 10;
-      tris.forEach(([q, z]) => { const lev = Math.min(L - 1, Math.floor((z - zl) / (zh - zl) * L)); g += `<path d="M${q.map(p => P(...p).map(r1).join(' ')).join('L')}Z" fill="${cw((lev + .5) / L)}" stroke="${cw((lev + .5) / L)}" stroke-width=".6"/>`; });
-      g += colorBar(W - 50, top + 20, Math.min(150, h - 20), zl, zh, o.zl);
+      const CB = cbar(...mm(vals), { L: o.levels || 10, label: o.zl });
+      tris.forEach(([q, z]) => { const cc = CB.col(z); g += `<path d="M${q.map(p => P(...p).map(r1).join(' ')).join('L')}Z" fill="${cc}" stroke="${cc}" stroke-width=".6"/>`; });
+      g += CB.draw(W - 6, top + 20, Math.min(200, h - 20));
     }
     for (let t = .2; t < .99; t += .2) {
       [[P(t, 1 - t, 0), P(t, 0, 1 - t)], [P(1 - t, t, 0), P(0, t, 1 - t)], [P(1 - t, 0, t), P(0, 1 - t, t)]].forEach(([p, q]) => { g += `<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(q[0])}" y2="${r1(q[1])}" stroke="${o.fn ? '#fff' : 'var(--grid)'}" stroke-opacity="${o.fn ? .35 : 1}"/>`; });
@@ -2456,7 +2590,7 @@ Object.assign(C, (() => {
     }
     g += `<path d="M${Av.join(' ')}L${Bv.join(' ')}L${Cv.join(' ')}Z" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
     const L = o.labels; g += `<text x="${Av[0]}" y="${Av[1] - 8}" text-anchor="middle" class="tk lg" font-weight="700">${esc(L[0])}</text><text x="${r1(Bv[0])}" y="${r1(Bv[1] + 20)}" text-anchor="middle" class="tk lg" font-weight="700">${esc(L[1])}</text><text x="${r1(Cv[0])}" y="${r1(Cv[1] + 20)}" text-anchor="middle" class="tk lg" font-weight="700">${esc(L[2])}</text>`;
-    (o.pts || []).forEach(p => { const q = P(p.a, p.b, p.c); g += `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="${o.fn ? 3.4 : 4.2}" fill="${p.col || PAL[(p.c0 || 0) % PAL.length]}" stroke="${o.fn ? '#111' : 'var(--paper)'}" stroke-width="1">${p.t ? `<title>${esc(p.t)}</title>` : ''}</circle>`; });
+    (o.pts || []).forEach(p => { const q = P(p.a, p.b, p.c); g += `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="${o.fn ? 3.4 : 4.2}" fill="${ZC && isFinite(p.z) ? ZC.col(p.z) : p.col || PAL[(p.c0 || 0) % PAL.length]}" stroke="${o.fn ? '#111' : 'var(--paper)'}" stroke-width="1">${p.t ? `<title>${esc(p.t)}</title>` : ''}</circle>`; });
     if (o.mark) { const q = P(...o.mark); g += `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="8" fill="none" stroke="${HL}" stroke-width="2.5"/>`; }
     return g;
   }
@@ -2509,7 +2643,7 @@ Object.assign(C, (() => {
   function ctrl(W, H, o) {
     const v = o.vals, n = v.length; if (n < 2) return empty(W, H);
     const LG = C.lgOf(o, W, { pts: true, mr: 78 }), ps = LG && LG.size ? LG.size : 3.2, shp = LG ? LG.shape : 'circle';
-    const lim = [o.lcl, o.ucl, o.cl].filter(isFinite), A = axes(W, H, [1, n], [Math.min(...v.filter(isFinite), ...lim), Math.max(...v.filter(isFinite), ...lim)], { xl: o.xl, yl: o.yl, mr: 78, xfix: true, mt: LG ? LG.mt : undefined }); let g = A.g;
+    const lim = [o.lcl, o.ucl, o.cl].filter(isFinite), A = axes(W, H, [1, n], v.filter(isFinite).concat(lim).reduce((r, q) => [Math.min(r[0], q), Math.max(r[1], q)], [Infinity, -Infinity]), { xl: o.xl, yl: o.yl, mr: 78, xfix: true, mt: LG ? LG.mt : undefined }); let g = A.g;
     [[o.ucl, 'UCL', HL], [o.cl, 'CL', '#1a9e5a'], [o.lcl, 'LCL', HL]].forEach(([y, l, c]) => { if (!isFinite(y)) return; const yy = r1(A.Y(y)); g += `<line x1="${A.m.l}" x2="${W - A.m.r}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1.6"${l === 'CL' ? '' : ' stroke-dasharray="6 4"'}/><text x="${W - A.m.r + 6}" y="${yy + 4}" class="tk hlt" fill="${c}">${l} ${fmt(y)}</text>`; });
     g += `<path d="${v.map((y, i) => (i ? 'L' : 'M') + r1(A.X(i + 1)) + ' ' + r1(A.Y(y))).join('')}" fill="none" stroke="var(--mut)" stroke-width="1.4"/>`;
     v.forEach((y, i) => { const f = o.flags && o.flags[i]; g += C.marker(shp, A.X(i + 1), A.Y(y), f ? ps + 1.8 : ps, f ? '#e8710a' : 'var(--c1)', ` class="hb" data-tip="${esc(`${i + 1}번째: ${fmt(y)}${f ? '\n관리 이탈' : ''}`)}"`); });
@@ -2533,7 +2667,7 @@ Object.assign(C, (() => {
     const LG = C.legendTR((o.legend || ys).map((n, j) => ({ name: n, color: o.legend ? PAL[j % PAL.length] : yc(j) })), W, { title: o.ltitle, shape: 'sq', ml: 44, lgx: o.lgx });
     const ck = C.catAxis({ catX: xs }), m = { l: 44, r: 16, t: Math.max(30, LG.mt), b: Math.max(36, ck.mb) }, iw = W - m.l - m.r, ih = H - m.t - m.b; let x = m.l, g = '';
     const A = { m, cat: ck }, AX = C.AX;
-    if (AX.key) { AX.info[AX.key + '|x'] = { cat: true, n: xs.length }; g += `<rect class="axhit" data-ax="x" x="${m.l}" y="${H - m.b + 2}" width="${iw}" height="${m.b - 2}" rx="4"><title>X축 글자 설정 (클릭)</title></rect>`; }
+    if (AX.key) { AX.info[AX.key + '|x'] = { cat: true, n: xs.length }; g += C.axHitX(m, W, H, ck.fs, '', ck.ang, 'X축 글자 설정 (클릭)'); }
     xs.forEach((xl, i) => {
       const w = ct[i] / N * iw; let y = m.t;
       ys.forEach((yl, j) => { const hgt = ct[i] ? M[i][j] / ct[i] * ih : 0; g += `<rect x="${r1(x + 1)}" y="${r1(y)}" width="${r1(Math.max(0, w - 2))}" height="${r1(Math.max(0, hgt - 1))}" fill="${yc(j)}" fill-opacity=".82" class="hb" data-tip="${esc(`${xl} · ${yl}\n개수 ${M[i][j]}개 · ${xl} 안 비율 ${ct[i] ? (M[i][j] / ct[i] * 100).toFixed(1) : 0}% · 전체 대비 ${(M[i][j] / N * 100).toFixed(1)}%`)}"></rect>`; if (w > 36 && hgt > 18) g += `<text x="${r1(x + w / 2)}" y="${r1(y + hgt / 2 + 4)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="500">${Math.round(M[i][j] / ct[i] * 100)}%</text>`; y += hgt; });
@@ -2606,7 +2740,7 @@ Object.assign(C, (() => {
   }
   function fitPlot(W, H, o) {
     const v = o.values; if (v.length < 2) return empty(W, H);
-    let lo = Math.min(...v), hi = Math.max(...v); if (hi === lo) { lo -= .5; hi += .5; }
+    let [lo, hi] = v.reduce((r, q) => [Math.min(r[0], q), Math.max(r[1], q)], [Infinity, -Infinity]); if (hi === lo) { lo -= .5; hi += .5; }
     const nb = Math.max(6, Math.min(30, Math.round(Math.sqrt(v.length)))), bw = (hi - lo) / nb, c = Array(nb).fill(0);
     v.forEach(x => { c[Math.min(nb - 1, Math.floor((x - lo) / bw))]++; });
     const dens = c.map(k => k / (v.length * bw)), N = 160, xs = [...Array(N + 1)].map((_, i) => lo + (hi - lo) * i / N), ys = xs.map(x => { const y = o.pdf(x); return isFinite(y) ? y : 0; });
@@ -2756,8 +2890,228 @@ Object.assign(C, (() => {
     if (o.c) g += vbar(W - 46, A.m.t + 18, Math.max(40, H - A.m.t - A.m.b - 36), '높음', '낮음', trunc(o.cl, 10), G.stops);
     return LG.rc(g) + LG.g;
   }
-  return { cw, splom, parallel, cells, p3d, contour, ternary, profiler, fishbone, ctrl, pareto, mosaic, kmPlot, dendro, biplot, gof, fitPlot, ecdf, ciDist, probHist, shapBee, shapBar, shapWF, shapDep, gradOf, GLO, GHI };
+  return { cw, cbar, CBT: THEMES, cbStops, ramp, splom, parallel, cells, p3d, contour, ternary, profiler, fishbone, ctrl, pareto, mosaic, kmPlot, dendro, biplot, gof, fitPlot, ecdf, ciDist, probHist, shapBee, shapBar, shapWF, shapDep, gradOf, GLO, GHI };
 })());
+
+</script>
+<script>
+/* seqnn.js — 시퀀스 신경망: 1D CNN · RNN · LSTM (순전파, 역전파/BPTT, 옵티마이저, 구조 그림)
+   입력 한 건은 길이 T × 채널 d 시퀀스를 한 줄로 편 배열 x[t * d + j] */
+(() => {
+  'use strict';
+  const gauss = r => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
+  const sig = z => 1 / (1 + Math.exp(-z));
+  const FN = { relu: z => z > 0 ? z : 0, leaky: z => z > 0 ? z : .01 * z, tanh: Math.tanh, sigmoid: sig };
+  const DF = { relu: z => z > 0 ? 1 : 0, leaky: z => z > 0 ? 1 : .01, tanh: (z, a) => 1 - a * a, sigmoid: (z, a) => a * (1 - a) };
+
+  /* 구조 설명: 화면 표시와 학습이 같은 층 목록을 씀. p = 파라미터 수, w = 가중치 수 */
+  function seqArch(c) {
+    let T = c.T, d = c.d; const L = [{ ty: 'in', name: '입력', shape: `${T} × ${d}`, act: '—', p: 0, w: 0, f: '' }];
+    if (c.kind === 'cnn') {
+      c.conv.forEach((F, i) => {
+        L.push({ ty: 'conv', T, d, n: F, name: `합성곱 ${i + 1}`, shape: `${T} × ${F}`, act: c.act, w: F * c.ks * d, p: F * (c.ks * d + 1), f: `${F} × (${c.ks}×${d} + 1)` }); d = F;
+        if (c.pool === 'max' && T >= 4) { const t2 = Math.ceil(T / 2); L.push({ ty: 'pool', T, d, n: t2, name: `최대 풀링 ${i + 1}`, shape: `${t2} × ${d}`, act: '—', p: 0, w: 0, f: '크기 2' }); T = t2; }
+      });
+    } else {
+      const G = c.kind === 'lstm' ? 4 : 1;
+      for (let i = 0; i < c.layers; i++) {
+        const last = i === c.layers - 1, H = c.units;
+        L.push({ ty: c.kind, T, d, n: H, last, name: `${c.kind.toUpperCase()} ${i + 1}`, shape: last ? `1 × ${H}` : `${T} × ${H}`, act: c.kind === 'lstm' ? 'σ · tanh' : 'tanh', w: G * H * (d + H), p: G * H * (d + H + 1), f: `${G > 1 ? '4 × ' : ''}${H} × (${d} + ${H} + 1)` });
+        d = H; if (last) T = 1;
+      }
+    }
+    let n = T * d;
+    if (c.dense > 0) { L.push({ ty: 'dense', d: n, n: c.dense, name: '완전연결', shape: String(c.dense), act: c.act, w: n * c.dense, p: c.dense * (n + 1), f: `${c.dense} × (${n} + 1)` }); n = c.dense; }
+    L.push({ ty: 'out', d: n, n: c.out, name: '출력', shape: String(c.out), act: c.task === 'cls' ? 'softmax' : '선형', w: n * c.out, p: c.out * (n + 1), f: `${c.out} × (${n} + 1)` });
+    return L;
+  }
+
+  function seqnet(c) {
+    const r = ML.rng(c.seed), arch = seqArch(c), lossK = c.loss || (c.task === 'cls' ? 'ce' : 'mse'), optim = c.optim || 'adam', l2 = +c.l2 || 0, cw = c.cw || null;
+    const ten = (n, sc, w) => { const v = new Float64Array(n); if (sc) for (let i = 0; i < n; i++) v[i] = gauss(r) * sc; return { v, g: new Float64Array(n), m: new Float64Array(n), s: new Float64Array(n), w }; };
+    const he = (act, fi) => Math.sqrt((act === 'relu' || act === 'leaky' ? 2 : 1) / fi);
+
+    /* ---------- 층: fwd(x) → 출력, back(∂L/∂출력) → ∂L/∂입력 (기울기는 텐서 g에 누적) ---------- */
+    function conv(T, d, F, K, act) {
+      const W = ten(F * K * d, he(act, K * d), true), B = ten(F, 0), pad = (K - 1) >> 1, f = FN[act], df = DF[act]; let X, Z, A;
+      return { P: [W, B],
+        fwd(x) {
+          X = x; Z = new Float64Array(T * F); A = new Float64Array(T * F);
+          for (let t = 0; t < T; t++) for (let o = 0; o < F; o++) {
+            let s = B.v[o];
+            for (let k = 0; k < K; k++) { const q = t + k - pad; if (q < 0 || q >= T) continue; for (let j = 0; j < d; j++) s += W.v[(o * K + k) * d + j] * x[q * d + j]; }
+            Z[t * F + o] = s; A[t * F + o] = f(s);
+          }
+          return A;
+        },
+        back(D) {
+          const dx = new Float64Array(T * d);
+          for (let t = 0; t < T; t++) for (let o = 0; o < F; o++) {
+            const i = t * F + o, dz = D[i] * df(Z[i], A[i]); if (!dz) continue; B.g[o] += dz;
+            for (let k = 0; k < K; k++) { const q = t + k - pad; if (q < 0 || q >= T) continue; for (let j = 0; j < d; j++) { const w = (o * K + k) * d + j; W.g[w] += dz * X[q * d + j]; dx[q * d + j] += dz * W.v[w]; } }
+          }
+          return dx;
+        }, get out() { return A; } };
+    }
+    function pool(T, d) {
+      const To = Math.ceil(T / 2); let ix;
+      return { P: [],
+        fwd(x) { const a = new Float64Array(To * d); ix = new Int32Array(To * d); for (let t = 0; t < To; t++) for (let j = 0; j < d; j++) { let b = 2 * t * d + j; if (2 * t + 1 < T && x[b + d] > x[b]) b += d; ix[t * d + j] = b; a[t * d + j] = x[b]; } return a; },
+        back(D) { const dx = new Float64Array(T * d); for (let i = 0; i < D.length; i++) dx[ix[i]] += D[i]; return dx; } };
+    }
+    /* 순환층 공통 뼈대: last면 마지막 은닉 상태만 다음 층에 넘김 */
+    const pick = (T, H, last, hs) => last ? hs.slice((T - 1) * H) : hs.slice();
+    const spread = (T, H, last, D) => { if (!last) return D; const a = new Float64Array(T * H); a.set(D, (T - 1) * H); return a; };
+    function rnn(T, d, H, last) {
+      const U = ten(H * d, Math.sqrt(1 / d), true), R = ten(H * H, Math.sqrt(1 / H) * .7, true), B = ten(H, 0); let X, hs;
+      return { P: [U, R, B],
+        fwd(x) {
+          X = x; hs = new Float64Array(T * H);
+          for (let t = 0; t < T; t++) for (let h = 0; h < H; h++) {
+            let s = B.v[h]; for (let j = 0; j < d; j++) s += U.v[h * d + j] * x[t * d + j];
+            if (t) for (let k = 0; k < H; k++) s += R.v[h * H + k] * hs[(t - 1) * H + k];
+            hs[t * H + h] = Math.tanh(s);
+          }
+          return pick(T, H, last, hs);
+        },
+        back(D0) {
+          const D = spread(T, H, last, D0), dx = new Float64Array(T * d); let nx = new Float64Array(H);
+          for (let t = T - 1; t >= 0; t--) {
+            const pv = new Float64Array(H);
+            for (let h = 0; h < H; h++) {
+              const a = hs[t * H + h], dz = (D[t * H + h] + nx[h]) * (1 - a * a); B.g[h] += dz;
+              for (let j = 0; j < d; j++) { U.g[h * d + j] += dz * X[t * d + j]; dx[t * d + j] += dz * U.v[h * d + j]; }
+              if (t) for (let k = 0; k < H; k++) { R.g[h * H + k] += dz * hs[(t - 1) * H + k]; pv[k] += dz * R.v[h * H + k]; }
+            }
+            nx = pv;
+          }
+          return dx;
+        }, get hs() { return hs; } };
+    }
+    /* 게이트 순서: 0 입력 i · 1 망각 f · 2 출력 o · 3 후보 g (망각 게이트 편향은 1로 시작) */
+    function lstm(T, d, H, last) {
+      const U = ten(4 * H * d, Math.sqrt(1 / d), true), R = ten(4 * H * H, Math.sqrt(1 / H) * .7, true), B = ten(4 * H, 0); for (let h = 0; h < H; h++) B.v[H + h] = 1;
+      let X, hs, cs, gt;
+      return { P: [U, R, B],
+        fwd(x) {
+          X = x; hs = new Float64Array(T * H); cs = new Float64Array(T * H); gt = new Float64Array(T * 4 * H);
+          for (let t = 0; t < T; t++) {
+            for (let q = 0; q < 4 * H; q++) {
+              let s = B.v[q]; for (let j = 0; j < d; j++) s += U.v[q * d + j] * x[t * d + j];
+              if (t) for (let k = 0; k < H; k++) s += R.v[q * H + k] * hs[(t - 1) * H + k];
+              gt[t * 4 * H + q] = q < 3 * H ? sig(s) : Math.tanh(s);
+            }
+            const g = t * 4 * H;
+            for (let h = 0; h < H; h++) { const c0 = t ? cs[(t - 1) * H + h] : 0, cc = gt[g + H + h] * c0 + gt[g + h] * gt[g + 3 * H + h]; cs[t * H + h] = cc; hs[t * H + h] = gt[g + 2 * H + h] * Math.tanh(cc); }
+          }
+          return pick(T, H, last, hs);
+        },
+        back(D0) {
+          const D = spread(T, H, last, D0), dx = new Float64Array(T * d), dz = new Float64Array(4 * H); let nh = new Float64Array(H), nc = new Float64Array(H);
+          for (let t = T - 1; t >= 0; t--) {
+            const g = t * 4 * H, ph = new Float64Array(H), pc = new Float64Array(H);
+            for (let h = 0; h < H; h++) {
+              const i = gt[g + h], f = gt[g + H + h], o = gt[g + 2 * H + h], k = gt[g + 3 * H + h], th = Math.tanh(cs[t * H + h]), c0 = t ? cs[(t - 1) * H + h] : 0;
+              const dh = D[t * H + h] + nh[h], dc = nc[h] + dh * o * (1 - th * th);
+              dz[h] = dc * k * i * (1 - i); dz[H + h] = dc * c0 * f * (1 - f); dz[2 * H + h] = dh * th * o * (1 - o); dz[3 * H + h] = dc * i * (1 - k * k); pc[h] = dc * f;
+            }
+            for (let q = 0; q < 4 * H; q++) {
+              const e = dz[q]; B.g[q] += e;
+              for (let j = 0; j < d; j++) { U.g[q * d + j] += e * X[t * d + j]; dx[t * d + j] += e * U.v[q * d + j]; }
+              if (t) for (let k = 0; k < H; k++) { R.g[q * H + k] += e * hs[(t - 1) * H + k]; ph[k] += e * R.v[q * H + k]; }
+            }
+            nh = ph; nc = pc;
+          }
+          return dx;
+        }, get hs() { return hs; }, get gt() { return gt; } };
+    }
+    function dense(n, m, act) {
+      const W = ten(n * m, act ? he(act, n) : Math.sqrt(1 / n), true), B = ten(m, 0), f = act && FN[act], df = act && DF[act]; let X, Z, A;
+      return { P: [W, B],
+        fwd(x) { X = x; Z = new Float64Array(m); for (let o = 0; o < m; o++) { let s = B.v[o]; for (let i = 0; i < n; i++) s += W.v[o * n + i] * x[i]; Z[o] = s; } return (A = f ? Z.map(f) : Z); },
+        back(D) { const dx = new Float64Array(n); for (let o = 0; o < m; o++) { const dz = df ? D[o] * df(Z[o], A[o]) : D[o]; B.g[o] += dz; for (let i = 0; i < n; i++) { W.g[o * n + i] += dz * X[i]; dx[i] += dz * W.v[o * n + i]; } } return dx; } };
+    }
+    const LY = arch.slice(1).map(a => a.ty === 'conv' ? conv(a.T, a.d, a.n, c.ks, c.act) : a.ty === 'pool' ? pool(a.T, a.d) : a.ty === 'rnn' ? rnn(a.T, a.d, a.n, a.last) : a.ty === 'lstm' ? lstm(a.T, a.d, a.n, a.last) : dense(a.d, a.n, a.ty === 'dense' ? c.act : null));
+    const TR = LY.filter(l => l.P.length), ALL = TR.flatMap(l => l.P);
+
+    function predict(x) {
+      let a = x; for (const l of LY) a = l.fwd(a);
+      if (c.task !== 'cls') return a.slice();
+      let mx = -Infinity; for (const v of a) if (v > mx) mx = v; const e = a.map(v => Math.exp(v - mx)); let s = 0; for (const v of e) s += v; return e.map(v => v / s);
+    }
+    function outDelta(a, y) {
+      if (c.task === 'cls') {
+        if (lossK === 'mse') { const g = a.map((v, o) => 2 * (v - y[o])); let s = 0; for (let o = 0; o < a.length; o++) s += a[o] * g[o]; return a.map((v, o) => v * (g[o] - s)); }
+        const w = cw ? cw[y.indexOf(1)] : 1; return a.map((v, o) => (v - y[o]) * w);
+      }
+      if (lossK === 'mae') return a.map((v, o) => Math.sign(v - y[o]));
+      if (lossK === 'huber') return a.map((v, o) => Math.max(-1, Math.min(1, v - y[o])));
+      return a.map((v, o) => v - y[o]);
+    }
+    function loss1(a, y) {
+      if (c.task === 'cls') return lossK === 'mse' ? a.reduce((q, v, o) => q + (v - y[o]) ** 2, 0) : -(cw ? cw[y.indexOf(1)] : 1) * Math.log(Math.max(1e-12, a[y.indexOf(1)]));
+      return a.reduce((q, v, o) => { const e = Math.abs(v - y[o]); return q + (lossK === 'mae' ? e : lossK === 'huber' ? (e <= 1 ? .5 * e * e : e - .5) : e * e); }, 0);
+    }
+    const grad = (x, y) => { let D = outDelta(predict(x), y); for (let l = LY.length - 1; l >= 0; l--) D = LY[l].back(D); };
+    let step = 0, clipped = 0;
+    function batch(X, Y, ids, lr, gn) {
+      ALL.forEach(t => t.g.fill(0)); ids.forEach(i => grad(X[i], Y[i]));
+      const m = ids.length; let tot = 0;
+      TR.forEach((l, q) => { let s = 0; l.P.forEach(t => { for (let i = 0; i < t.v.length; i++) { const g = t.g[i] = t.g[i] / m + (t.w ? l2 * t.v[i] : 0); tot += g * g; if (t.w) s += g * g; } }); gn[q] += Math.sqrt(s); });
+      const nm = Math.sqrt(tot), k = nm > 5 ? 5 / nm : 1; if (k < 1) clipped++; /* 기울기 폭주 방지: 전체 노름을 5로 자름 */
+      step++; const c1 = 1 - .9 ** step, c2 = 1 - .999 ** step;
+      for (const t of ALL) for (let i = 0; i < t.v.length; i++) {
+        const g = t.g[i] * k;
+        if (optim === 'sgd') t.v[i] -= lr * g;
+        else if (optim === 'momentum') { t.m[i] = .9 * t.m[i] + g; t.v[i] -= lr * t.m[i]; }
+        else { t.m[i] = .9 * t.m[i] + .1 * g; t.s[i] = .999 * t.s[i] + .001 * g * g; t.v[i] -= lr * (t.m[i] / c1) / (Math.sqrt(t.s[i] / c2) + 1e-8); }
+      }
+    }
+    function epoch(X, Y, lr, bs, rr) {
+      const n = X.length, ix = [...Array(n).keys()], gn = Array(TR.length).fill(0); let nb = 0;
+      for (let i = n - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1)); [ix[i], ix[j]] = [ix[j], ix[i]]; }
+      for (let s = 0; s < n; s += bs) { batch(X, Y, ix.slice(s, s + bs), lr, gn); nb++; }
+      return gn.map(v => v / Math.max(1, nb));
+    }
+    const loss = (X, Y) => { let s = 0; for (let i = 0; i < X.length; i++) s += loss1(predict(X[i]), Y[i]); return s / X.length; };
+    const wnorm = () => TR.map(l => { let s = 0, n = 0; l.P.forEach(t => { if (t.w) { t.v.forEach(v => { s += Math.abs(v); }); n += t.v.length; } }); return s / Math.max(1, n); });
+    /* 모델 내부: 첫 번째 시퀀스 층의 위치별 평균 (CNN 필터 활성 · RNN |h| · LSTM 게이트) */
+    function trace(X) {
+      const T = c.T, A = arch[1], l = LY[0], H = A.n, N = X.length, mk = () => Array(T).fill(0);
+      const S = c.kind === 'cnn' ? Array.from({ length: H }, (_, o) => ({ name: `필터 ${o + 1}`, v: mk() })) : c.kind === 'rnn' ? [{ name: '은닉 상태 평균 |h|', v: mk() }] : ['입력 게이트 i', '망각 게이트 f', '출력 게이트 o'].map(name => ({ name, v: mk() }));
+      X.forEach(x => { predict(x); for (let t = 0; t < T; t++) for (let h = 0; h < H; h++) { if (c.kind === 'cnn') S[h].v[t] += l.out[t * H + h] / N; else if (c.kind === 'rnn') S[0].v[t] += Math.abs(l.hs[t * H + h]) / H / N; else for (let q = 0; q < 3; q++) S[q].v[t] += l.gt[t * 4 * H + q * H + h] / H / N; } });
+      return S;
+    }
+    return { seq: true, arch, epoch, loss, wnorm, predict, trace, params: arch.reduce((s, a) => s + a.p, 0), get clipped() { return clipped; }, _T: ALL, _grad: grad };
+  }
+
+  /* ---------- 구조 그림 ---------- */
+  const COL = { in: 'var(--c1)', conv: '#0e9f8e', pool: '#8a8f98', rnn: '#9b7cf0', lstm: '#9b7cf0', dense: '#e08a1e', out: '#d93025' };
+  function seqFig(W, H, o) {
+    const A = o.arch, n = A.length, rec = o.kind !== 'cnn', gap = 14, bw = Math.min(118, (W - 24 - gap * (n - 1)) / n), bh = 62, x0 = (W - bw * n - gap * (n - 1)) / 2, y0 = rec ? Math.max(16, H * .14) : H / 2 - bh / 2, fs = Math.max(9, Math.min(12.5, bw / 6.2));
+    let g = '<defs><marker id="sqar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--mut)"/></marker></defs>';
+    const line = (a, b, c, d) => `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="var(--mut)" stroke-width="1.5" marker-end="url(#sqar)"/>`;
+    const txt = (x, y, s, z = fs, w = 400, f = 'var(--ink)') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" style="font-size:${z.toFixed(1)}px;font-weight:${w}" fill="${f}">${s}</text>`;
+    A.forEach((a, i) => {
+      const x = x0 + i * (bw + gap), cx = x + bw / 2;
+      g += `<rect x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="9" fill="${COL[a.ty]}" fill-opacity=".14" stroke="${COL[a.ty]}" stroke-width="1.8"/>` + txt(cx, y0 + 20, a.name, fs, 700) + txt(cx, y0 + 37, a.shape, fs) + txt(cx, y0 + 53, a.p ? a.p.toLocaleString() + '개' : a.ty === 'in' ? '길이 × 채널' : '—', fs * .86, 400, 'var(--mut)');
+      if (i < n - 1) g += line(x + bw + 1, y0 + bh / 2, x + bw + gap - 1, y0 + bh / 2);
+    });
+    if (rec) { /* 시간 방향으로 펼친 그림 */
+      const T = o.T, idx = T <= 6 ? [...Array(T).keys()] : [0, 1, 2, -1, T - 2, T - 1], m = idx.length, cw = Math.min(74, (W - 110) / (m * 1.35)), st = cw * 1.35, sx = (W - st * m - 60) / 2 + cw / 2 + 6, yc = y0 + bh + (H - y0 - bh) * .46, ch = 34;
+      idx.forEach((t, i) => {
+        const x = sx + i * st;
+        if (t < 0) g += txt(x, yc + 5, '···', 16, 700, 'var(--mut)');
+        else g += `<rect x="${(x - cw / 2).toFixed(1)}" y="${(yc - ch / 2).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch}" rx="8" fill="${COL[o.kind]}" fill-opacity=".16" stroke="${COL[o.kind]}" stroke-width="1.6"/>` + txt(x, yc + 4, o.kind.toUpperCase(), Math.min(12, cw / 4), 700) + line(x, yc + ch / 2 + 22, x, yc + ch / 2 + 2) + txt(x, yc + ch / 2 + 36, o.labels && o.labels[t] ? o.labels[t] : `t${t + 1}`, 11, 400, 'var(--mut)');
+        g += line(x + cw / 2 + 1, yc, i < m - 1 ? x + st - cw / 2 - 1 : x + cw / 2 + 24, yc);
+      });
+      g += txt(sx + (m - 1) * st + cw / 2 + 44, yc + 4, '출력', 12, 700, COL.out) + txt(W / 2, yc - ch / 2 - 10, o.kind === 'lstm' ? '시간 방향으로 펼친 모습 — 은닉 상태 h와 셀 상태 c를 다음 시점에 전달' : '시간 방향으로 펼친 모습 — 은닉 상태 h를 다음 시점에 전달', 11.5, 400, 'var(--mut)');
+    }
+    return g;
+  }
+  Object.assign(ML, { seqArch, seqnet });
+  C.seqFig = seqFig;
+})();
 
 </script>
 <script>
@@ -2817,7 +3171,7 @@ const X = (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const E = C.esc, F = S.f, FP = S.fp, isNum = S.isNum, HL = C.HL;
   const main = $('#main');
-  const st = { ds: null, orig: null, o: {}, log: [], seen: new Set(), theater: false, q: '', cat: '전체', page: 'home', cur: null, dl: null, ml: null, homeMini: false, watchFull: false };
+  const st = { ds: null, orig: null, o: {}, log: [], seen: new Set(), ran: new Set(), theater: false, q: '', cat: '전체', page: 'home', cur: null, dl: null, ml: null, homeMini: false, watchFull: false };
 
   /* ---------- 아이콘 ---------- */
   const IC = {
@@ -2863,7 +3217,7 @@ const X = (() => {
     { id: 'infer', t: '추론통계', full: '추론통계', ic: 'bell', cat: '추론', col: '#6d28d9', meta: '신뢰구간 · 정규성 · 상관 · 비율 · 부트스트랩', desc: '표본으로 모집단을 추정합니다. 평균의 신뢰구간은 t 분포, 비율은 Wald와 Wilson 구간, 정규성은 Shapiro–Wilk(Royston 근사), 상관은 Pearson/Spearman과 Fisher z 신뢰구간, 중앙값은 부트스트랩 백분위 구간을 씁니다.' },
     { id: 'test', t: '가설검정', full: '가설검정', ic: 'flask', cat: '추론', col: '#be185d', meta: 'Z-검정 · 분포 적합도 · 단일 변수 검정 · 신뢰/허용구간 · t-검정 · ANOVA · χ²', desc: '귀무가설(H0)을 세우고, 검정통계량이 귀무분포에서 얼마나 극단적인지(p-값)로 판단합니다. p < α이면 H0를 기각합니다. p-값은 효과의 크기가 아니므로 효과크기(Cohen\'s d, η², Cramér\'s V, r)를 함께 보고, 가정(정규성, 등분산, 기대빈도)을 확인하세요. 결과는 저장 버튼으로 의사결정 로그에 담을 수 있습니다.' },
     { id: 'ml', t: '머신러닝', full: '머신러닝 · 분석 메뉴', ic: 'chip', cat: '모델링', col: '#0e7490', meta: '분포 · Y와 X 적합 · 모형 적합 · 예측 모델링 · 품질 · 생존 · 다변량', desc: '분석 메뉴에서 플랫폼을 고르고 Y(반응)·X(요인)·그룹 역할에 변수를 지정합니다. 분포, Y와 X 적합(변수 유형에 따라 이변량·일원·분할표·로지스틱 자동 선택), 표 작성, 텍스트 탐색, 모형 적합(다중회귀·교호작용), 예측 모델링(결정 트리, 랜덤 포레스트, 신경망, KNN, 나이브 베이즈, 모델 비교), 곡선 적합, 스크리닝, 주성분 분석, 계층적 군집, 관리도·공정능력·파레토, Kaplan–Meier·Weibull, 리커트 설문, 용량-반응(4PL)을 제공합니다. 예측 모델은 시드 고정 학습/검증 분할로 평가합니다.' },
-    { id: 'dl', t: '딥러닝', full: '딥러닝 · 다층 퍼셉트론', ic: 'layers', cat: '모델링', col: '#374151', meta: 'MLP · DNN · 손실 함수 · 역전파 · 확률 · 임계값', desc: '브라우저에서 직접 학습하는 다층 퍼셉트론입니다. 입력을 표준화하고, 은닉층은 ReLU 또는 tanh, 출력층은 분류일 때 softmax + 교차엔트로피, 회귀일 때 선형 + MSE를 씁니다. 가중치는 He/Xavier 초기화, 최적화는 Adam(β1 = 0.9, β2 = 0.999)입니다.' },
+    { id: 'dl', t: '딥러닝', full: '딥러닝 · MLP · CNN · RNN · LSTM', ic: 'layers', cat: '모델링', col: '#374151', meta: 'MLP · DNN · CNN · RNN · LSTM · 손실 함수 · 역전파 · 임계값', desc: '브라우저에서 직접 학습하는 신경망입니다. CNN(1차원 합성곱), RNN, LSTM은 한 행의 변수들을 순서대로 읽거나, 행 순서를 시간으로 보고 최근 여러 행을 묶어 읽습니다(시계열). 입력을 표준화하고, 은닉층은 ReLU 또는 tanh, 출력층은 분류일 때 softmax + 교차엔트로피, 회귀일 때 선형 + MSE를 씁니다. 가중치는 He/Xavier 초기화, 최적화는 Adam(β1 = 0.9, β2 = 0.999)입니다.' },
     { id: 'decision', t: '의사결정', full: '의사결정 리포트', ic: 'flag', cat: '리포트', col: '#9a3412', meta: '검정 요약 · 다중검정 보정 · 검정력 · 표본 크기', desc: '저장한 검정 결과를 모아 통계적 유의성과 실무적 크기를 함께 판단합니다. 여러 검정을 동시에 하면 1종 오류가 커지므로 Bonferroni 보정 결과도 보여줍니다. 표본 크기 계산은 양측 독립표본 t-검정의 정규 근사를 사용합니다.' }
   ];
   const MOD = Object.fromEntries(MODS.map(m => [m.id, m]));
@@ -2884,7 +3238,9 @@ const X = (() => {
   const clone = o => JSON.parse(JSON.stringify(o));
   const needNum = (k = 1) => { if (numC().length < k) throw new Error(k > 1 ? `수치형 변수가 ${k}개 이상 필요합니다. 데이터 입력의 변수 보기에서 유형을 확인하세요.` : '수치형 변수가 없습니다. 데이터 입력의 변수 보기에서 유형을 확인하세요.'); };
 
-  function setData(ds) { st.ds = ds; st.orig = clone(ds); st.o = {}; st.dl = null; st.ml = null; st.outMode = 'orig'; st.outBase = null; st.outKey = ''; st.outInfo = ''; st.outLog = []; }
+  /* 처음(또는 새 데이터)에는 데이터 입력 · 이상치 탐지만 계산하고, 나머지 단계는 사용자가 실행할 때 계산 */
+  const AUTO = ['data', 'outlier'], isRan = id => AUTO.includes(id) || st.ran.has(id) || (id === 'decision' && st.log.length > 0);
+  function setData(ds) { st.ran.clear(); st.ds = ds; st.orig = clone(ds); st.o = {}; st.dl = null; st.ml = null; st.outMode = 'orig'; st.outBase = null; st.outKey = ''; st.outInfo = ''; st.outLog = []; }
 
   /* ---------- UI 조각 ---------- */
   const O = {
@@ -2973,7 +3329,7 @@ const X = (() => {
     const b = nav.querySelector(`button[data-i="${i}"]`); if (b) { const nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect(); if (br.top < nr.top || br.bottom > nr.bottom) nav.scrollTop += br.top - nr.top - nr.height / 2 + br.height / 2; }
   }
   function obSpy() {
-    const out = document.getElementById('out'); if (!out) return;
+    const out = document.getElementById('out'); if (!out || st.rec) return;
     const secs = [...out.querySelectorAll('section.ob')]; if (!secs.length) return;
     const top = out.getBoundingClientRect().top + 48; let cur = 0;
     if (out.scrollTop + out.clientHeight >= out.scrollHeight - 4) cur = secs.length - 1;
@@ -3563,7 +3919,7 @@ const X = (() => {
       const sv = [...v].sort((p, q) => p - q); let Dm = 0; sv.forEach((x, i) => { const u = cdf(x); Dm = Math.max(Dm, (i + 1) / n - u, u - i / n); });
       ks = { D: Dm, p: S.ksP(Dm, n) };
     } else {
-      const pmf = k => DF.pmf(k, P), [lo, hi] = D.sup(P), vmin = Math.min(...v), vmax = Math.max(...v), sup = q => isFinite(q) ? q + sh : '∞';
+      const pmf = k => DF.pmf(k, P), [lo, hi] = D.sup(P), vmin = S.min(v), vmax = S.max(v), sup = q => isFinite(q) ? q + sh : '∞';
       if (vmin < lo || vmax > hi) throw new Error(`관측값 범위(${vmin + sh} ~ ${vmax + sh})가 이 분포가 가질 수 있는 값(${sup(lo)} ~ ${sup(hi)}) 밖에 있습니다. 모수나 분포를 확인하세요.`);
       let up = hi; if (!isFinite(hi)) { let cum = 0, k = lo; while ((cum < 1 - 1e-6 || k <= vmax) && k < lo + 5000) { cum += pmf(k); k++; } up = k - 1; }
       if (up - lo > 3000) throw new Error('값의 범위가 너무 넓습니다 (3000칸 초과)');
@@ -3694,7 +4050,7 @@ const X = (() => {
         note: 'Z-검정은 모표준편차 σ를 알고 있을 때(또는 표본이 매우 클 때) 표본평균을 표준정규분포 N(0, 1)로 표준화해 검정합니다. σ를 모르고 표본이 작으면 t-검정을 쓰세요.',
         assume: x ? [swRow(src, x)] : null, large: n >= 30, alt2: '부호 순위 검정',
         extra: [{ t: '표준화 과정', h: `<div class="zform"><div class="zf">z = <span class="frac"><span>x̄ − μ₀</span><span>σ / √n</span></span> = <span class="frac"><span>${F(m, 3)} − ${F(o.mu0, 3)}</span><span>${F(sg, 3)} / √${n}</span></span> = <span class="frac"><span>${F(m - o.mu0, 3)}</span><span>${F(se, 4)}</span></span> = <b>${F(z, 3)}</b></div><p class="hint">표본평균이 기준값에서 표준오차의 ${F(Math.abs(z), 2)}배만큼 ${z >= 0 ? '위' : '아래'}에 있습니다. 표준정규분포에서 |z| ≥ ${F(zc, 2)}이면 α = ${a} 양측 기각역입니다.</p></div>` },
-          ...(x ? [(B => ({ ...B, h: B.h + tbl(['개별 표준화 점수 (x − x̄)/σ', '|z| > 1', '|z| > 2', '|z| > 3', '최소 z', '최대 z'], [['관측치 ' + n + '개', zs.filter(q => Math.abs(q) > 1).length, zs.filter(q => Math.abs(q) > 2).length, zs.filter(q => Math.abs(q) > 3).length, F(Math.min(...zs)), F(Math.max(...zs))]], { txt: [0] }) }))(ciHistBlock(o, x, m, se, c => S.normInv(1 - (1 - c) / 2) * se, o.mu0, o.v, 'z 분포 · σ 알려짐', Infinity))] : [ciHistBlock(o, null, m, se, c => S.normInv(1 - (1 - c) / 2) * se, o.mu0, '평균', 'z 분포 · σ 알려짐', Infinity)])],
+          ...(x ? [(B => ({ ...B, h: B.h + tbl(['개별 표준화 점수 (x − x̄)/σ', '|z| > 1', '|z| > 2', '|z| > 3', '최소 z', '최대 z'], [['관측치 ' + n + '개', zs.filter(q => Math.abs(q) > 1).length, zs.filter(q => Math.abs(q) > 2).length, zs.filter(q => Math.abs(q) > 3).length, F(S.min(zs)), F(S.max(zs))]], { txt: [0] }) }))(ciHistBlock(o, x, m, se, c => S.normInv(1 - (1 - c) / 2) * se, o.mu0, o.v, 'z 분포 · σ 알려짐', Infinity))] : [ciHistBlock(o, null, m, se, c => S.normInv(1 - (1 - c) / 2) * se, o.mu0, '평균', 'z 분포 · σ 알려짐', Infinity)])],
         txt: `표본평균 ${F(m, 2)}을 σ = ${sg}, n = ${n}으로 표준화하면 z = ${F(z, 2)}입니다.` };
     }
     if (t === 'z2') {
@@ -3955,7 +4311,15 @@ const X = (() => {
     ['회귀 (Regression)', [
       { k: 'lin', en: 'Linear Neuron', ko: '선형 뉴런 (은닉층 없음)', task: 'reg', h: [], d: '선형 회귀와 같은 구조' },
       { k: 'mlpr', en: 'MLP Regressor', ko: 'MLP 회귀', task: 'reg', h: [16, 8], d: '은닉층 2개 · 비선형 회귀' },
-      { k: 'dnnr', en: 'Deep Regressor', ko: '심층 회귀 신경망', task: 'reg', h: [32, 16, 8], d: '은닉층 3개' }]]
+      { k: 'dnnr', en: 'Deep Regressor', ko: '심층 회귀 신경망', task: 'reg', h: [32, 16, 8], d: '은닉층 3개' }]],
+    ['합성곱 신경망 (CNN)', [
+      { k: 'cnn', fam: 'cnn', en: 'CNN Classifier', ko: '1D 합성곱 신경망 분류', task: 'cls', h: [], d: '필터가 이웃한 값을 훑어 국소 패턴을 찾음', sz: '입력 → 합성곱 → 풀링 → 완전연결 → K' },
+      { k: 'cnnr', fam: 'cnn', en: 'CNN Regressor', ko: '1D 합성곱 신경망 회귀', task: 'reg', h: [], d: '국소 패턴으로 수치 예측', sz: '입력 → 합성곱 → 풀링 → 완전연결 → 1' }]],
+    ['순환 신경망 (RNN · LSTM)', [
+      { k: 'rnn', fam: 'rnn', en: 'RNN Classifier', ko: '순환 신경망 분류', task: 'cls', h: [], d: '이전 시점의 은닉 상태를 다음 시점에 전달', sz: '입력 → RNN → K' },
+      { k: 'rnnr', fam: 'rnn', en: 'RNN Regressor', ko: '순환 신경망 회귀 · 시계열 예측', task: 'reg', h: [], d: '최근 흐름으로 다음 값을 예측', sz: '입력 → RNN → 1' },
+      { k: 'lstm', fam: 'lstm', en: 'LSTM Classifier', ko: 'LSTM 분류', task: 'cls', h: [], d: '게이트로 기억할 것과 잊을 것을 조절', sz: '입력 → LSTM → K' },
+      { k: 'lstmr', fam: 'lstm', en: 'LSTM Regressor', ko: 'LSTM 회귀 · 시계열 예측', task: 'reg', h: [], d: '긴 흐름을 기억해 다음 값을 예측', sz: '입력 → LSTM → 1' }]]
   ];
   const DLI = DLM.flatMap(g => g[1]), dlItem = k => DLI.find(i => i.k === k) || DLI[1];
   const LOSS = { cls: [['ce', '교차엔트로피 (Cross-Entropy)'], ['wce', '가중 교차엔트로피 (클래스 가중치)'], ['mse', '평균제곱오차 (MSE · 비교용)']], reg: [['mse', '평균제곱오차 (MSE)'], ['mae', '평균절대오차 (MAE)'], ['huber', 'Huber (δ = 1)']] };
@@ -3969,7 +4333,14 @@ const X = (() => {
   const dlOut = o => dlTask(o) === 'cls' ? Math.max(2, o.y ? lv(o.y).length : 2) : 1;
   const dlSizes = o => [o.xs.length, ...dlHidden(o), dlOut(o)];
   const lyName = (l, L) => l === 0 ? '입력' : l === L - 1 ? '출력' : `은닉 ${l}`;
-  const dlKey = o => JSON.stringify([o.model, o.y, o.xs, dlHidden(o), o.act, o.loss, o.loss === 'wce' ? [o.pos, o.cw] : 0, o.optim, o.lr, o.l2, o.epochs, o.batch, o.seed, st.ds.name, st.ds.rows.length]);
+  /* ---------- 시퀀스 모델 (CNN · RNN · LSTM) ---------- */
+  const SQCAP = [2000, 1000], TIMEC = /^(시점|시각|시간|일시|날짜|일자|연월|년월|월|주차|순번|번호|date|time|timestamp|datetime)$/i;
+  const dlFam = o => dlItem(o.model).fam || '';
+  const sqShape = o => o.sm === 'win' ? [o.sT, o.xs.length + (dlTask(o) === 'reg' ? 1 : 0)] : [o.xs.length, 1];
+  const sqCfg = (o, out) => { const [T, d] = sqShape(o); return { kind: dlFam(o), T, d, out, task: dlTask(o), act: o.act, conv: [o.sf1, o.sf2].slice(0, o.sc), ks: o.sk, pool: o.spl, units: o.su, layers: o.sl, dense: o.sd, seed: o.seed }; };
+  const sqLab = o => o.sm === 'win' ? [...Array(o.sT)].map((_, t) => { const k = dlTask(o) === 'reg' ? o.sT - t : o.sT - 1 - t; return k ? `t−${k}` : 't (현재)'; }) : o.xs;
+  const sqOpts = o => dlFam(o) ? [o.sm, o.sm === 'win' ? o.sT : 0, o.sd, ...(dlFam(o) === 'cnn' ? [o.sc, o.sf1, o.sc > 1 ? o.sf2 : 0, o.sk, o.spl] : [o.su, o.sl])] : 0;
+  const dlKey = o => JSON.stringify([sqOpts(o), o.model, o.y, o.xs, dlHidden(o), o.act, o.loss, o.loss === 'wce' ? [o.pos, o.cw] : 0, o.optim, o.lr, o.l2, o.epochs, o.batch, o.seed, st.ds.name, st.ds.rows.length]);
   const dlTitleBtn = it => `<button class="pfpick" data-act="dlPop" aria-haspopup="dialog" title="딥러닝 모델 바꾸기 (전체 목록)"><span>${E(it.en)} · ${E(it.ko)}</span><i class="obsel-c" aria-hidden="true"></i></button>`;
 
   /* 결과 제목 팝업: 모델 선택 */
@@ -3978,7 +4349,7 @@ const X = (() => {
   const dlPop = btn => {
     if (document.querySelector('.pfpop')) { dlPopClose(); return; }
     const o = st.o.dl, p = document.createElement('div'); p.className = 'pfpop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', '딥러닝 모델 선택');
-    p.innerHTML = `<div class="pfpop-h"><b>딥러닝 모델 선택</b><small>${DLI.length}개 모델 · 선택하면 은닉층 구성이 기본값으로 바뀝니다</small><button class="pfx" data-act="dlPopX" aria-label="닫기">✕</button></div><div class="pfpop-b">${DLM.map(([g, items]) => `<section><h4>${E(g)}</h4>${items.map(it => { const sz = [o.xs.length || 'n', ...it.h, it.task === 'cls' ? 'K' : 1].join(' → '); return `<div class="pfg${o.model === it.k ? ' cur' : ''}"><button class="pfi${o.model === it.k ? ' on' : ''}" data-act="dlPick" data-k="${it.k}"><b>${E(it.en)}</b><small>${E(it.ko)}</small><em>${it.h.length ? '은닉 ' + it.h.length : '은닉 0'}</em></button><div class="pfdesc">${E(it.d)} · <code>${E(sz)}</code></div></div>`; }).join('')}</section>`).join('')}</div><p class="pfpop-f">모델을 고른 뒤에도 아래 옵션에서 은닉층 개수와 노드 수(파라미터 수)를 바꿀 수 있습니다. Esc 또는 바깥을 누르면 닫힙니다.</p>`;
+    p.innerHTML = `<div class="pfpop-h"><b>딥러닝 모델 선택</b><small>${DLI.length}개 모델 · 선택하면 은닉층 구성이 기본값으로 바뀝니다</small><button class="pfx" data-act="dlPopX" aria-label="닫기">✕</button></div><div class="pfpop-b">${DLM.map(([g, items]) => `<section><h4>${E(g)}</h4>${items.map(it => { const sz = it.sz || [o.xs.length || 'n', ...it.h, it.task === 'cls' ? 'K' : 1].join(' → '); return `<div class="pfg${o.model === it.k ? ' cur' : ''}"><button class="pfi${o.model === it.k ? ' on' : ''}" data-act="dlPick" data-k="${it.k}"><b>${E(it.en)}</b><small>${E(it.ko)}</small><em>${it.fam ? it.fam.toUpperCase() : it.h.length ? '은닉 ' + it.h.length : '은닉 0'}</em></button><div class="pfdesc">${E(it.d)} · <code>${E(sz)}</code></div></div>`; }).join('')}</section>`).join('')}</div><p class="pfpop-f">모델을 고른 뒤에도 아래 옵션에서 은닉층 개수와 노드 수(파라미터 수)를 바꿀 수 있습니다. Esc 또는 바깥을 누르면 닫힙니다.</p>`;
     document.body.appendChild(p);
     const r = btn.getBoundingClientRect(), w = Math.min(780, innerWidth - 24), top = Math.min(r.bottom + 8, innerHeight - 160);
     Object.assign(p.style, { width: w + 'px', left: Math.max(12, Math.min(innerWidth - w - 12, r.left)) + 'px', top: top + 'px', maxHeight: Math.max(240, innerHeight - top - 16) + 'px' });
@@ -3988,15 +4359,19 @@ const X = (() => {
   const dlThr = b => { const o = st.o.dl, v = +b.dataset.v; if (!o || !(v > 0 && v < 1)) return; o.thr = +v.toPrecision(3); renderOpts(); rerun(); };
 
   Object.assign(MOD.dl, {
-    def: () => ({ model: smallCats().length ? 'mlp' : 'mlpr', y: '', pos: '', xs: [], nl: 2, h1: 16, h2: 8, h3: 8, h4: 4, act: 'relu', loss: '', cw: 2, optim: 'adam', lr: .01, l2: 0, epochs: 150, batch: 16, seed: 7, thr: .5 }),
+    def: () => ({ model: smallCats().length ? 'mlp' : 'mlpr', y: '', pos: '', xs: [], nl: 2, h1: 16, h2: 8, h3: 8, h4: 4, act: 'relu', loss: '', cw: 2, optim: 'adam', lr: .01, l2: 0, epochs: 150, batch: 16, seed: 7, thr: .5, sm: '', sT: 8, sc: 1, sf1: 16, sf2: 16, sk: 3, spl: 'max', su: 16, sl: 1, sd: 8 }),
     fix: o => {
       const cats = smallCats(), nc = numC();
       if (!DLI.some(i => i.k === o.model)) { o.model = cats.length ? 'mlp' : 'mlpr'; if (o.hidden) { const hs = String(o.hidden).split(/[,\s]+/).map(Number).filter(n => n >= 1).slice(0, 4); o.nl = hs.length; hs.forEach((n, i) => { o['h' + (i + 1)] = n; }); } }
-      if (dlTask(o) === 'cls' && !cats.length) o.model = 'mlpr';
+      if (dlTask(o) === 'cls' && !cats.length) o.model = dlFam(o) ? dlFam(o) + 'r' : 'mlpr';
+      o._fam = dlFam(o);
+      const int = (k, a, b, f) => { const v = Math.round(+o[k]); o[k] = isFinite(v) ? Math.max(a, Math.min(b, v)) : f; };
+      o.sm = ok(o.sm, ['var', 'win'], cols().some(c => TIMEC.test(c.n)) ? 'win' : 'var');
+      int('sT', 2, 60, 8); int('sc', 1, 2, 1); int('sf1', 1, 64, 16); int('sf2', 1, 64, 16); int('su', 1, 64, 16); int('sl', 1, 2, 1); int('sd', 0, 64, 8); o.sk = ok(+o.sk, [2, 3, 5, 7], 3); o.spl = ok(o.spl, ['max', 'none'], 'max');
       const task = dlTask(o); o._task = task;
       o.y = task === 'cls' ? ok(o.y, cats, cats[cats.length - 1]) : ok(o.y, nc, nc[nc.length - 1]);
       const L = task === 'cls' && o.y ? lv(o.y) : []; o.pos = ok(o.pos, L, L[L.length - 1] || '');
-      const av = nc.filter(c => c !== o.y); o.xs = (o.xs || []).filter(c => av.includes(c)); if (!o.xs.length) o.xs = av.slice(0, 6);
+      const av = nc.filter(c => c !== o.y); o.xs = (o.xs || []).filter(c => av.includes(c)); if (!o.xs.length) { const a2 = o._fam ? av.filter(c => !TIMEC.test(c)) : av; o.xs = (a2.length ? a2 : av).slice(0, 6); }
       o.nl = Math.max(0, Math.min(4, Math.round(+o.nl))); if (!isFinite(o.nl)) o.nl = 2;
       ['h1', 'h2', 'h3', 'h4'].forEach((k, i) => { o[k] = Math.max(1, Math.min(256, Math.round(+o[k]) || [16, 8, 8, 4][i])); });
       o.act = ok(o.act, ACTS.map(a => a[0]), 'relu');
@@ -4007,7 +4382,7 @@ const X = (() => {
       o.thr = +o.thr > 0 && +o.thr < 1 ? +(+o.thr).toPrecision(3) : .5; o.thrn = o.thr;
     },
     onOpt: (o, k) => {
-      if (k === 'model') { const it = dlItem(o.model); if (o._task && o._task !== it.task) { o.y = ''; o.xs = []; o.pos = ''; o.loss = ''; } o.nl = it.h.length; it.h.forEach((n, i) => { o['h' + (i + 1)] = n; }); }
+      if (k === 'model') { const it = dlItem(o.model); if (o._task && o._task !== it.task) { o.y = ''; o.xs = []; o.pos = ''; o.loss = ''; } if (!!o._fam !== !!it.fam) { o.epochs = it.fam ? 60 : 150; o.xs = []; } o.nl = it.h.length; it.h.forEach((n, i) => { o['h' + (i + 1)] = n; }); }
       if (k === 'y') { o.xs = []; o.pos = ''; }
       if (k === 'thrn') { if (o.thrn > 0 && o.thrn < 1) o.thr = o.thrn; else toast('임계값은 0과 1 사이로 입력하세요'); }
     },
@@ -4015,13 +4390,57 @@ const X = (() => {
       const task = dlTask(o), sizes = dlSizes(o), L = sizes.length;
       const par = sizes.slice(1).map((n, l) => ({ l: l + 1, n, p: n * sizes[l] + n, f: `${sizes[l]}×${n} + ${n}` })), tot = par.reduce((s, q) => s + q.p, 0);
       let h = `<div class="orow">${O.selg('model', '모델', DLM.map(([g, items]) => [g, items.map(i => [i.k, `${i.en} · ${i.ko}`])]), o.model)}${O.sel('y', '목표 변수', task === 'cls' ? smallCats() : numC(), o.y)}${task === 'cls' && o.y ? O.sel('pos', '관심(양성) 클래스', lv(o.y), o.pos) : ''}</div>`;
-      h += `<div class="dlarch"><div class="dlah"><b>신경망 설계</b><span>층 ${L}개 · 총 파라미터 <b>${tot.toLocaleString()}</b>개 (가중치 + 편향)</span></div><div class="orow">${O.sel('nl', '은닉층 개수', [0, 1, 2, 3, 4].map(n => [String(n), n ? n + '개' : '0개 (없음)']), String(o.nl))}${dlHidden(o).map((n, i) => O.num('h' + (i + 1), `은닉 ${i + 1} 노드 수`, n, 1, 1, 256)).join('')}${O.sel('act', '은닉층 활성화', ACTS, o.act)}</div><div class="dlpar"><span class="dlpi in"><b>입력 ${sizes[0]}</b><small>변수 수</small></span>${par.map(q => `<i>→</i><span class="dlpi${q.l === L - 1 ? ' out' : ''}"><b>${lyName(q.l, L)} ${q.n}</b><small>${q.f} = ${q.p.toLocaleString()}</small></span>`).join('')}</div></div>`;
+      if (dlFam(o)) h += sqUI(o); else h += `<div class="dlarch"><div class="dlah"><b>신경망 설계</b><span>층 ${L}개 · 총 파라미터 <b>${tot.toLocaleString()}</b>개 (가중치 + 편향)</span></div><div class="orow">${O.sel('nl', '은닉층 개수', [0, 1, 2, 3, 4].map(n => [String(n), n ? n + '개' : '0개 (없음)']), String(o.nl))}${dlHidden(o).map((n, i) => O.num('h' + (i + 1), `은닉 ${i + 1} 노드 수`, n, 1, 1, 256)).join('')}${O.sel('act', '은닉층 활성화', ACTS, o.act)}</div><div class="dlpar"><span class="dlpi in"><b>입력 ${sizes[0]}</b><small>변수 수</small></span>${par.map(q => `<i>→</i><span class="dlpi${q.l === L - 1 ? ' out' : ''}"><b>${lyName(q.l, L)} ${q.n}</b><small>${q.f} = ${q.p.toLocaleString()}</small></span>`).join('')}</div></div>`;
       h += `<div class="orow">${O.sel('loss', '손실 함수', LOSS[task], o.loss)}${o.loss === 'wce' ? O.num('cw', `양성(${o.pos}) 손실 가중치 w`, o.cw, .1, .1, 20) : ''}${O.sel('optim', '옵티마이저 (가중치 갱신)', [['adam', 'Adam'], ['momentum', 'Momentum'], ['sgd', 'SGD']], o.optim)}${O.sel('lr', '학습률 η', [.001, .003, .01, .03, .1, .3].map(v => [String(v), String(v)]), String(o.lr))}${O.sel('l2', 'L2 가중치 감쇠 λ', [['0', '0 (없음)'], ['0.0001', '0.0001'], ['0.001', '0.001'], ['0.01', '0.01'], ['0.1', '0.1']], String(o.l2))}${O.num('epochs', '에폭', o.epochs, 10, 10, 1000)}${O.sel('batch', '배치 크기', [['8', '8'], ['16', '16'], ['32', '32'], ['64', '64']], String(o.batch))}${O.num('seed', '시드', o.seed, 1, 0, 99999)}</div>`;
       if (task === 'cls') h += `<div class="orow">${O.sel('thr', `판정 임계값: P(${o.pos}) ≥`, thOpts(o), String(o.thr))}${O.num('thrn', '임계값 직접 입력 (0 ~ 1)', o.thr, .01, .01, .99)}</div>`;
       return h + `${O.multi('xs', '입력 변수', numC().filter(c => c !== o.y), o.xs)}<div class="orow"><button class="btn" data-act="dlTrain">${ic('play')}다시 학습</button><button class="btn ghost" data-act="dlStop">${ic('stop')}정지</button></div><p class="hint vhint">모델은 결과 창의 <b>제목</b>을 눌러 팝업에서 바꿀 수 있습니다. 임계값을 바꾸면 다시 학습하지 않고 판정만 다시 계산합니다.</p>`;
     },
     run: o => { const it = dlItem(o.model), th0 = dlTitleBtn(it); try { return dlRun(o, it, th0); } catch (e) { e.th = th0; e.title = `${it.en} · ${it.ko}`; throw e; } }
   });
+
+  function sqUI(o) {
+    const fam = dlFam(o), A = ML.seqArch(sqCfg(o, dlOut(o))), tot = S.sum(A.map(a => a.p)), reg = dlTask(o) === 'reg';
+    const net = fam === 'cnn'
+      ? O.sel('sc', '합성곱 층', [['1', '1개'], ['2', '2개']], String(o.sc)) + O.num('sf1', '합성곱 1 필터 수', o.sf1, 1, 1, 64) + (o.sc > 1 ? O.num('sf2', '합성곱 2 필터 수', o.sf2, 1, 1, 64) : '') + O.sel('sk', '커널 크기', [2, 3, 5, 7].map(v => [String(v), String(v)]), String(o.sk)) + O.sel('spl', '풀링', [['max', '최대 풀링 (2)'], ['none', '없음']], o.spl) + O.num('sd', '완전연결 노드 (0 = 없음)', o.sd, 1, 0, 64) + O.sel('act', '활성화', ACTS, o.act)
+      : O.num('su', `${fam.toUpperCase()} 은닉 유닛`, o.su, 1, 1, 64) + O.sel('sl', '순환층 수', [['1', '1층'], ['2', '2층']], String(o.sl)) + O.num('sd', '완전연결 노드 (0 = 없음)', o.sd, 1, 0, 64) + (o.sd ? O.sel('act', '완전연결 활성화', ACTS, o.act) : '');
+    return `<div class="dlarch"><div class="dlah"><b>시퀀스 입력</b></div><div class="orow">${O.sel('sm', '시퀀스 구성', [['var', '변수 순서 — 한 행의 변수를 차례로 읽기'], ['win', '행 순서 (시계열) — 최근 여러 행을 묶어 읽기']], o.sm)}${o.sm === 'win' ? O.num('sT', '시퀀스 길이 (행 수)', o.sT, 1, 2, 60) : ''}</div><p class="hint">${o.sm === 'win' ? (reg ? `직전 ${o.sT}행의 입력 변수와 ${E(o.y)}의 과거 값으로 <b>다음 행의 ${E(o.y)}</b>를 예측합니다.` : `현재까지 ${o.sT}행의 입력 변수로 <b>현재 행의 ${E(o.y)}</b>를 분류합니다.`) + ' 행이 시간 순서로 정렬되어 있어야 하며, 앞 70%로 학습하고 뒤 30%로 검증합니다.' : '각 행을 독립된 표본으로 보고, 선택한 변수를 표시된 순서대로 하나의 시퀀스로 읽습니다.'}</p></div>
+      <div class="dlarch"><div class="dlah"><b>신경망 설계</b><span>총 파라미터 <b>${tot.toLocaleString()}</b>개</span></div><div class="orow">${net}</div><div class="dlpar">${A.map((a, i) => `${i ? '<i>→</i>' : ''}<span class="dlpi${i ? i === A.length - 1 ? ' out' : '' : ' in'}"><b>${a.name} ${a.shape}</b><small>${a.p ? `${a.f} = ${a.p.toLocaleString()}` : a.f || '길이 × 채널'}</small></span>`).join('')}</div></div>`;
+  }
+  /* 가림 실험: 시퀀스의 한 위치를 평균(0)으로 바꿨을 때 검증 손실이 얼마나 커지는가 */
+  function sqBlocks(o, dl) {
+    const P = dl.P, net = dl.net, fam = dlFam(o), [T, d] = sqShape(o), lab = sqLab(o), reg = dlTask(o) === 'reg', out = [];
+    if (!dl.sq) {
+      const X = P.te.X.slice(0, 300), Y = P.te.Y.slice(0, 300), b = net.loss(X, Y), occ = pick => net.loss(X.map(x => { const z = x.slice(); for (let i = 0; i < z.length; i++) if (pick(Math.floor(i / d), i % d)) z[i] = 0; return z; }), Y) - b;
+      dl.sq = { pos: lab.map((n, t) => ({ name: n, value: occ(q => q === t) })), ch: d > 1 ? [...o.xs, ...(reg ? [`과거 ${o.y}`] : [])].map((n, j) => ({ name: n, value: occ((q, c) => c === j) })) : null, tr: net.trace(X) };
+    }
+    const Q = dl.sq, bar = (it, l) => fig((W, H) => C.bars(W, H, { items: it.map(x => ({ ...x, color: x.value > 0 ? C.PAL[0] : '#8a8f98' })), yl: '검증 손실 증가' }), 'mid', l);
+    let tr = Q.tr; if (fam === 'cnn') tr = [...tr].sort((a, b) => S.sd(b.v) - S.sd(a.v)).slice(0, 6);
+    if (T < 2) tr = [];
+    out.push({ t: '어느 부분을 보고 예측했나 (영향도)', h: `<div class="${Q.ch ? 'g2' : ''}">${bar(Q.pos, o.sm === 'win' ? '시점별 영향도' : '변수별 영향도')}${Q.ch ? bar(Q.ch, '변수별 영향도') : ''}</div><p class="hint">한 ${o.sm === 'win' ? '시점(왼쪽) 또는 변수(오른쪽)' : '변수'}를 평균값으로 가렸을 때 검증 손실이 커지는 정도입니다. 막대가 길수록 모델이 많이 의존합니다. 0 이하이면 예측에 도움이 되지 않았다는 뜻입니다.</p>` });
+    if (tr.length) out.push({ t: ({ cnn: '합성곱 필터의 반응', rnn: '은닉 상태의 변화', lstm: 'LSTM 게이트의 작동' })[fam], h: fig((W, H) => C.lines(W, H, { series: tr.map(q => ({ name: q.name, dots: true, pts: q.v.map((v, t) => [t + 1, v]) })), xl: o.sm === 'win' ? '시점' : '변수', yl: fam === 'cnn' ? '평균 활성' : '평균값', xcats: lab, leg1: true, ...(fam === 'lstm' ? { yd: [0, 1], yfix: true } : {}) }), 'mid', '모델 내부') + `<p class="hint">${({ cnn: '첫 번째 합성곱 층에서 위치에 따라 반응 차이가 큰 필터를 최대 6개 보여줍니다. 값이 큰 위치에서 그 필터가 찾는 패턴이 나타납니다.', rnn: '시퀀스를 읽어 가면서 첫 번째 순환층의 은닉 상태가 얼마나 강하게 활성화되는지 보여줍니다 (tanh라 최대 1).', lstm: '게이트 값은 0(닫힘)~1(열림)입니다. 입력 게이트는 새 정보를 얼마나 받을지, 망각 게이트는 이전 기억을 얼마나 유지할지, 출력 게이트는 기억을 얼마나 내보낼지 정합니다.' })[fam]}</p>` });
+    return out;
+  }
+  function prepSeq(o) {
+    const reg = dlTask(o) === 'reg', D0 = mlData(o.y, o.xs, reg), [T, d] = sqShape(o), win = o.sm === 'win';
+    if (!win && T < 2) return { err: '변수 순서 시퀀스에는 입력 변수가 2개 이상 필요합니다' };
+    const F0 = win && reg ? D0.X.map((x, i) => [...x, D0.Y[i]]) : D0.X;
+    let tr, te, upto;
+    if (win) {
+      const E0 = []; for (let i = reg ? T : T - 1; i < D0.n; i++) E0.push(i);
+      if (E0.length < 20) return { err: `시퀀스가 ${E0.length}개뿐입니다. 20개 이상이 되도록 시퀀스 길이(${T})를 줄이거나 행을 늘리세요` };
+      const cut = Math.floor(E0.length * .7); tr = E0.slice(0, cut).slice(-SQCAP[0]); te = E0.slice(cut).slice(0, SQCAP[1]);
+      upto = F0.slice(tr[0] - (reg ? T : T - 1), tr[tr.length - 1] + 1);
+    } else {
+      if (D0.n < 20) return { err: '관측치가 20개 이상 필요합니다' };
+      const sp = ML.split(D0.n, .3, o.seed); tr = sp.train.slice(0, SQCAP[0]); te = sp.test.slice(0, SQCAP[1]); upto = tr.map(i => F0[i]);
+    }
+    const sc = ML.scaler(upto); let labels = null, enc, ym = 0, ys = 1;
+    if (!reg) { labels = [...new Set(D0.Y)].sort(); if (labels.length < 2) return { err: '목표 변수에 클래스가 2개 이상 있어야 합니다' }; if (new Set(tr.map(i => D0.Y[i])).size < 2) return { err: '학습 구간(앞 70%)에 클래스가 한 종류뿐이라 학습할 수 없습니다' }; enc = v => labels.map(l => l === v ? 1 : 0); }
+    else { const yt = tr.map(i => D0.Y[i]); ym = S.mean(yt); ys = S.sd(yt) || 1; enc = v => [(v - ym) / ys]; }
+    const one = i => { if (!win) return Float64Array.from(sc.t(F0[i])); const x = new Float64Array(T * d), s = reg ? i - T : i - T + 1; for (let t = 0; t < T; t++) x.set(sc.t(F0[s + t]), t * d); return x; };
+    const mk = ix => ({ X: ix.map(one), Y: ix.map(i => enc(D0.Y[i])), raw: ix.map(i => D0.Y[i]) });
+    return { tr: mk(tr), te: mk(te), labels, ym, ys, d, out: reg ? 1 : labels.length, naive: win && reg ? te.map(i => D0.Y[i - 1]) : null, drop: st.ds.rows.length - D0.n, cap: tr.length >= SQCAP[0] || te.length >= SQCAP[1] };
+  }
 
   /* 학습 중 추적하는 검증 표본의 출력(확률 또는 예측값) 궤적 */
   function dlProbFig(W, H, o) {
@@ -4041,11 +4460,13 @@ const X = (() => {
     const key = dlKey(o);
     if (!st.dl || st.dl.key !== key) { st.dl = { key, pending: true, hist: [], ep: 0, E: o.epochs }; setTimeout(() => { if (st.dl && st.dl.key === key && st.dl.pending) trainDL(o, key); }, 30); }
     const dl = st.dl; if (dl.err) throw new Error(dl.err);
-    const sizes = dl.P ? [dl.P.d, ...dlHidden(o), dl.P.out] : dlSizes(o), Ls = sizes.length, lossLab = (LOSS[task].find(x => x[0] === o.loss) || ['', ''])[1];
-    const tot = sizes.slice(1).reduce((s, n, l) => s + n * sizes[l] + n, 0);
-    const netFig = fig((W, H) => C.network(W, H, { sizes, W: st.dl && st.dl.net ? st.dl.net.W : null }), 'tall', '신경망 구조', true);
+    const fam = dlFam(o), AR = fam ? ML.seqArch(sqCfg(o, dl.P ? dl.P.out : dlOut(o))) : null;
+    const sizes = AR ? AR.map(a => a.n) : dl.P ? [dl.P.d, ...dlHidden(o), dl.P.out] : dlSizes(o), Ls = sizes.length, lossLab = (LOSS[task].find(x => x[0] === o.loss) || ['', ''])[1];
+    const szTxt = AR ? AR.map(a => a.name + ' (' + a.shape + ')').join(' → ') : sizes.join(' → '), szShort = AR ? fam.toUpperCase() + (o.sm === 'win' ? ` · 시계열 ${o.sT}행` : ' · 변수 순서') : sizes.join('-');
+    const tot = AR ? S.sum(AR.map(a => a.p)) : sizes.slice(1).reduce((s, n, l) => s + n * sizes[l] + n, 0);
+    const netFig = AR ? fig((W, H) => C.seqFig(W, H, { kind: fam, arch: AR, T: sqShape(o)[0], labels: o.sm === 'win' ? sqLab(o).map(x => x.split(' ')[0]) : o.xs.map(x => x.length > 6 ? x.slice(0, 5) + '…' : x) }), 'tall', '신경망 구조') : fig((W, H) => C.network(W, H, { sizes, W: st.dl && st.dl.net ? st.dl.net.W : null }), 'tall', '신경망 구조', true);
     const lossFig = fig((W, H) => { const h = (st.dl && st.dl.hist) || []; if (!h.length) return C.empty(W, H, '학습 준비 중…'); return C.lines(W, H, { series: [{ name: '학습 손실', pts: h.map(q => [q.e, q.tr]) }, { name: '검증 손실', pts: h.map(q => [q.e, q.va]), color: HL }], xl: '에폭', yl: lossLab.split(' (')[0], xd: [0, o.epochs], xfix: true, y0: 0 }); }, 'tall', '손실 곡선', true);
-    const blocks = [{ t: `${it.en} · ${o.y}`, th: th0 + `<span class="pfrest">${E(o.y)} (${cls ? '분류' : '회귀'}) · ${sizes.join('-')}</span>`, h: `<div class="dlprog"><div class="pbar2"><i id="dlbar" style="width:${dl.ep / dl.E * 100}%"></i></div><span id="dlprog">${dlText()}</span></div><div class="g2">${netFig}${lossFig}</div><p class="hint">구조 ${sizes.join(' → ')} · 파라미터 ${tot.toLocaleString()}개 · 손실 ${E(lossLab)} · ${OPTF[o.optim][0]} (η = ${o.lr}${o.l2 ? `, λ = ${o.l2}` : ''}). 왼쪽 연결선은 학습된 가중치입니다 (빨강 양수 · 파랑 음수, 굵을수록 큼).</p>` }];
+    const blocks = [{ t: `${it.en} · ${o.y}`, th: th0 + `<span class="pfrest">${E(o.y)} (${cls ? '분류' : '회귀'}) · ${szShort}</span>`, h: `<div class="dlprog"><div class="pbar2"><i id="dlbar" style="width:${dl.ep / dl.E * 100}%"></i></div><span id="dlprog">${dlText()}</span></div><div class="g2">${netFig}${lossFig}</div><p class="hint">구조 ${E(szTxt)} · 파라미터 ${tot.toLocaleString()}개 · 손실 ${E(lossLab)} · ${OPTF[o.optim][0]} (η = ${o.lr}${o.l2 ? `, λ = ${o.l2}` : ''}).${AR ? '' : ' 왼쪽 연결선은 학습된 가중치입니다 (빨강 양수 · 파랑 음수, 굵을수록 큼).'}</p>` }];
     const probBlock = { t: cls ? `최종 확률의 변화 — P(${o.pos})` : '예측값의 변화', h: `<div class="${cls ? 'g2' : ''}">${fig((W, H) => dlProbFig(W, H, o), 'mid', cls ? '확률 궤적' : '예측값 궤적', true)}__PH__</div><p class="hint">${cls ? `검증 표본 ${dl.track ? dl.track.length : 12}개의 출력층 softmax 확률 P(${E(o.pos)})가 에폭마다 어떻게 바뀌는지 보여줍니다. 선 색은 실제 클래스이고, 빨간 점선은 임계값 ${o.thr}입니다. 학습이 진행되면 실제 ${E(o.pos)}인 선은 1 쪽으로, 아닌 선은 0 쪽으로 벌어집니다.` : '검증 표본의 예측값이 에폭마다 수렴하는 과정입니다.'}</p>` };
     if (dl.pending || dl.running) { probBlock.h = probBlock.h.replace('__PH__', ''); blocks.push(probBlock); return { blocks, cmts: [cm('info', '브라우저에서 학습이 진행 중입니다. 손실 곡선과 확률 궤적이 실시간으로 그려집니다.')] }; }
     const P = dl.P, net = dl.net, last = dl.hist[dl.hist.length - 1] || {}, cmts = [];
@@ -4074,22 +4495,35 @@ const X = (() => {
     } else {
       const pr = P.te.X.map(x => net.predict(x)[0] * P.ys + P.ym), tru = P.te.raw, m = regMet(tru, pr);
       dl.acc = NaN; dl.r2 = m.r2; probBlock.h = probBlock.h.replace('__PH__', '');
+      if (P.naive) {
+        const nv = regMet(tru, P.naive), ix = tru.map((_, i) => i + 1), k = Math.min(200, tru.length);
+        blocks.push({ t: `시계열 예측 — 검증 구간의 ${o.y}`, h: fig((W, H) => C.lines(W, H, { series: [{ name: '실제', pts: ix.slice(0, k).map(i => [i, tru[i - 1]]) }, { name: '예측', color: HL, pts: ix.slice(0, k).map(i => [i, pr[i - 1]]) }], xl: '검증 구간 시점', yl: o.y }), 'tall', '시계열 예측') + tbl(['방법', 'RMSE', 'MAE', 'R²'], [[`<b>${E(it.en)}</b>`, F(m.rmse), F(m.mae), F(m.r2)], ['기준: 직전 값을 그대로 예측', F(nv.rmse), F(nv.mae), F(nv.r2)]]) + `<p class="hint">한 시점 앞을 예측한 결과입니다${tru.length > k ? ` (앞 ${k}개 표시)` : ''}. 직전 값을 그대로 쓰는 단순한 기준보다 RMSE가 작아야 모델을 쓸 이유가 있습니다.</p>` });
+        cmts.push(m.rmse < nv.rmse ? cm('good', `직전 값을 그대로 쓰는 기준보다 RMSE가 ${F((1 - m.rmse / nv.rmse) * 100, 1)}% 작습니다.`) : cm('warn', `직전 값을 그대로 쓰는 단순한 기준(RMSE ${F(nv.rmse, 2)})보다 나쁩니다. 행이 시간 순서가 아니거나, 예측할 만한 흐름이 없거나, 데이터가 부족할 수 있습니다.`));
+      }
       blocks.push(probBlock, { t: '평가 결과', h: `<div class="g2">${fig((W, H) => C.scatter(W, H, { pts: tru.map((t, i) => ({ x: t, y: pr[i] })), xl: '실제값', yl: '예측값', diag: true }), 'mid', '실제값 대 예측값')}${tbl(['지표', '검증'], [['R²', F(m.r2)], ['RMSE', F(m.rmse)], ['MAE', F(m.mae)]])}</div>` });
       cmts.push(cm('info', `검증 R² = ${F(m.r2, 3)}, RMSE = ${F(m.rmse, 2)} (${E(o.y)} 원래 단위).`));
     }
+    if (AR) {
+      blocks.push(...sqBlocks(o, dl));
+      if (P.cap) cmts.push(cm('info', `브라우저에서 학습할 수 있도록 학습 ${P.tr.X.length}개 · 검증 ${P.te.X.length}개 시퀀스만 사용했습니다 (최대 ${SQCAP[0]} · ${SQCAP[1]}개).`));
+      if (o.sm === 'win' && P.drop) cmts.push(cm('warn', `결측이 있는 ${P.drop}행을 빼고 이어 붙였습니다. 그 지점에서는 시간 간격이 일정하지 않습니다.`));
+      if (o.sm === 'win' && !cols().some(c => TIMEC.test(c.n))) cmts.push(cm('warn', '시점을 나타내는 열이 보이지 않습니다. 행이 시간 순서대로 놓인 데이터일 때만 시계열 결과가 의미 있습니다.'));
+      if (o.sm === 'var') cmts.push(cm('info', `변수의 나열 순서(${o.xs.map(E).join(' → ')})를 시퀀스로 사용했습니다. 순서에 뜻이 없는 변수라면 MLP가 더 알맞은 구조입니다.`));
+    }
     /* 역전파 · 가중치 조정 */
-    const w1 = net.wnorm(), gl = last.g || [], lname = l => `${lyName(l, Ls)} → ${lyName(l + 1, Ls)}`;
-    const gFig = fig((W, H) => C.lines(W, H, { series: sizes.slice(1).map((_, l) => ({ name: lname(l), pts: dl.hist.filter(q => q.g).map(q => [q.e, q.g[l]]) })), xl: '에폭', yl: '‖∂L/∂W‖ (배치 평균)', xd: [0, dl.E], xfix: true, y0: 0 }), 'mid', '층별 기울기 크기');
-    const wTab = tbl(['연결', '가중치 수', '평균 |W| 학습 전', '평균 |W| 학습 후', '변화', '마지막 기울기 ‖∂L/∂W‖'], sizes.slice(1).map((n, l) => [lname(l), n * sizes[l], F(dl.w0[l], 4), F(w1[l], 4), (w1[l] >= dl.w0[l] ? '+' : '') + F((w1[l] / dl.w0[l] - 1) * 100, 1) + '%', F(gl[l], 5)]), { txt: [0] });
-    const fTab = tbl(['단계', '식', '설정'], [['1. 손실 함수', LOSSF[o.loss][0], E(lossLab) + (o.loss === 'wce' ? ` · w(${E(o.pos)}) = ${o.cw}, 나머지 1` : '')], ['2. 출력층 오차', LOSSF[o.loss][1], cls ? 'softmax 출력' : '선형 출력'], ['3. 은닉층으로 역전파', 'δˡ = (Wˡ⁺¹)ᵀ δˡ⁺¹ ⊙ f′(zˡ)', `f = ${(ACTS.find(a => a[0] === o.act) || ['', o.act])[1]}`], ['4. 기울기', '∂L/∂Wˡ = δˡ (aˡ⁻¹)ᵀ + λ Wˡ', `L2 λ = ${o.l2}`], ['5. 가중치 갱신', OPTF[o.optim][1], `${OPTF[o.optim][0]} · η = ${o.lr} · 배치 ${o.batch}`]], { txt: [0, 1, 2] });
+    const CN = AR ? AR.filter(a => a.p).map(a => ({ name: a.name, w: a.w })) : sizes.slice(1).map((n, l) => ({ name: `${lyName(l, Ls)} → ${lyName(l + 1, Ls)}`, w: n * sizes[l] }));
+    const w1 = net.wnorm(), gl = last.g || [];
+    const gFig = fig((W, H) => C.lines(W, H, { series: CN.map((c, l) => ({ name: c.name, pts: dl.hist.filter(q => q.g).map(q => [q.e, q.g[l]]) })), xl: '에폭', yl: '‖∂L/∂W‖ (배치 평균)', xd: [0, dl.E], xfix: true, y0: 0 }), 'mid', '층별 기울기 크기');
+    const wTab = tbl(['연결', '가중치 수', '평균 |W| 학습 전', '평균 |W| 학습 후', '변화', '마지막 기울기 ‖∂L/∂W‖'], CN.map((c, l) => [c.name, c.w, F(dl.w0[l], 4), F(w1[l], 4), (w1[l] >= dl.w0[l] ? '+' : '') + F((w1[l] / dl.w0[l] - 1) * 100, 1) + '%', F(gl[l], 5)]), { txt: [0] });
+    const fTab = tbl(['단계', '식', '설정'], [['1. 손실 함수', LOSSF[o.loss][0], E(lossLab) + (o.loss === 'wce' ? ` · w(${E(o.pos)}) = ${o.cw}, 나머지 1` : '')], ['2. 출력층 오차', LOSSF[o.loss][1], cls ? 'softmax 출력' : '선형 출력'], ...({ cnn: [['3. 합성곱층으로 역전파', '∂L/∂Wₖ = Σₜ δₜ · xₜ₊ₖ', '같은 필터를 모든 위치에서 공유 · 풀링은 최댓값 위치로만 전달']], rnn: [['3. 시간 역전파 (BPTT)', 'hₜ = tanh(U xₜ + R hₜ₋₁ + b),  δₜ = (∂L/∂hₜ + Rᵀ δₜ₊₁) ⊙ (1 − hₜ²)', '마지막 시점에서 첫 시점까지 거슬러 전달']], lstm: [['3. 셀 상태', 'cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ gₜ,  hₜ = oₜ ⊙ tanh(cₜ)', 'f 망각 · i 입력 · o 출력 게이트(σ), g 후보(tanh)'], ['　 시간 역전파 (BPTT)', '∂L/∂cₜ₋₁ = ∂L/∂cₜ ⊙ fₜ', '망각 게이트가 1에 가까우면 기울기가 잘 보존됨']] })[fam] || [['3. 은닉층으로 역전파', 'δˡ = (Wˡ⁺¹)ᵀ δˡ⁺¹ ⊙ f′(zˡ)', `f = ${(ACTS.find(a => a[0] === o.act) || ['', o.act])[1]}`]], ['4. 기울기', AR ? '위 기울기 + λW, 전체 크기가 5를 넘으면 5로 자름' : '∂L/∂Wˡ = δˡ (aˡ⁻¹)ᵀ + λ Wˡ', `L2 λ = ${o.l2}` + (AR && net.clipped ? ` · 자른 횟수 ${net.clipped}` : '')], ['5. 가중치 갱신', OPTF[o.optim][1], `${OPTF[o.optim][0]} · η = ${o.lr} · 배치 ${o.batch}`]], { txt: [0, 1, 2] });
     blocks.push({ t: '역전파와 가중치 조정', h: `<h3 class="obh">역전파 계산 순서</h3>${fTab}<h3 class="obh">층별 기울기 크기 (에폭별)</h3>${gFig}<h3 class="obh">층별 가중치 변화</h3>${wTab}<p class="hint">손실 함수가 정한 출력층 오차 δ가 연쇄법칙으로 앞 층에 전달되고, 각 층의 기울기 ∂L/∂W만큼 옵티마이저가 가중치를 조정합니다. 손실 함수나 클래스 가중치를 바꾸면 δ가 달라져 가중치 조정 방향과 크기가 바뀝니다.</p>` });
     if (gl.length > 2 && gl[0] < gl[gl.length - 1] * .01) cmts.push(cm('warn', '입력 쪽 층의 기울기가 출력 쪽보다 100배 이상 작습니다(기울기 소실). ReLU 계열 활성화를 쓰거나 층 수를 줄여 보세요.'));
     if (last.va > (dl.hist.reduce((b, q) => Math.min(b, q.va), Infinity)) * 1.15) cmts.push(cm('warn', '검증 손실이 최저점보다 15% 이상 올라갔습니다. 조기 종료나 L2 감쇠가 필요할 수 있습니다.'));
     cmts.push(cm('good', '같은 데이터라면 머신러닝 탭의 단순한 모델과 성능을 비교해 보세요. 표 형식의 작은 데이터에서는 단순한 모델이 비슷하거나 더 나은 경우가 많습니다.'));
-    const arch = tbl(['층', '노드', '활성화', '파라미터 (가중치 + 편향)'], sizes.map((n, l) => [lyName(l, Ls), n, l === 0 ? '—' : l === Ls - 1 ? (cls ? 'softmax' : '선형') : (ACTS.find(a => a[0] === o.act) || ['', o.act])[1], l === 0 ? '0' : `${sizes[l - 1]}×${n} + ${n} = ${n * sizes[l - 1] + n}`]), { txt: [0, 2, 3] }) + `<p class="hint">총 파라미터 ${net.params.toLocaleString()}개 · 학습 ${P.tr.X.length}개 · 검증 ${P.te.X.length}개 · ${F(dl.ms / 1000, 2)}초</p>`;
+    const arch = (AR ? tbl(['층', '출력 크기', '활성화', '파라미터'], AR.map(a => [a.name, a.shape, (ACTS.find(q => q[0] === a.act) || ['', a.act])[1], a.p ? `${a.f} = ${a.p.toLocaleString()}` : '0']), { txt: [0, 1, 2, 3] }) : tbl(['층', '노드', '활성화', '파라미터 (가중치 + 편향)'], sizes.map((n, l) => [lyName(l, Ls), n, l === 0 ? '—' : l === Ls - 1 ? (cls ? 'softmax' : '선형') : (ACTS.find(a => a[0] === o.act) || ['', o.act])[1], l === 0 ? '0' : `${sizes[l - 1]}×${n} + ${n} = ${n * sizes[l - 1] + n}`]), { txt: [0, 2, 3] })) + `<p class="hint">총 파라미터 ${net.params.toLocaleString()}개 · 학습 ${P.tr.X.length}개 · 검증 ${P.te.X.length}개 · ${F(dl.ms / 1000, 2)}초</p>`;
     const every = Math.max(1, Math.floor(dl.E / 10)), log = dl.hist.filter(q => q.e % every === 0 || q.e === dl.ep).map(q => `Epoch ${String(q.e).padStart(4)}/${dl.E}  loss ${q.tr.toFixed(4)}  val_loss ${q.va.toFixed(4)}${isFinite(q.acc) ? `  val_acc ${q.acc.toFixed(3)}` : ''}`).join('\n');
     blocks.push({ t: '네트워크 구조', h: arch }, { t: '학습 로그', h: `<pre class="console">${E(log)}</pre>` });
-    return { blocks, cmts, save: { kind: 'note', name: `딥러닝 ${it.en}`, txt: `${o.y} [${sizes.join('-')}] ${cls ? `검증 정확도 ${F(dl.acc, 3)} · 임계값 ${o.thr}` : '검증 R² ' + F(dl.r2, 3)}` } };
+    return { blocks, cmts, save: { kind: 'note', name: `딥러닝 ${it.en}`, txt: `${o.y} [${szShort}] ${cls ? `검증 정확도 ${F(dl.acc, 3)} · 임계값 ${o.thr}` : '검증 R² ' + F(dl.r2, 3)}` } };
   }
   function dlText() { const d = st.dl; if (!d) return ''; if (d.pending) return '학습 준비 중…'; const l = d.hist[d.hist.length - 1]; return `${d.running ? '학습 중' : d.stopped ? '정지됨' : '완료'} · 에폭 ${d.ep}/${d.E}${l ? ` · 손실 ${l.tr.toFixed(4)} · 검증 손실 ${l.va.toFixed(4)}${isFinite(l.acc) ? ` · 검증 정확도 ${(l.acc * 100).toFixed(1)}%` : ''}` : ''}`; }
   function prepDL(o) {
@@ -4102,9 +4536,9 @@ const X = (() => {
     return { tr: mk(sp.train), te: mk(sp.test), labels, ym, ys, d: o.xs.length, out: yNum ? 1 : labels.length };
   }
   function trainDL(o, key) {
-    const P = prepDL(o); if (P.err) { st.dl = { key, err: P.err, hist: [], ep: 0, E: o.epochs }; if (st.page === 'dl') rerun(); return; }
+    const sq = !!dlFam(o), P = sq ? prepSeq(o) : prepDL(o); if (P.err) { st.dl = { key, err: P.err, hist: [], ep: 0, E: o.epochs }; if (st.page === 'dl') rerun(); return; }
     const cls = dlTask(o) === 'cls', cw = cls && o.loss === 'wce' ? P.labels.map(l => l === o.pos ? o.cw : 1) : null;
-    const net = ML.mlp([P.d, ...dlHidden(o), P.out], o.act, cls ? 'cls' : 'reg', o.seed, { loss: o.loss, optim: o.optim, l2: o.l2, cw }), r = ML.rng(o.seed + 1);
+    const net = sq ? ML.seqnet({ ...sqCfg(o, P.out), loss: o.loss, optim: o.optim, l2: o.l2, cw }) : ML.mlp([P.d, ...dlHidden(o), P.out], o.act, cls ? 'cls' : 'reg', o.seed, { loss: o.loss, optim: o.optim, l2: o.l2, cw }), r = ML.rng(o.seed + 1);
     /* 추적 표본: 클래스를 번갈아 최대 12개 (회귀는 고르게 10개) */
     let track = [];
     if (cls) { const byC = P.labels.map((_, k) => P.te.Y.map((y, i) => y.indexOf(1) === k ? i : -1).filter(i => i >= 0)); for (let q = 0; track.length < 12 && q < P.te.X.length; q++) byC.forEach(list => { if (track.length < 12 && list[q] !== undefined) track.push(list[q]); }); }
@@ -4114,8 +4548,8 @@ const X = (() => {
     const accOf = set => { if (!cls) return NaN; let c = 0; set.X.forEach((x, i) => { if (ML.argmax(net.predict(x)) === set.Y[i].indexOf(1)) c++; }); return c / set.X.length; };
     const step = () => {
       if (st.dl !== dl || !dl.running) return;
-      const per = Math.max(1, Math.ceil(dl.E / 60));
-      for (let i = 0; i < per && dl.ep < dl.E; i++) { const g = net.epoch(P.tr.X, P.tr.Y, o.lr, o.batch, r); dl.ep++; dl.hist.push({ e: dl.ep, tr: net.loss(P.tr.X, P.tr.Y), va: net.loss(P.te.X, P.te.Y), acc: accOf(P.te), g }); dl.snap.push(snapNow(dl.ep)); }
+      const per = Math.max(1, Math.ceil(dl.E / 60)), f0 = performance.now();
+      for (let i = 0; i < per && dl.ep < dl.E && (!i || !sq || performance.now() - f0 < 50); i++) { const g = net.epoch(P.tr.X, P.tr.Y, o.lr, o.batch, r); dl.ep++; dl.hist.push({ e: dl.ep, tr: net.loss(P.tr.X, P.tr.Y), va: net.loss(P.te.X, P.te.Y), acc: accOf(P.te), g }); dl.snap.push(snapNow(dl.ep)); }
       liveDL();
       if (dl.ep < dl.E) requestAnimationFrame(step); else { dl.running = false; dl.ms = performance.now() - dl.t0; if (st.page === 'dl') rerun(); }
     };
@@ -4139,7 +4573,7 @@ const X = (() => {
     fix: o => { o.pd = Math.max(.05, Math.min(3, +o.pd || .5)); o.pa = ok(+o.pa, [.01, .05, .1], .05); o.pp = ok(+o.pp, [.7, .8, .9, .95], .8); },
     ui: o => `<div class="orow">${O.num('pd', '예상 효과크기 d', o.pd, .05, .05, 3)}${O.sel('pa', '유의수준 α', [['0.01', '0.01'], ['0.05', '0.05'], ['0.1', '0.10']], String(o.pa))}${O.sel('pp', '목표 검정력', [['0.7', '0.70'], ['0.8', '0.80'], ['0.9', '0.90'], ['0.95', '0.95']], String(o.pp))}<button class="btn ghost" data-act="clearLog">${ic('trash')}로그 비우기</button></div>`,
     run: o => {
-      const T = st.log.filter(e => e.kind === 'test'), N = st.log.filter(e => e.kind === 'note'), m = T.length, blocks = [], cmts = [];
+      const T = st.log.filter(e => e.kind === 'test'), m = T.length, blocks = [], cmts = [];
       const pos = p => Math.max(0, Math.min(100, (Math.log10(Math.max(p, 1e-6)) + 6) / 6 * 100));
       if (m) {
         const ticks = [[1e-6, '0.000001'], [1e-4, '0.0001'], [.001, '0.001'], [.01, '0.01'], [.05, '0.05'], [1, '1']];
@@ -4161,7 +4595,7 @@ const X = (() => {
       for (let n = 2; n <= maxN; n += Math.max(1, Math.floor(maxN / 120))) curve.push([n, power(o.pd, o.pa, n)]);
       blocks.push({ t: '검정력과 표본 크기 (독립표본 t-검정)', h: `<div class="g2 w32">${fig((W, H) => C.lines(W, H, { series: [{ name: '검정력', pts: curve, area: true }], xl: '집단당 표본 크기 n', yl: '검정력 (1 − β)', yd: [0, 1], yfix: true, hlines: [{ y: o.pp, label: `목표 ${o.pp}` }], mark: { x: need, y: power(o.pd, o.pa, need), label: `n = ${need}` } }), 'mid', '검정력 곡선')}${tbl(['항목', '값'], [['예상 효과크기 d', F(o.pd, 2)], ['유의수준 α (양측)', o.pa], ['목표 검정력', o.pp], ['필요 표본 (집단당)', `<b>${need}</b>`], ['필요 표본 (전체)', need * 2], ['n = 30일 때 검정력', F(power(o.pd, o.pa, 30), 3)], ['n = 100일 때 검정력', F(power(o.pd, o.pa, 100), 3)]])}</div>` });
       blocks.push({ t: '결정의 두 가지 오류', h: tbl(['결정 \\ 실제', 'H0가 참', 'H0가 거짓'], [['H0 기각', `<span class="warn">1종 오류 (α = ${o.pa})</span><br><small class="mut">없는 효과를 있다고 판단</small>`, `올바른 결정 (검정력 ${o.pp})`], ['H0 기각 실패', `올바른 결정 (1 − α = ${F(1 - o.pa, 2)})`, `<span class="warn">2종 오류 (β = ${F(1 - o.pp, 2)})</span><br><small class="mut">있는 효과를 놓침</small>`]], { txt: [0, 1, 2] }) });
-      if (N.length) blocks.push({ t: `분석 기록 (${N.length}건)`, h: tbl(['시각', '단계', '내용'], N.map(e => [e.time.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }), E(e.name), E(e.txt)]), { txt: [0, 1, 2] }) });
+      blocks.push({ t: `분석 기록 (${st.log.length}건)`, rec: true, h: SL.recList() });
       return { blocks, cmts, save: null };
     }
   });
@@ -4183,6 +4617,7 @@ const X = (() => {
       <p class="sfoot">모든 계산은 이 브라우저 안에서 실행됩니다. 데이터는 어디에도 전송되지 않습니다.</p>`;
   }
   function thumb(id) {
+    if (!isRan(id)) return { big: MOD[id].t, badge: '▶ 실행', draw: () => '', wait: true };
     const ds = st.ds, nc = numC(), n = ds.rows.length;
     try {
       if (id === 'data') { const tm = ds.cols.reduce((s, c) => s + ds.rows.filter(r => isMiss(r[c.n])).length, 0); const cs = ds.cols.slice(0, 8); const rows = [...ds.rows.filter(r => cs.some(c => isMiss(r[c.n]))).slice(0, 2), ...ds.rows].slice(0, 6); return { big: `${n}행 × ${ds.cols.length}열`, badge: `결측 ${tm}`, draw: (W, H) => C.miniGrid(W, H, { cells: rows.map(r => cs.map(c => isMiss(r[c.n]))) }) }; }
@@ -4194,14 +4629,14 @@ const X = (() => {
       if (id === 'infer') { let best = null; nc.forEach((a, i) => nc.slice(i + 1).forEach(b => { const P = pairs(a, b); if (P.x.length > 3) { const r = S.pearson(P.x, P.y).r; if (!best || Math.abs(r) > Math.abs(best)) best = r; } })); return { big: best !== null ? `r = ${F(best, 2)}` : '95% CI', badge: '신뢰구간', draw: (W, H) => C.miniBell(W, H, { ci: true }) }; }
       if (id === 'test') { const T = st.log.filter(e => e.kind === 'test'), l = T[T.length - 1]; return { big: l ? `p ${l.p < .001 ? '< .001' : '= ' + FP(l.p)}` : 'H0 vs H1', badge: l ? l.name : '12종', draw: (W, H) => C.miniBell(W, H, { two: true }) }; }
       if (id === 'ml') { const m = st.ml; let pts = []; const a = nc[0], b = nc[nc.length - 1], P = pairs(a, b); pts = P.x.map((x, i) => [x, P.y[i]]); const r = P.x.length > 3 ? S.pearson(P.x, P.y) : null; return { big: m ? `${m.lab} ${F(m.val, 2)}` : '분석 플랫폼 14종', badge: m ? '최근 실행' : 'Analyze', draw: (W, H) => C.miniDots(W, H, { pts, line: r ? [r.a, r.b] : null }) }; }
-      if (id === 'dl') { const d = st.dl; const done = d && d.net && !d.running; return { big: done && isFinite(d.acc) ? `정확도 ${F(d.acc * 100, 0)}%` : done && isFinite(d.r2) ? `R² ${F(d.r2, 2)}` : 'MLP 학습', badge: done ? `${d.ep} 에폭` : 'Adam', draw: (W, H) => C.network(W, H, { sizes: [4, 8, 6, 3], mono: true }) }; }
+      if (id === 'dl') { const d = st.dl; const done = d && d.net && !d.running; return { big: done && isFinite(d.acc) ? `정확도 ${F(d.acc * 100, 0)}%` : done && isFinite(d.r2) ? `R² ${F(d.r2, 2)}` : '신경망 학습', badge: done ? `${d.ep} 에폭` : 'Adam', draw: (W, H) => C.network(W, H, { sizes: [4, 8, 6, 3], mono: true }) }; }
       if (id === 'decision') { const T = st.log.filter(e => e.kind === 'test'); return { big: `검정 ${T.length}건`, badge: `유의 ${T.filter(e => e.rej).length}건`, draw: (W, H) => C.miniP(W, H, { ps: T.slice(-6).map(e => e.p) }) }; }
     } catch (e) { console.error(e); }
     return { big: MOD[id].t, badge: '', draw: () => '' };
   }
-  const card = m => { const th = thumb(m.id); return `<a class="vcard" href="#${m.id}"><div class="thumb" style="--tc:${m.col}"><b class="tbig">${E(th.big)}</b>${fig(th.draw, 'tfig', '')}<span class="dur">${E(th.badge)}</span>${st.seen.has(m.id) ? '<i class="watched"></i>' : ''}</div><div class="vmeta"><span class="vav" style="--tc:${m.col}">${ic(m.ic)}</span><div><h3>${MODS.indexOf(m) + 1}. ${E(m.full)}</h3><p>StatLab ${E(m.cat)}</p><p>${E(m.meta)}</p></div></div></a>`; };
+  const card = m => { const th = thumb(m.id); return `<a class="vcard${th.wait ? ' wait' : ''}" href="#${m.id}"${th.wait ? ` data-act="runStep" data-id="${m.id}" title="눌러서 ${E(m.t)} 실행"` : ''}><div class="thumb" style="--tc:${m.col}"><b class="tbig">${E(th.big)}</b>${fig(th.draw, 'tfig', '')}<span class="dur">${E(th.badge)}</span>${st.seen.has(m.id) ? '<i class="watched"></i>' : ''}</div><div class="vmeta"><span class="vav" style="--tc:${m.col}">${ic(m.ic)}</span><div><h3>${MODS.indexOf(m) + 1}. ${E(m.full)}</h3><p>StatLab ${E(m.cat)}</p><p>${E(m.meta)}</p></div></div></a>`; };
   /* 오른쪽 목록 카드: 제목(누르면 설명 팝업) 아래에 썸네일(누르면 이동) */
-  const nextCard = m => { const th = thumb(m.id); return `<div class="nc"><button class="nct" data-act="ncInfo" data-id="${m.id}" aria-haspopup="dialog" title="눌러서 설명 보기">${MODS.indexOf(m) + 1}. ${E(m.full)}</button><a class="thumb sm" href="#${m.id}" style="--tc:${m.col}" aria-label="${E(m.full)} 열기"><b class="tbig">${E(th.big)}</b>${fig(th.draw, 'tfig', '')}<span class="dur">${E(th.badge)}</span>${st.seen.has(m.id) ? '<i class="watched"></i>' : ''}</a></div>`; };
+  const nextCard = m => { const th = thumb(m.id); return `<div class="nc"><button class="nct" data-act="ncInfo" data-id="${m.id}" aria-haspopup="dialog" title="눌러서 설명 보기">${MODS.indexOf(m) + 1}. ${E(m.full)}</button><a class="thumb sm${th.wait ? ' wait' : ''}" href="#${m.id}"${th.wait ? ` data-act="runStep" data-id="${m.id}"` : ''} style="--tc:${m.col}" aria-label="${E(m.full)} ${th.wait ? '실행' : '열기'}"><b class="tbig">${E(th.big)}</b>${fig(th.draw, 'tfig', '')}<span class="dur">${E(th.badge)}</span>${st.seen.has(m.id) ? '<i class="watched"></i>' : ''}</a></div>`; };
   let ncPopEl = null;
   function ncPopClose() { if (ncPopEl) { ncPopEl.remove(); ncPopEl = null; document.querySelectorAll('.nct.on').forEach(b => b.classList.remove('on')); } }
   function ncInfo(a) {
@@ -4305,7 +4740,7 @@ const X = (() => {
     main.innerHTML = `<div class="home"><div class="chips-row">${cats.map(c => `<button class="chipb${c === st.cat ? ' on' : ''}" data-act="cat" data-c="${c}">${c}</button>`).join('')}</div>
       ${q ? `<p class="sr">“${E(st.q)}” 검색 결과: 분석 ${list.length}개, 변수 ${vars.length}개 <button class="lnk" data-act="clearQ">검색 지우기</button></p>` : ''}
       <div class="vgrid">${list.map(card).join('')}</div>
-      ${vars.length ? `<section class="shorts"><h2>${ic('shorts')}변수 쇼츠 <small>${E(st.ds.name)} · 수치형 변수 ${vars.length}개</small></h2><div class="srow">${vars.slice(0, 12).map(short).join('')}</div></section>` : ''}
+      ${vars.length && (q || isRan('describe') || isRan('visual')) ? `<section class="shorts"><h2>${ic('shorts')}변수 쇼츠 <small>${E(st.ds.name)} · 수치형 변수 ${vars.length}개</small></h2><div class="srow">${vars.slice(0, 12).map(short).join('')}</div></section>` : ''}
       ${!list.length && !vars.length ? '<p class="empty">검색 결과가 없습니다.</p>' : ''}
       <p class="foot">샘플 데이터는 시드 고정 난수로 만든 가상 자료입니다. 데이터 입력에서 직접 CSV를 올리면 모든 화면이 그 데이터로 바뀝니다.</p></div>`;
     mount(main);
@@ -4355,19 +4790,25 @@ const X = (() => {
   }
   function opt(id) { const m = MOD[id], o = Object.assign({}, m.def ? m.def() : {}, st.o[id] || {}); if (m.fix) m.fix(o); st.o[id] = o; return o; }
   function renderOpts() { const el = $('#opts'); if (el) el.innerHTML = MOD[st.page].ui(opt(st.page)); }
+  /* 아직 실행하지 않은 단계: 계산하지 않고 실행 버튼만 표시 */
+  function waitOut(m) {
+    return { status: 'w', cmts: [], checks: [['데이터', 'ok', `${E(st.ds.name)} · ${st.ds.rows.length}행 × ${st.ds.cols.length}열`], ['계산', 'todo', '실행 버튼을 누르면 계산합니다']],
+      blocks: [{ t: '실행 대기', h: `<div class="waitrun"><p><b>${E(m.full)}</b> 단계는 아직 실행하지 않았습니다.</p><p class="hint">필요할 때 실행하세요. 한 번 실행하면 옵션을 바꿀 때마다 바로 다시 계산합니다.</p><button class="btn pri" data-act="runStep" data-id="${m.id}">▶ ${E(m.t)} 실행</button></div>` }] };
+  }
   function rerun() {
     const m = MOD[st.page], out = $('#out'); if (!m || !out) return;
-    let r, err = ''; try { r = m.run(opt(m.id)); } catch (e) { console.error(e); err = e.message; r = { blocks: [{ t: e.title || '분석할 수 없습니다', tools: e.tools, sub: e.sub, th: e.th, h: `<p class="err">${E(e.message)}</p>` }], cmts: [cm('warn', '옵션을 바꾸거나 데이터 입력에서 변수 유형을 확인하세요.')] }; }
+    let r, err = ''; try { r = isRan(m.id) ? m.run(opt(m.id)) : waitOut(m); } catch (e) { console.error(e); err = e.message; r = { blocks: [{ t: e.title || '분석할 수 없습니다', tools: e.tools, sub: e.sub, th: e.th, h: `<p class="err">${E(e.message)}</p>` }], cmts: [cm('warn', '옵션을 바꾸거나 데이터 입력에서 변수 유형을 확인하세요.')] }; }
     st.cur = r; st.status = statusOf(r, err); paintStatus();
+    const rv = m.id === 'decision' && st.rec ? st.log.find(e => e.id === st.rec) : null; if (!rv) st.rec = null; /* 저장된 결과 보기 */
     out.querySelectorAll('.fig[data-f]').forEach(el => { figRO.unobserve(el); delete FIGS[el.dataset.f]; });
     const top = out.scrollTop;
-    out.innerHTML = `<div class="zw" id="zw" style="zoom:${st.zoom / 100}">` + r.blocks.map((b, i) => `<section class="ob" id="ob${i}">${b.tools ? `<div class="obh"><h2 class="obt">${b.th || E(b.t)}</h2><div class="obtools">${b.tools}</div></div>` : `<h2 class="obt">${b.th || E(b.t)}</h2>`}${b.sub ? `<div class="obsub">${b.sub}</div>` : ''}${b.h}</section>`).join('') + '</div>';
+    out.innerHTML = `<div class="zw" id="zw" style="zoom:${st.zoom / 100}">` + (rv ? SL.recView(rv) : r.blocks.map((b, i) => `<section class="ob" id="ob${i}">${b.tools ? `<div class="obh"><h2 class="obt">${b.th || E(b.t)}</h2><div class="obtools">${b.tools}</div></div>` : `<h2 class="obt">${b.th || E(b.t)}</h2>`}${b.sub ? `<div class="obsub">${b.sub}</div>` : ''}${b.h}</section>`).join('')) + '</div>';
     out.scrollTop = top;
-    $('#pnav').innerHTML = `<p class="pnh">${ic('doc')}출력</p>` + r.blocks.map((b, i) => `<button data-act="ob" data-i="${i}">${E(b.t)}</button>`).join('');
+    $('#pnav').innerHTML = `<p class="pnh">${ic('doc')}출력</p>` + r.blocks.map((b, i) => `<button data-act="ob" data-i="${i}">${E(b.t)}</button>${b.rec ? SL.recNav() : ''}`).join('');
     if (!out.dataset.spy) { out.dataset.spy = '1'; out.addEventListener('scroll', () => { if (!obLock) requestAnimationFrame(obSpy); }, { passive: true }); }
     obSpy();
-    $('#cmts').innerHTML = r.cmts.map(c => { const [who, l, col] = WHO[c.kind]; return `<div class="cmt"><span class="cav" style="--tc:${col}">${l}</span><div><p class="cw"><b>@${who}</b><span>방금 전</span></p><p>${c.txt}</p></div></div>`; }).join('');
-    $('#cmh').textContent = `해석 코멘트 ${r.cmts.length}개`;
+    const cs = (rv || r).cmts || []; $('#cmts').innerHTML = cs.map(c => { const [who, l, col] = WHO[c.kind]; return `<div class="cmt"><span class="cav" style="--tc:${col}">${l}</span><div><p class="cw"><b>@${who}</b><span>방금 전</span></p><p>${c.txt}</p></div></div>`; }).join('');
+    $('#cmh').textContent = `해석 코멘트 ${cs.length}개`;
     const sb = $('#saveBtn'); if (sb) { sb.classList.remove('on'); sb.disabled = !r.save; sb.innerHTML = ic('save') + (r.save ? (r.save.kind === 'test' ? '의사결정 로그에 저장' : '결과 저장') : '저장 항목 없음'); }
     mount(out);
   }
@@ -4375,6 +4816,7 @@ const X = (() => {
   /* ---------- 신호등 · 진행 상태 팝업 ---------- */
   const light = (s, cls = '') => `<span class="tlight ${cls}" data-s="${s}" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span>`;
   const LS = { g: ['정상', '분석 조건을 모두 만족했습니다. 결과를 해석해도 됩니다.'], y: ['주의', '결과는 나왔지만 확인할 점이 있습니다. 아래 경고를 읽어 보세요.'], r: ['중단', '분석을 실행할 수 없습니다. 변수 선택이나 데이터를 확인하세요.'] };
+  LS.w = ['대기', '아직 실행하지 않은 단계입니다. 실행 버튼을 누르면 계산합니다.'];
   const SC = { ok: '완료', warn: '주의', bad: '실패', todo: '대기', run: '진행 중' };
   function usedVars(id) { const o = st.o[id] || {}, names = new Set(cols().map(c => c.n)), out = []; Object.values(o).forEach(v => (Array.isArray(v) ? v : [v]).forEach(x => { if (typeof x === 'string' && names.has(x) && !out.includes(x)) out.push(x); })); return out; }
   function statusOf(r, err) {
@@ -4491,7 +4933,7 @@ const X = (() => {
     scrim: () => { document.body.classList.remove('drawer'); layout(); },
     cat: a => { st.cat = a.dataset.c; renderHome(); },
     clearQ: () => { st.q = ''; $('#q').value = ''; renderHome(); },
-    short: a => { const o = opt('visual'); o.type = 'hist'; o.x = a.dataset.v; go('visual'); },
+    short: a => { const o = opt('visual'); o.type = 'hist'; o.x = a.dataset.v; st.ran.add('visual'); go('visual'); },
     memo: () => memoOpen(),
     dsTog: () => { st.dsOpen = !st.dsOpen; renderSide(); },
     ds: a => { const s = D.SAMPLES[a.dataset.k]; st.dsOpen = false; loadDS(s.make(), `${s.name} 데이터를 불러왔습니다`); },
@@ -4507,13 +4949,14 @@ const X = (() => {
     restore: () => { st.ds = clone(st.orig); st.dl = null; toast('원본 데이터로 되돌렸습니다'); refresh(); },
     pg: a => { st.o.data.pg = (st.o.data.pg || 0) + +a.dataset.d; rerun(); },
     rmOut: () => { const o = opt('outlier'), R = outl(colv(o.v), o.method, o.k); if (!R.cnt) return toast('제거할 이상치가 없습니다'); st.ds.rows = st.ds.rows.filter((r, i) => !R.flags[i]); st.dl = null; toast(`${o.v}의 이상치 ${R.cnt}행을 제거했습니다 (원본 복원 가능)`); refresh(); },
-    save: () => { const s = st.cur && st.cur.save; if (!s) return; st.log.push({ ...s, time: new Date(), ds: st.ds.name }); const b = $('#saveBtn'); b.classList.add('on'); b.innerHTML = ic('check') + '저장됨'; toast(s.kind === 'test' ? '의사결정 로그에 저장했습니다' : '분석 기록에 저장했습니다'); },
+    save: () => { const s = st.cur && st.cur.save; if (!s) return; SL.recAdd(s); const b = $('#saveBtn'); b.classList.add('on'); b.innerHTML = ic('check') + '저장됨'; toast('의사결정 > 분석 기록에 결과를 저장했습니다'); },
     copy: () => copyText($('#out').innerText),
     copyReport: () => copyText($('#report').textContent),
     go: a => go(a.dataset.id),
+    runStep: a => { st.ran.add(a.dataset.id); go(a.dataset.id); },
     prev: () => { const i = MODS.indexOf(MOD[st.page]); if (i > 0) go(MODS[i - 1].id); },
     next: () => { const i = MODS.indexOf(MOD[st.page]); if (i < MODS.length - 1) go(MODS[i + 1].id); },
-    play: () => { if (st.page === 'dl') st.dl = null; rerun(); toast('분석을 다시 실행했습니다'); },
+    play: () => { st.ran.add(st.page); if (st.page === 'dl') st.dl = null; rerun(); toast('분석을 다시 실행했습니다'); },
     theater: () => { st.theater = !st.theater; $('.watch').classList.toggle('theater', st.theater); },
     full: () => { const p = $('#player'); if (document.fullscreenElement) document.exitFullscreen(); else if (p.requestFullscreen) p.requestFullscreen().catch(() => toast('전체 화면을 사용할 수 없습니다')); else toast('전체 화면을 사용할 수 없습니다'); },
     ob: a => {
@@ -4538,7 +4981,7 @@ const X = (() => {
     zcur: () => { const r = document.querySelector(`.zgrid input[value="${st.zoom}"]`); if (r) r.checked = true; },
     zfactory: () => { const r = document.querySelector('.zgrid input[value="100"]'); if (r) r.checked = true; },
     zsave: () => { const r = document.querySelector('.zgrid input:checked'), v = r ? +r.value : 100; saveZoomDef(v); closeModal(true); setZoom(v, true); const b = $('.zoom [data-act=zreset]'); if (b) b.title = `기본값 ${v}%로 되돌리기`; toast(`출력 뷰어 기본 배율을 ${v}%로 저장했습니다`); },
-    dlTrain: () => { st.dl = null; rerun(); }, dlPop, dlPopX: dlPopClose, dlPick, dlThr,
+    dlTrain: () => { st.ran.add('dl'); st.dl = null; rerun(); }, dlPop, dlPopX: dlPopClose, dlPick, dlThr,
     dlStop: () => { if (st.dl && st.dl.running) { st.dl.running = false; st.dl.stopped = true; st.dl.ms = performance.now() - st.dl.t0; rerun(); } },
     clearLog: () => { st.log = []; rerun(); toast('로그를 비웠습니다'); },
     delLog: a => { st.log.splice(+a.dataset.i, 1); rerun(); },
@@ -4558,7 +5001,7 @@ const X = (() => {
     },
     ncInfo, ncPopX: () => ncPopClose(),
     /* 메뉴 항목에서 다른 모듈로 이동 (예: Single Variable Tests → 가설검정) */
-    jump: a => { const id = a.dataset.id, o = opt(id); try { Object.assign(o, JSON.parse(a.dataset.set || '{}')); } catch (e) { /* 무시 */ } go(id); }
+    jump: a => { const id = a.dataset.id, o = opt(id); try { Object.assign(o, JSON.parse(a.dataset.set || '{}')); } catch (e) { /* 무시 */ } st.ran.add(id); go(id); }
   };
   const SL = window.SL = {};
   document.addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act] && !a.disabled) { e.preventDefault(); ACT[a.dataset.act](a); } else if (e.target.closest('.side a')) { document.body.classList.remove('drawer'); } });
@@ -4607,14 +5050,11 @@ const X = (() => {
   Object.assign(SL, {
     st, MOD, MODS, O, ACT, E, F, FP, HL, isNum, isMiss, cols, numC, catC, colv, numv, lv, ok, by, pairs, binCols, smallCats, clone, needNum,
     tbl, ci, cm, AL, fig, mount, tsel, outl, swRow, cmat, mlData, regMet, mlLin, mlLog, mlKnn, mlKm, ic, light, stepsHTML, LS, SC,
-    opt, rerun, renderOpts, renderSide, route, go, toast, copyText, refresh, loadDS, setData, readFile, modal, closeModal,
+    axRedraw, opt, rerun, renderOpts, renderSide, route, go, toast, copyText, refresh, loadDS, setData, readFile, modal, closeModal,
     get modalOpen() { return !!mdl; },
-    /* 시작: 샘플 데이터 + 미리 실행한 검정 4건 */
+    /* 시작: 샘플 데이터만 준비 (데이터 입력 · 이상치 탐지만 계산) */
     boot() {
       setData(D.SAMPLES.students.make());
-      [{ test: 't2', v: '기말고사', g: '성별', g1: '남', g2: '여' }, { test: 'anova', v: '중간고사', g: '반' }, { test: 'chi', c1: '성별', c2: '합격' }, { test: 'corr', v: '공부시간', v2: '기말고사' }].forEach(c => {
-        try { const o = Object.assign(testDef(), c); testFix(o); st.log.push({ ...testEntry(o, runTest(o)), time: new Date(), ds: st.ds.name, sample: true }); } catch (e) { console.error(e); }
-      });
       route();
     }
   });
@@ -4675,7 +5115,7 @@ const X = (() => {
   function dropMix(xs) {
     if (xs.length < 2 || xs.length > 10) return xs;
     const rows = st.ds.rows.filter(r => xs.every(c => isNum(r[c]))); if (rows.length < 3) return xs;
-    const constSum = cs => { const s = rows.map(r => cs.reduce((a, c) => a + r[c], 0)), m = S.mean(s); return Math.max(...s.map(v => Math.abs(v - m))) < 1e-6 * (Math.abs(m) || 1) + 1e-9; };
+    const constSum = cs => { const s = rows.map(r => cs.reduce((a, c) => a + r[c], 0)), m = S.mean(s); return S.max(s.map(v => Math.abs(v - m))) < 1e-6 * (Math.abs(m) || 1) + 1e-9; };
     for (let mask = (1 << xs.length) - 1; mask > 0; mask--) { const cs = xs.filter((_, i) => mask >> i & 1); if (cs.length >= 2 && constSum(cs)) return xs.filter(c => c !== cs[cs.length - 1]); }
     return xs;
   }
@@ -5097,12 +5537,12 @@ const X = (() => {
       const rows = rowsOK([...vs, o.my]); if (rows.length < 6) throw new Error('관측치가 부족합니다');
       const sums = rows.map(r => r[o.ma] + r[o.mb] + r[o.mc]), notMix = sums.some(s => Math.abs(s - sums[0]) > .02 * Math.abs(sums[0] || 1));
       const yv = rows.map(r => r[o.my]), ylo = S.min(yv), yhi = S.max(yv);
-      const pts = rows.map(r => ({ a: r[o.ma], b: r[o.mb], c: r[o.mc], col: C.cw((r[o.my] - ylo) / ((yhi - ylo) || 1)), t: `${o.ma} ${F(r[o.ma], 2)}, ${o.mb} ${F(r[o.mb], 2)}, ${o.mc} ${F(r[o.mc], 2)} → ${o.my} ${r[o.my]}` }));
+      const pts = rows.map(r => ({ a: r[o.ma], b: r[o.mb], c: r[o.mc], z: r[o.my], col: C.cw((r[o.my] - ylo) / ((yhi - ylo) || 1)), t: `${o.ma} ${F(r[o.ma], 2)}, ${o.mb} ${F(r[o.mb], 2)}, ${o.mc} ${F(r[o.mc], 2)} → ${o.my} ${r[o.my]}` }));
       if (notMix) cmts.push(cm('warn', `세 변수의 합이 행마다 달라서 비율로 바꿔(합 = 1) 그렸습니다. 원래 혼합물 비율이 아니라면 해석에 주의하세요.`));
       if (t === 'ternary') {
         const tb = [...rows].sort((a, b) => b[o.my] - a[o.my])[0], s = tb[o.ma] + tb[o.mb] + tb[o.mc];
         cmts.push(cm('info', `삼각형의 각 꼭짓점은 해당 성분 100%, 변 위는 두 성분만 섞은 배합입니다. 점 색은 ${E(o.my)} (빨강 = 높음). 가장 높은 ${E(o.my)}(${F(tb[o.my], 2)})는 ${E(o.ma)} ${F(tb[o.ma] / s * 100, 0)}% · ${E(o.mb)} ${F(tb[o.mb] / s * 100, 0)}% · ${E(o.mc)} ${F(tb[o.mc] / s * 100, 0)}% 배합입니다.`));
-        return out(fig((W, H) => C.ternary(W, H, { pts, labels: vs }), 'tall', '삼각 그래프') + `<p class="hint">색 척도: 파랑 ${F(ylo, 2)} → 빨강 ${F(yhi, 2)}</p>`);
+        return out(fig((W, H) => C.ternary(W, H, { pts, labels: vs, zl: o.my }), 'tall', '삼각 그래프'));
       }
       const P = rows.map(r => { const s = r[o.ma] + r[o.mb] + r[o.mc]; return [r[o.ma] / s, r[o.mb] / s, r[o.mc] / s]; });
       const fit = S.ols(P.map(([a, b, c]) => [a, b, c, a * b, a * c, b * c]), yv, true); if (!fit) throw new Error('혼합물 모형을 적합할 수 없습니다 (배합점이 부족합니다)');
@@ -5236,7 +5676,7 @@ const X = (() => {
     } catch (e) { toast(e.message); }
   };
   /* 홈 화면의 변수 쇼츠 → 기본 그래프 히스토그램 */
-  ACT.short = a => { const o = opt('visual'); o.type = 'basic'; o.sub = 'hist'; o.x = a.dataset.v; SL.go('visual'); };
+  ACT.short = a => { const o = opt('visual'); o.type = 'basic'; o.sub = 'hist'; o.x = a.dataset.v; SL.st.ran.add('visual'); SL.go('visual'); };
 
   /* 결과 창 그래프 제목 = 그래프 종류 선택 상자 */
   function titleSel(o) {
@@ -6080,7 +6520,7 @@ const X = (() => {
         return { eq: [{ h: 'Ŝ(t) = Π<sub>t<sub>i</sub> ≤ t</sub> (1 − d<sub>i</sub> / n<sub>i</sub>)', s: 'd = 그 시점의 사건 수, n = 위험에 놓인 수' }], blocks: [{ t: `Kaplan–Meier 생존 곡선 — ${o.t}`, h: fig((W, H) => C.kmPlot(W, H, { curves: fits, xl: o.t, ltitle: o.g || '', lg: [...fits.map((f, i) => ({ name: f.name === '전체' ? '생존 곡선 (전체)' : f.name, color: PAL[i % PAL.length] })), { name: '중앙 생존 (50%)', color: 'var(--mut)' }] }), 'tall', '생존 곡선') + '<p class="hint">계단은 사건이 일어난 시점, 작은 세로 눈금은 중도절단(관측 종료)입니다.</p>' }, { t: '요약', h: tbl(['그룹', 'N', '사건', '중도절단', '중앙 생존시간', ...(lr ? ['관측 사건', '기대 사건'] : [])], fits.map((f, i) => [E(f.name), f.n, f.events, f.n - f.events, f.median !== undefined ? F(f.median, 2) : '미도달', ...(lr ? [lr.O[i], F(lr.E[i], 2)] : [])])) + (lr ? `<p class="hint">로그순위 검정: χ² = ${F(lr.x2, 3)}, 자유도 ${lr.df}, p = ${FP(plr)}</p>` : '') }], cmts, save: { kind: 'note', name: '생존 분석', txt: `${o.t}: ${lr ? 'log-rank p ' + FP(plr) : '중앙 ' + F(fits[0].median, 1)}` } };
       }
       const wb = ML.weibull(T, Ev); if (!wb) throw new Error('사건이 3개 이상 필요합니다');
-      const km = ML.kmFit(T, Ev), tmax = Math.max(...T), Rf = t => Math.exp(-Math.pow(t / wb.eta, wb.beta)), lx = wb.pts.map(p => p[0]);
+      const km = ML.kmFit(T, Ev), tmax = S.max(T), Rf = t => Math.exp(-Math.pow(t / wb.eta, wb.beta)), lx = wb.pts.map(p => p[0]);
       const shape = wb.beta < .95 ? '초기 고장형 (β < 1): 시간이 지날수록 고장률이 줄어듭니다. 번인(burn-in)이나 출하 검사로 초기 불량을 걸러내세요.' : wb.beta <= 1.05 ? '우발 고장형 (β ≈ 1): 고장률이 일정합니다. 예방 교체가 효과 없고 예비품 관리가 중요합니다.' : `마모 고장형 (β = ${F(wb.beta, 2)} > 1): 오래 쓸수록 고장률이 오릅니다. B10 수명(${F(wb.b10, 0)}) 전에 예방 교체를 계획하세요.`;
       return { eq: [{ h: `R(${qv(o.t)}) = e<sup>−(${qv(o.t)} / ${qn(wb.eta)})<sup>${qn(wb.beta)}</sup></sup>`, s: `신뢰도 함수 · β = ${F(wb.beta, 3)}, η = ${F(wb.eta, 2)}` }], blocks: [{ t: `Weibull 수명 분포 — ${o.t}`, h: `<div class="g2">${fig((W, H) => C.scatter(W, H, { pts: wb.pts.map(p => ({ x: p[0], y: p[1], c: 0, t: `t = ${F(p[2], 1)}, F = ${F(p[3] * 100, 1)}%` })), xl: 'ln(시간)', yl: 'ln(−ln(1 − F))', line: { a: -wb.beta * Math.log(wb.eta), b: wb.beta }, lg: [{ name: '고장 시점 (순위 보정)', color: PAL[0] }, { name: 'Weibull 적합선', color: HL }] }), 'tall', 'Weibull 확률지')}${fig((W, H) => C.lines(W, H, { series: [{ name: 'Weibull 신뢰도 R(t)', pts: lin(0, tmax, 80).map(t => [t, Rf(t)]) }, { name: 'Kaplan–Meier', pts: km.steps.flatMap((s, i) => i ? [[s[0], km.steps[i - 1][1]], s] : [s]), dash: true }], ltitle: '', xl: o.t, yl: '신뢰도 (생존 확률)', yd: [0, 1], yfix: true }), 'tall', '신뢰도 곡선')}</div><p class="hint">왼쪽: 점이 직선에 가까우면 Weibull 분포가 잘 맞습니다 (R² = ${F(wb.r2, 3)}). 오른쪽: Weibull 곡선과 실제(Kaplan–Meier) 비교.</p>` }, { t: '수명 모수', h: tbl(['모수', '값', '의미'], [['형상 β', F(wb.beta, 3), '고장률 변화 (1보다 크면 마모)'], ['척도 η', F(wb.eta, 2), '63.2%가 고장 나는 시간'], ['B10 수명', F(wb.b10, 2), '10%가 고장 나는 시간'], ['평균 수명 (MTTF)', F(wb.mean, 2), ''], ['사건 / 전체', `${wb.fails} / ${wb.n}`, '중도절단은 Johnson 순위 보정'], ['확률지 R²', F(wb.r2, 3), '']], { txt: [0, 1, 2] }) }], cmts: [cm('info', `Weibull β = ${F(wb.beta, 2)}, η = ${F(wb.eta, 1)}. 평균 수명은 ${F(wb.mean, 1)}, 10%가 고장 나는 시간(B10)은 ${F(wb.b10, 1)}입니다.`), cm('good', shape), ...(wb.r2 < .9 ? [cm('warn', `확률지 R²가 ${F(wb.r2, 2)}로 낮아 Weibull 분포가 잘 맞지 않을 수 있습니다. 고장 원인이 섞여 있는지 확인하세요.`)] : [])], save: { kind: 'note', name: 'Weibull', txt: `β ${F(wb.beta, 2)}, η ${F(wb.eta, 1)}` } };
     }
@@ -6104,7 +6544,7 @@ const X = (() => {
     ui: o => (o.m === 'likert' ? row(SEL(o, 'g', 'By (그룹 비교)', [['', '(없음)'], ...smallCats().map(c => [c, c])])) : '') + O.multi('items', '문항 (정수 척도 1~5, 1~7 등)', likertCols(), o.items),
     run: o => {
       if (!o.items.length) throw new Error('리커트 척도(정수 1~5 등) 문항이 필요합니다. 마케팅 예시 데이터에 만족도·재구매의향·추천의향이 있습니다.');
-      const all = o.items.flatMap(numv), lo = Math.min(...all), hi = Math.max(...all), K = hi - lo + 1, t2 = v => v.filter(x => x >= hi - 1).length / v.length, b2 = v => v.filter(x => x <= lo + 1).length / v.length;
+      const all = o.items.flatMap(numv), lo = S.min(all), hi = S.max(all), K = hi - lo + 1, t2 = v => v.filter(x => x >= hi - 1).length / v.length, b2 = v => v.filter(x => x <= lo + 1).length / v.length;
       if (o.m === 'alpha') {
         if (o.items.length < 2) throw new Error('문항이 2개 이상 필요합니다');
         const rows = rowsOK(o.items), X = rows.map(r => o.items.map(c => r[c])), k = o.items.length, tot = X.map(r => S.sum(r)), alpha = X0 => { const kk = X0[0].length; const vs = Array.from({ length: kk }, (_, j) => S.variance(X0.map(r => r[j]))); return kk / (kk - 1) * (1 - S.sum(vs) / S.variance(X0.map(r => S.sum(r)))); };
@@ -6290,7 +6730,7 @@ const X = (() => {
   }
   function rfScore(P, nt, seed = 7) {
     const { Z, n, p } = P;
-    if (n < 10) throw new Error('랜덤 포레스트 근접도에는 관측치가 10개 이상 필요합니다');
+    if (n < 10) throw new Error('랜덤 포레스트 근접도에는 관측치가 10개 이상 필요합니다'); if (n > 3000) throw new Error('랜덤 포레스트 근접도는 3,000행 이하에서만 계산합니다 (근접도 행렬 크기)');
     const r = D.rng(seed);
     /* 비지도 랜덤 포레스트: 실제 데이터 vs 각 열을 독립적으로 섞은 합성 데이터를 구분하도록 학습 */
     const syn = Array.from({ length: n }, () => Array.from({ length: p }, (_, j) => Z[Math.floor(r() * n)][j]));
@@ -6446,7 +6886,7 @@ const X = (() => {
       syncClean(o, R);
 
       /* 1) 메인 그래프: X · Y 축을 사용자가 선택 */
-      const capY = Math.max(cur.thr * 3, ...cur.score.filter((_, i) => !cur.flag[i]).map(v => v * 1.3), 1);
+      const capY = cur.score.reduce((m, v, i) => cur.flag[i] ? m : Math.max(m, v * 1.3), Math.max(cur.thr * 3, 1));
       const axV = (k, i) => k === '_row' ? i + 1 : k === '_score' ? (R.rowScore[i] === null ? NaN : Math.min(R.rowScore[i], capY)) : rows[i][k];
       const axL = k => k === '_row' ? '행 번호' : k === '_score' ? M.sl : k;
       const pts = rows.map((r, i) => { const x = axV(o.px, i), y = axV(o.py, i); return isNum(x) && isNum(y) ? { x, y, hl: R.rowFlag[i] === true, c: R.rowFlag[i] === null ? 2 : 0, t: `${i + 1}행 · ${axL(o.px)} ${F(x, 3)}, ${axL(o.py)} ${F(y, 3)}${R.rowFlag[i] ? ' · 이상치' : ''}` } : null; }).filter(Boolean);
@@ -6566,6 +7006,217 @@ const X = (() => {
   if (mm) { mm.meta = 'IQR · Z · MAD · 마할라노비스 · LOF · Isolation Forest · 랜덤 포레스트'; mm.desc = '단변량 기준(IQR, Z-점수, 수정 Z-점수)은 변수마다 정상 범위를 벗어난 값을 찾고, 다변량 기준(마할라노비스 거리, LOF, Isolation Forest, 랜덤 포레스트 근접도)은 여러 변수의 조합이 드문 행을 찾습니다. 합의 투표는 7개 방법의 판정을 모읍니다. 마지막으로 이후 분석을 원본 데이터로 할지, 이상치를 뺀 데이터로 할지 고릅니다.'; }
 })();
 
+</script>
+<script>
+/* colorbar.js — 색 막대 클릭 → 색 범위(bin) · 색 유형 설정 창 (등고선, 곡면, 혼합물 프로파일러, 삼각 그래프, 셀 플롯 공통) */
+(() => {
+  'use strict';
+  const { ACT, E, modal, closeModal, toast } = SL, AX = C.AX, $ = s => document.querySelector(s);
+  let cur = null; /* { ck, inf, prev } */
+  const nf = v => isFinite(v) ? +(+v).toPrecision(6) : '';
+  const grad = st => `linear-gradient(90deg, ${st.map(c => `rgb(${c.join(',')})`).join(', ')})`;
+  const opts = (arr, v) => arr.map(([a, b]) => `<option value="${a}"${String(v ?? '') === String(a) ? ' selected' : ''}>${b}</option>`).join('');
+  const redraw = () => SL.axRedraw(k => k === cur.ck.split('|')[0]);
+  const setCfg = c => { if (c && Object.keys(c).length) AX.cfg[cur.ck] = c; else delete AX.cfg[cur.ck]; };
+
+  function open(g) {
+    const el = g.closest('.fig'), key = el && el.dataset.axk, ck = key + '|cb', inf = key && AX.info[ck]; if (!inf) return;
+    const c = AX.cfg[ck] || {}; cur = { ck, inf: { ...inf }, prev: AX.cfg[ck] ? JSON.parse(JSON.stringify(AX.cfg[ck])) : null };
+    const by = c.edges ? 'edges' : c.step ? 'step' : c.nbin ? 'n' : '', th = c.theme || 'cw', cc = c.cols || ['#283cff', '#bebebe', '#ff0a0a'];
+    const w = modal(`<div class="cbdlg"><p class="hint">${E(el.getAttribute('aria-label') || '그래프')} · 데이터 범위 ${nf(inf.zl)} ~ ${nf(inf.zh)}. 바꾸는 즉시 그래프에 반영됩니다.</p>
+      <div>
+        <h4>값 범위와 구간 (bin)</h4>
+        <div class="axg">
+          <label class="fld"><span>최솟값</span><input type="number" step="any" id="cb-min" value="${nf(c.min)}" placeholder="${nf(inf.zl)}"></label>
+          <label class="fld"><span>최댓값</span><input type="number" step="any" id="cb-max" value="${nf(c.max)}" placeholder="${nf(inf.zh)}"></label>
+          <label class="fld"><span>구간 나누는 방법</span><select id="cb-by">${opts([['', `자동 (${inf.L}개)`], ['n', '구간 수 지정'], ['step', '구간 너비 지정'], ['edges', '경계값 직접 입력']], by)}</select></label>
+          <label class="fld" data-by="n"><span>구간 수 (1~60)</span><input type="number" step="1" min="1" max="60" id="cb-n" value="${nf(c.nbin || inf.n)}"></label>
+          <label class="fld" data-by="step"><span>구간 너비</span><input type="number" step="any" min="0" id="cb-step" value="${nf(c.step || inf.edges[1] - inf.edges[0])}"></label>
+          <label class="fld"><span>색 표시</span><select id="cb-mode">${opts([['', '자동'], ['step', '구간별 (계단)'], ['grad', '연속 (그라데이션)']], c.mode || '')}</select></label>
+        </div>
+        <label class="fld wide" data-by="edges"><span>경계값 (작은 값부터, 빈칸이나 쉼표로 구분)</span><input type="text" id="cb-edges" value="${E((c.edges || inf.edges.map(nf)).join('  '))}" spellcheck="false"></label>
+        <h4>색 유형</h4>
+        <div class="cbth" role="radiogroup" aria-label="색 유형">${Object.entries(C.CBT).map(([k, [nm, st]]) => `<label><input type="radio" name="cb-th" value="${k}"${k === th ? ' checked' : ''}><i style="background:${grad(st)}"></i>${E(nm)}</label>`).join('')}<label><input type="radio" name="cb-th" value="custom"${th === 'custom' ? ' checked' : ''}><i id="cb-csw"></i>사용자 지정</label></div>
+        <div class="cbchk" data-cust><label>낮음 <input type="color" id="cb-c0" value="${cc[0]}"></label><label>중간 <input type="color" id="cb-c1" value="${cc[1]}"></label><label>높음 <input type="color" id="cb-c2" value="${cc[2]}"></label></div>
+        <div class="cbchk"><label><input type="checkbox" id="cb-rev"${c.rev ? ' checked' : ''}>색 순서 뒤집기</label>${inf.line ? `<label><input type="checkbox" id="cb-line"${c.line === false ? '' : ' checked'}>경계선(등고선) 표시</label>` : ''}</div>
+        <h4>제목과 글자</h4>
+        <div class="axg">
+          <label class="fld"><span>제목</span><input type="text" id="cb-title" value="${E(c.title || '')}" placeholder="${E(inf.label)}" maxlength="40"></label>
+          <label class="fld"><span>글자 크기</span><select id="cb-font">${opts([['', '기본 (12.5)'], ...[9, 10, 11, 12, 13, 14, 16, 18, 20].map(v => [v, v + 'px'])], c.font || '')}</select></label>
+          <label class="fld"><span>숫자 형식</span><select id="cb-fmt">${opts([['', '자동'], ['int', '정수'], ['fixed', '소수 고정'], ['comma', '천 단위 + 소수'], ['sci', '지수']], c.fmt || '')}</select></label>
+          <label class="fld" data-dec><span>소수 자릿수</span><input type="number" step="1" min="0" max="8" id="cb-dec" value="${isFinite(c.dec) ? c.dec : 1}"></label>
+        </div>
+      </div>
+      <div class="cbpv"><h4>미리보기</h4><svg viewBox="0 0 200 300" id="cb-pv" aria-hidden="true"></svg></div>
+      <p class="err" id="cb-err" role="alert" hidden></p>
+      <div class="zfoot"><button class="btn ghost" data-act="cbReset">기본으로 되돌리기</button><span class="sp"></span><button class="btn ghost" data-act="mclose">취소</button><button class="btn pri" data-act="cbOk">확인</button></div></div>`,
+      { title: '색 범위 설정', onClose: () => { if (!cur) return; setCfg(cur.prev); redraw(); cur = null; } });
+    w.querySelector('.mbox').style.width = 'min(780px, 100%)';
+    const live = () => apply();
+    w.addEventListener('input', live); w.addEventListener('change', live);
+    w.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); ACT.cbOk(); } });
+    apply();
+  }
+  /* 입력값 → 설정. 잘못된 값이면 { err } */
+  function read() {
+    const v = id => ($('#cb-' + id) || {}).value ?? '', n = id => v(id) === '' ? NaN : +v(id), c = {}, I = cur.inf, by = v('by');
+    if (by === 'edges') {
+      const a = v('edges').split(/[\s;,]+/).filter(Boolean).map(Number);
+      if (a.some(x => !isFinite(x))) return { err: '경계값에는 숫자만 입력하세요.' };
+      const u = [...new Set(a)].sort((p, q) => p - q); if (u.length < 2) return { err: '경계값을 2개 이상 입력하세요.' }; if (u.length > 61) return { err: '구간은 60개까지 나눌 수 있습니다.' };
+      c.edges = u;
+    } else {
+      if (isFinite(n('min'))) c.min = n('min'); if (isFinite(n('max'))) c.max = n('max');
+      const lo = c.min ?? I.zl, hi = c.max ?? I.zh; if (!(hi > lo)) return { err: `최솟값(${nf(lo)})은 최댓값(${nf(hi)})보다 작아야 합니다.` };
+      if (by === 'n') { const k = Math.round(n('n')); if (!(k >= 1 && k <= 60)) return { err: '구간 수는 1~60 사이로 입력하세요.' }; c.nbin = k; }
+      if (by === 'step') { const s = n('step'); if (!(s > 0)) return { err: '구간 너비는 0보다 커야 합니다.' }; if ((hi - lo) / s > 58) return { err: `구간이 너무 많습니다. 너비를 ${nf((hi - lo) / 58)} 이상으로 입력하세요.` }; c.step = s; }
+    }
+    const th = ($('input[name=cb-th]:checked') || {}).value; if (th && th !== 'cw') c.theme = th; if (th === 'custom') c.cols = [v('c0'), v('c1'), v('c2')];
+    if ($('#cb-rev').checked) c.rev = true; if ($('#cb-line') && !$('#cb-line').checked) c.line = false;
+    if (v('mode')) c.mode = v('mode'); if (v('title').trim()) c.title = v('title').trim(); if (v('font')) c.font = +v('font');
+    if (v('fmt')) { c.fmt = v('fmt'); c.dec = isFinite(n('dec')) ? Math.max(0, Math.min(8, n('dec'))) : 1; }
+    return { c };
+  }
+  function apply() {
+    if (!cur || !$('.cbdlg')) return false;
+    const by = $('#cb-by').value; document.querySelectorAll('.cbdlg [data-by]').forEach(e => { e.hidden = e.dataset.by !== by; });
+    ['min', 'max'].forEach(k => { $('#cb-' + k).disabled = by === 'edges'; });
+    $('.cbdlg [data-cust]').hidden = ($('input[name=cb-th]:checked') || {}).value !== 'custom'; $('.cbdlg [data-dec]').hidden = !['fixed', 'comma', 'sci'].includes($('#cb-fmt').value);
+    $('#cb-csw').style.background = `linear-gradient(90deg, ${['c0', 'c1', 'c2'].map(k => $('#cb-' + k).value).join(', ')})`;
+    const r = read(), er = $('#cb-err'); er.hidden = !r.err; er.textContent = r.err || ''; if (r.err) return false;
+    setCfg(r.c); redraw();
+    const B = C.cbar(cur.inf.zl, cur.inf.zh, { L: cur.inf.L, mode: cur.inf.dmode, label: cur.inf.label }, r.c); $('#cb-pv').innerHTML = B.draw(Math.min(195, 100 + B.w / 2), 34, 250);
+    return true;
+  }
+  Object.assign(ACT, {
+    cbOk: () => { if (!cur || !apply()) return; cur = null; closeModal(true); toast('색 범위 설정을 적용했습니다'); },
+    cbReset: () => { if (!cur) return; setCfg(null); redraw(); cur = null; closeModal(true); toast('색 범위를 기본으로 되돌렸습니다'); }
+  });
+  document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('#out .cbk'); if (g) { e.preventDefault(); open(g); } });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('cbk')) { e.preventDefault(); open(e.target); } });
+})();
+
+</script>
+<script>
+/* records.js — 결과 저장: 저장한 순간의 출력 화면을 보관하고, 의사결정 > 분석 기록에서 열기·이름 변경·순서 이동·삭제 */
+(() => {
+  'use strict';
+  const { st, ACT, E, ic, toast, rerun, MOD } = SL;
+  let seq = 0;
+  const get = id => st.log.find(e => e.id === id), when = d => d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const brief = e => e.kind === 'test' ? `${e.vars} · ${e.statTxt}, p ${e.p < .001 ? '< .001' : '= ' + e.p.toFixed(3)}` : e.txt || '';
+
+  /* ---------- 출력 화면 → 정지 사본 (그래프 SVG 포함, 조작 요소는 글자로) ---------- */
+  function snap(out, id) {
+    const src = out.querySelector('.zw'), c = src.cloneNode(true);
+    const ff = src.querySelectorAll('.fig'), sc = src.querySelectorAll('select, input, textarea');
+    const val = el => el.tagName === 'SELECT' ? [...el.selectedOptions].map(o => o.textContent.trim()).join(', ') : el.value;
+    const span = (cls, txt) => { const x = document.createElement('span'); x.className = cls; x.textContent = txt; return x; };
+    c.querySelectorAll('.fig').forEach((el, i) => {
+      const o = ff[i], h = o.clientHeight; if (h) { el.style.height = h + 'px'; el.style.minHeight = '0'; } el.style.maxWidth = '100%';
+      el.classList.remove('rsz', 'brush', 'r3d');
+      el.querySelectorAll('.fgrip, .axhit, .pfhit, .brushR').forEach(x => x.remove());
+    });
+    /* 입력 요소 → 저장 시점의 값 */
+    c.querySelectorAll('select, input, textarea').forEach((el, i) => {
+      const o = sc[i], ty = o.type;
+      if (ty === 'checkbox' || ty === 'radio') { if (!o.checked) { const lb = el.closest('label'); if (lb) lb.remove(); else el.remove(); } else el.remove(); }
+      else if (['file', 'hidden', 'search', 'color', 'button', 'submit'].includes(ty)) el.remove();
+      else el.replaceWith(span('rsv', val(o)));
+    });
+    c.querySelectorAll('.pfpick').forEach(b => b.replaceWith(span('rpf', b.textContent.trim() + ' ')));
+    c.querySelectorAll('.obsel .rsv, .obsel-c, .brb:not(.on), .brb-h, .lghit, .cbhit, .alin').forEach(e => e.remove());
+    c.querySelectorAll('.lgsb').forEach(e => e.parentNode.remove());
+    c.querySelectorAll('.lgk').forEach(e => { e.classList.remove('lgk'); e.removeAttribute('aria-label'); });
+    c.querySelectorAll('button, a.btn').forEach(b => {
+      if (b.querySelector('.fig') || b.closest('td, th') || b.classList.contains('smc')) { const d = document.createElement(b.closest('td, th') ? 'span' : 'div'); d.className = b.className; d.style.cssText = b.style.cssText; d.append(...b.childNodes); b.replaceWith(d); } else b.remove();
+    });
+    c.querySelectorAll('a[href]').forEach(a => a.removeAttribute('href'));
+    c.querySelectorAll('label').forEach(l => { const d = document.createElement('span'); d.className = l.className; d.append(...l.childNodes); l.replaceWith(d); });
+    const ids = new Set();
+    c.querySelectorAll('*').forEach(el => {
+      ['data-act', 'data-k', 'data-f', 'data-live', 'data-axk', 'data-pl', 'data-r', 'data-fac', 'contenteditable', 'tabindex', 'draggable'].forEach(a => el.removeAttribute(a));
+      if (el.getAttribute('role') === 'button') el.removeAttribute('role');
+      el.classList.remove('lgd', 'cbk', 'rot3d', 'axclk');
+      if (el.id) { if (el.closest('svg')) ids.add(el.id); else el.removeAttribute('id'); }
+    });
+    c.querySelectorAll('.obsub, .obtools, .orow').forEach(x => { if (!x.textContent.trim() && !x.querySelector('svg')) x.remove(); });
+    /* SVG 안의 id(그라데이션·자르기 영역)가 화면의 다른 그림과 겹치지 않게 */
+    if (ids.size) c.querySelectorAll('svg *').forEach(el => { for (const a of el.attributes) { if (a.name === 'id' && ids.has(a.value)) a.value = id + a.value; else a.value = a.value.replace(/url\((["']?)#([^)"']+)\1\)/g, (m, q, k) => ids.has(k) ? `url(#${id}${k})` : m).replace(/^#(.+)$/, (m, k) => (a.name === 'href' || a.name === 'xlink:href') && ids.has(k) ? '#' + id + k : m); } });
+    return c.innerHTML;
+  }
+  SL.recAdd = s => {
+    const id = 'rec' + (++seq), out = document.getElementById('out'), used = new Set(st.log.map(e => e.title));
+    const base = s.kind === 'test' && s.vars ? `${s.name} — ${s.vars}` : s.name; let title = base; for (let k = 2; used.has(title); k++) title = `${base} (${k})`;
+    st.log.push({ ...s, id, title, page: st.page, time: new Date(), ds: st.ds.name, rows: st.ds.rows.length, cmts: (st.cur.cmts || []).slice(), html: snap(out, id) });
+  };
+
+  /* ---------- 화면 조각 ---------- */
+  const rb = (act, icon, lab, id) => `<button type="button" class="rb" data-act="${act}" data-id="${id}" aria-label="${E(lab)}" title="${E(lab)}">${ic(icon)}</button>`;
+  SL.recNav = () => st.log.length ? `<ul class="recs" data-recs aria-label="저장된 분석 결과">${st.log.map(e => `<li class="ritem${e.id === st.rec ? ' on' : ''}" data-id="${e.id}"><button type="button" class="rnm" data-act="recOpen" data-id="${e.id}" title="${E(e.title)} · 끌어서 순서 이동, 더블클릭(F2) 이름 변경"${e.id === st.rec ? ' aria-current="true"' : ''}><span class="rtt">${E(e.title)}</span></button>${rb('recRen', 'edit', '이름 변경', e.id)}</li>`).join('')}</ul>` : '';
+  SL.recList = () => st.log.length ? `<p class="hint">항목을 누르면 저장한 결과가 열립니다. 끌어서 순서를 바꾸고(키보드는 Alt+↑↓), 연필 버튼이나 더블클릭으로 이름을 바꿉니다.</p><ul class="recl" data-recs>${st.log.map(e => `<li class="ritem" data-id="${e.id}"><span class="rgrip" aria-hidden="true">⠿</span><button type="button" class="rnm" data-act="recOpen" data-id="${e.id}"><span class="rtt">${E(e.title)}</span><small>${E(MOD[e.page] ? MOD[e.page].t : '')} · ${E(e.ds)} · ${when(e.time)}</small><small>${E(brief(e))}</small></button>${rb('recRen', 'edit', '이름 변경', e.id)}${rb('recDel', 'trash', '삭제', e.id)}</li>`).join('')}</ul>` : '<p class="empty">아직 저장한 결과가 없습니다. 각 분석 화면에서 <b>결과 저장</b>을 누르면 그때의 그래프와 표가 여기에 모입니다.</p>';
+  SL.recView = e => `<div class="rvh ritem" data-id="${e.id}"><button type="button" class="btn ghost sm" data-act="recBack">← 의사결정</button><h2 class="rvt"><span class="rtt">${E(e.title)}</span></h2>${rb('recRen', 'edit', '이름 변경', e.id)}${rb('recDel', 'trash', '삭제', e.id)}<p>${E(MOD[e.page] ? MOD[e.page].full || MOD[e.page].t : '')} · ${E(e.ds)} (${e.rows.toLocaleString()}행) · ${when(e.time)}에 저장한 화면</p></div><div class="rview">${e.html}</div>`;
+
+  /* ---------- 동작 ---------- */
+  const show = id => { st.rec = id; rerun(); const o = document.getElementById('out'); if (o) o.scrollTop = 0; };
+  const ob0 = ACT.ob;
+  const toRec = () => { const n = document.querySelector('#pnav .recs'), b = n && n.previousElementSibling; if (b) ob0(b); };
+  function rename(li) {
+    const e = li && get(li.dataset.id), sp = li && li.querySelector('.rtt'); if (!e || !sp || li.querySelector('.rin')) return;
+    const host = sp.closest('.rnm') || sp, inp = document.createElement('input'); inp.className = 'rin'; inp.value = e.title; inp.maxLength = 80; inp.setAttribute('aria-label', '결과 이름');
+    host.hidden = true; host.after(inp); inp.focus(); inp.select();
+    let done = false;
+    const end = save => { if (done) return; done = true; const v = inp.value.trim(); if (save && v && v !== e.title) { e.title = v; toast('이름을 바꿨습니다'); } if (st.page === 'decision') rerun(); };
+    inp.addEventListener('keydown', k => { k.stopPropagation(); if (k.isComposing) return; if (k.key === 'Enter') end(true); else if (k.key === 'Escape') end(false); });
+    inp.addEventListener('blur', () => end(true));
+  }
+  Object.assign(ACT, {
+    ob: a => { if (st.page === 'decision' && st.rec) { st.rec = null; rerun(); } ob0(a); },
+    recOpen: a => show(a.dataset.id),
+    recBack: () => { st.rec = null; rerun(); toRec(); },
+    recRen: a => rename(a.closest('.ritem')),
+    recDel: a => { const e = get(a.dataset.id); if (!e) return; SL.modal(`<p><b>${E(e.title)}</b> 결과를 삭제할까요? 되돌릴 수 없습니다.</p><div class="zfoot"><span class="sp"></span><button class="btn ghost" data-act="mclose">취소</button><button class="btn pri" data-act="recDelOk" data-id="${e.id}">삭제</button></div>`, { title: '저장한 결과 삭제' }); },
+    recDelOk: a => { SL.closeModal(true); const id = a.dataset.id, was = st.rec === id; st.log = st.log.filter(e => e.id !== id); if (was) st.rec = null; rerun(); if (was) toRec(); toast('저장한 결과를 삭제했습니다'); }
+  });
+  document.addEventListener('change', e => { if (st.rec && e.target.closest && e.target.closest('#opts')) st.rec = null; }, true);
+  document.addEventListener('keydown', e => {
+    const b = e.target.closest && e.target.closest('.ritem .rnm'); if (!b) return; const li = b.closest('.ritem'), up = e.key === 'ArrowUp';
+    if (e.key === 'F2') { e.preventDefault(); rename(li); }
+    else if (e.altKey && (up || e.key === 'ArrowDown')) {
+      e.preventDefault(); const i = st.log.findIndex(x => x.id === li.dataset.id), j = i + (up ? -1 : 1); if (j < 0 || j >= st.log.length) return;
+      const sel = li.closest('.recs') ? '#pnav' : '#out'; [st.log[i], st.log[j]] = [st.log[j], st.log[i]]; rerun();
+      const n = document.querySelector(`${sel} .ritem[data-id="${li.dataset.id}"] .rnm`); if (n) n.focus();
+    }
+  });
+
+  /* ---------- 마우스로 순서 이동 ---------- */
+  let D = null, skip = false;
+  document.addEventListener('pointerdown', e => {
+    skip = false; if (e.button || !e.target.closest) return; const li = e.target.closest('[data-recs] .ritem'); if (!li || e.target.closest('.rb, .rin')) return;
+    if (e.pointerType === 'touch' && !e.target.closest('.rgrip')) return;
+    D = { li, ul: li.parentNode, y: e.clientY, on: false };
+  });
+  document.addEventListener('pointermove', e => {
+    if (!D) return; if (!D.on) { if (Math.abs(e.clientY - D.y) < 5) return; D.on = true; D.li.classList.add('drag'); document.body.classList.add('recdrag'); }
+    e.preventDefault();
+    const sc = D.ul.closest('#pnav') || document.getElementById('out'), r = sc.getBoundingClientRect(); if (e.clientY < r.top + 24) sc.scrollTop -= 8; else if (e.clientY > r.bottom - 24) sc.scrollTop += 8;
+    const next = [...D.ul.children].find(x => { if (x === D.li) return false; const q = x.getBoundingClientRect(); return e.clientY < q.top + q.height / 2; }) || null;
+    if (next !== D.li.nextElementSibling || (!next && D.ul.lastElementChild !== D.li)) D.ul.insertBefore(D.li, next);
+  });
+  const drop = ok => {
+    if (!D) return; const d = D; D = null; if (!d.on) return;
+    d.li.classList.remove('drag'); document.body.classList.remove('recdrag'); skip = true; setTimeout(() => { skip = false; }, 50);
+    if (ok && d.ul.isConnected) { const ids = [...d.ul.children].map(x => x.dataset.id); st.log.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); }
+    setTimeout(() => { if (st.page === 'decision') rerun(); }, 0);
+  };
+  document.addEventListener('pointerup', () => drop(true)); document.addEventListener('pointercancel', () => drop(false));
+  document.addEventListener('click', e => {
+    if (skip) { skip = false; e.preventDefault(); e.stopPropagation(); return; }
+    /* 더블클릭 = 이름 변경 (첫 클릭에서 목록이 다시 그려지므로 클릭 횟수로 판단) */
+    const li = e.detail === 2 && e.target.closest && e.target.closest('#pnav .ritem, .rvh');
+    if (li && !e.target.closest('.rb, .btn, .rin')) { e.preventDefault(); e.stopPropagation(); rename(li); }
+  }, true);
+})();
 </script>
 <script>
 /* theme.js — 페이지 테마: White · Black · 사용자 지정 (배경 · 글자 · 강조색)
@@ -6764,7 +7415,7 @@ const X = (() => {
       ds.fmt = '직접 입력'; progress(ds, '직접 입력', true);
     },
     eBack: () => openEntry(),
-    pgo: a => { closeModal(); go(a.dataset.id); }
+    pgo: a => { closeModal(); st.ran.add(a.dataset.id); go(a.dataset.id); }
   });
 
   /* ---------- 분석 진행 팝업: 단계별 신호등 ---------- */
