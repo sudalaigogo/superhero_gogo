@@ -980,6 +980,38 @@ body.recdrag, body.recdrag * { cursor: grabbing !important; user-select: none; }
 .rview .axsel.ax-y .rsv { transform: rotate(-90deg); white-space: nowrap; flex: none; font-size: 13px; }
 .rview .axsel.ax-x .rsv { font-size: 13px; }
 .rview .fig svg [data-tip] { cursor: default; }
+.pnav .ritem .rb.rcap { opacity: .65; }
+.pnav .ritem:hover .rb.rcap, .pnav .ritem.on .rb.rcap { opacity: 1; }
+.rb.rcap .ico { fill: none; }
+.capdlg .capv { max-height: min(68vh, 900px); overflow: auto; border: 1px solid var(--line2); border-radius: 10px; margin: 8px 0 14px; background: repeating-conic-gradient(rgba(128,128,128,.12) 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+.capdlg .capv img { display: block; width: 100%; height: auto; }
+.capw .caph { border-bottom: 2px solid var(--line2); margin: 0 0 20px; padding: 0 0 10px; }
+.capw .caph h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+.capw .caph p, .capw .capf { margin: 0; color: var(--mut); font-size: 12.5px; }
+.capw .capc { margin: 8px 0 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; }
+.capw .capc h3 { margin: 0 0 6px; font-size: 14px; }
+.capw .capc ul { margin: 0; padding-left: 18px; }
+.capw .capc li { margin: 3px 0; }
+.capw .capc li.cc-warn::marker { color: #d93025; }
+.capw .capc li.cc-good::marker { color: #137333; }
+.capw .capf { text-align: right; }
+
+/* 왼쪽 고정바 맨 아래: 만든 사람 */
+.side { display: flex; flex-direction: column; }
+.side > * { flex: none; }
+.smade { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 14px 12px 6px; color: var(--mut); font-size: 14px; white-space: nowrap; }
+.smav { width: 34px; height: 34px; border-radius: 50%; background: var(--chip2); display: grid; place-items: center; flex: none; }
+.smav svg { width: 22px; height: 22px; fill: var(--mut); }
+body[data-s=mini] .smade { flex-direction: column; gap: 4px; padding: 12px 2px 6px; font-size: 9.5px; white-space: normal; text-align: center; line-height: 1.25; }
+body[data-s=mini] .smav { width: 30px; height: 30px; }
+body[data-s=mini] .smav svg { width: 19px; height: 19px; }
+body[data-s=mini] .smn { display: block; white-space: nowrap; }
+.tk.vl.cil { font-weight: 400; fill: var(--mut); }
+.top .lgedit { width: 30px; height: 30px; margin-left: -2px; opacity: .55; flex: none; }
+.top .lgedit .ico { width: 17px; height: 17px; }
+.top .lgedit:hover, .top .lgedit:focus-visible { opacity: 1; }
+.top .logo b { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) { .top .lgedit { display: none; } }
 
 </style>
 <meta name="theme-color" content="#0f0f0f">
@@ -990,8 +1022,9 @@ body.recdrag, body.recdrag * { cursor: grabbing !important; user-select: none; }
   <button class="ib" data-act="menu" aria-label="메뉴"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <a class="logo" href="#home" aria-label="StatLab 홈">
     <svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="#ff0033"/><rect x="8" y="13" width="4" height="6" rx="1" fill="#fff"/><rect x="15" y="9" width="4" height="10" rx="1" fill="#fff"/><rect x="22" y="5" width="4" height="14" rx="1" fill="#fff"/></svg>
-    <b>StatLab</b><sup>KR</sup>
+    <b id="brandName">StatLab</b><sup>KR</sup>
   </a>
+  <button class="ib lgedit" id="brandEdit" data-act="brandEdit" aria-label="제목 바꾸기" title="제목 바꾸기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button>
   <button class="ib hbar" id="hbar" data-act="hostBar" aria-label="위쪽 바 숨기기" title="위쪽 바 숨기기 (전체 화면)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="hb-up" d="M7 14l5-5 5 5"/><path class="hb-dn" d="M7 10l5 5 5-5"/><path d="M5 4h14M5 20h14" opacity=".55"/></svg></button>
   <button class="ib hbar" id="tbar" data-act="topBar" aria-label="StatLab 바 접기" title="StatLab 바 접기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="5" rx="1.5"/><path d="M8.5 18l3.5-3.5 3.5 3.5"/></svg></button>
   <form class="search" id="searchForm" role="search">
@@ -2079,16 +2112,19 @@ const C = (() => {
     const ND = !cl && o.nest && gs.length && gs[0].parts ? gs[0].parts.length : 0;
     const A = axes(W, H, [0, 1], [S.min(all), S.max(all)], { yl: o.yl, noX: true, mb: ND > 1 ? 16 + 18 * ND : 34, mt: L ? L.mt : undefined, catX: cl ? gs.filter((_, i) => i % cl === 0).map(q => q.lab ?? q.name) : gs.map(q => q.name) }); let g = A.g;
     const k = gs.length, bw = (W - A.m.l - A.m.r) / k;
+    /* 5% · 95% · 중앙값 글자: 가장 긴 값에 맞춰 모든 상자에 같은 형식으로 (자리가 넉넉하면 '95% 값', 아니면 값만) */
+    const LW = o.p595 ? Math.max(1, ...gs.filter(q => q.values.length).flatMap(q => { const s = S.sorted(q.values); return [.05, .5, .95].map(p => fmt(S.quantile(s, p, true)).length); })) : 0;
     gs.forEach((gr, i) => {
       if (cl && i % cl === 0) { const cx0 = A.m.l + bw * (i + cl / 2); if (i) g += `<line x1="${r1(A.m.l + bw * i)}" x2="${r1(A.m.l + bw * i)}" y1="${A.m.t}" y2="${H - A.m.b}" class="gl"/>`; g += catLabel(A, H, cx0, gr.lab ?? gr.name, bw * cl); }
       if (!gr.values.length) return;
       const s = S.sorted(gr.values), q1 = S.quantile(s, .25, true), md = S.quantile(s, .5, true), q3 = S.quantile(s, .75, true), iq = q3 - q1, lf = q1 - 1.5 * iq, hf = q3 + 1.5 * iq;
       const wl = s.find(v => v >= lf), wh = [...s].reverse().find(v => v <= hf), cx = A.m.l + bw * (i + .5), w = Math.min(80, bw * (cl ? .7 : .5)), col = gr.color || PAL[i % PAL.length];
       g += `<line x1="${cx}" x2="${cx}" y1="${r1(A.Y(wl))}" y2="${r1(A.Y(wh))}" class="bx"/><line x1="${cx - w / 4}" x2="${cx + w / 4}" y1="${r1(A.Y(wl))}" y2="${r1(A.Y(wl))}" class="bx"/><line x1="${cx - w / 4}" x2="${cx + w / 4}" y1="${r1(A.Y(wh))}" y2="${r1(A.Y(wh))}" class="bx"/>`;
-      const p5 = S.quantile(s, .05, true), p95 = S.quantile(s, .95, true);
-      if (o.p595) [[p5, '5%'], [p95, '95%']].forEach(([pv, lb]) => { const y = r1(A.Y(pv)); g += `<line x1="${r1(cx - w * .42)}" x2="${r1(cx + w * .42)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 2.5" class="p595"/><path d="M${r1(cx + w * .42 + 2)} ${y}l5 -3.5v7z" fill="${col}"/>${w > 26 ? `<text x="${r1(cx + w * .42 + 9)}" y="${r1(y + 3.5)}" class="tk p595t">${lb}</text>` : ''}`; });
+      const p5 = S.quantile(s, .05, true), p95 = S.quantile(s, .95, true), room = bw / 2 - 2; /* 상자 중심에서 칸 가장자리까지 */
+      const pLab = (x, y, sp, lb, v, an, c, b) => { const vs = fmt(v), fw = n => n * 6.1 + 2, t = b ? (sp >= fw(vs.length) ? vs : '') : sp >= fw(LW + 4) ? `${lb} ${vs}` : sp >= fw(LW) ? vs : ''; return t ? `<text x="${r1(x)}" y="${r1(y + 3.5)}" text-anchor="${an}" class="tk p595t" font-size="10.5"${b ? ' font-weight="700"' : ''} style="fill:${c}"><title>${esc(gr.name)} ${lb}: ${fmt(v)}</title>${esc(t)}</text>` : ''; };
+      if (o.p595) [[p5, '5%'], [p95, '95%']].forEach(([pv, lb]) => { const y = r1(A.Y(pv)); g += `<line x1="${r1(cx - w * .42)}" x2="${r1(cx + w * .42)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 2.5" class="p595"/><path d="M${r1(cx + w * .42 + 2)} ${y}l5 -3.5v7z" fill="${col}"/>${pLab(cx + w * .42 + 9, y, room - w * .42 - 9, lb, pv, 'start', col)}`; });
       const qtip = `${gr.name}\nN ${s.length} · 평균 ${fmt(S.mean(s))}\n최솟값 ${fmt(s[0])} · 5% ${fmt(p5)}\nQ1(25%) ${fmt(q1)} · 중앙값 ${fmt(md)} · Q3(75%) ${fmt(q3)}\n95% ${fmt(p95)} · 최댓값 ${fmt(s[s.length - 1])}\nIQR ${fmt(iq)}`;
-      g += `<rect x="${r1(cx - w / 2)}" y="${r1(A.Y(q3))}" width="${r1(w)}" height="${r1(Math.max(1, A.Y(q1) - A.Y(q3)))}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="1.5" rx="3" class="hb bxr" data-tip="${esc(qtip)}"/><line x1="${r1(cx - w / 2)}" x2="${r1(cx + w / 2)}" y1="${r1(A.Y(md))}" y2="${r1(A.Y(md))}" stroke="${col}" stroke-width="3"/>`;
+      g += `<rect x="${r1(cx - w / 2)}" y="${r1(A.Y(q3))}" width="${r1(w)}" height="${r1(Math.max(1, A.Y(q1) - A.Y(q3)))}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="1.5" rx="3" class="hb bxr" data-tip="${esc(qtip)}"/><line x1="${r1(cx - w / 2)}" x2="${r1(cx + w / 2)}" y1="${r1(A.Y(md))}" y2="${r1(A.Y(md))}" stroke="${col}" stroke-width="3"/>` + (o.p595 ? pLab(cx - w / 2 - 4, r1(A.Y(md)), room - w / 2 - 4, '중앙값', md, 'end', col, 1) : '');
       let seed = i * 97 + 13;
       gr.values.forEach((v, j) => {
         seed = seed * 16807 % 2147483647; const jx = (seed / 2147483647 - .5) * w * .8;
@@ -2177,7 +2213,17 @@ const C = (() => {
       g += `<rect x="${r1(cx - w / 2)}" y="${r1(Math.min(y0, y1))}" width="${r1(w)}" height="${r1(Math.abs(y0 - y1))}" rx="3" fill="${d.color || PAL[i % PAL.length]}" fill-opacity=".85"${d.tip && !d.act ? ` class="hb" data-tip="${esc(d.tip)}"` : ''}></rect>`;
       let top = y1;
       if (d.err) { const a = r1(A.Y(d.value + d.err)), b = r1(A.Y(d.value - d.err)); top = a; g += `<line x1="${cx}" x2="${cx}" y1="${a}" y2="${b}" class="bx"/><line x1="${cx - 7}" x2="${cx + 7}" y1="${a}" y2="${a}" class="bx"/><line x1="${cx - 7}" x2="${cx + 7}" y1="${b}" y2="${b}" class="bx"/>`; }
-      if (bw > 34) g += `<text x="${cx}" y="${r1(Math.min(top, y1) - 7)}" text-anchor="middle" class="tk vl">${fmt(d.value)}</text>`;
+      /* 평균 ± 95% CI: 평균은 막대 윗변 왼쪽, 상한 · 하한은 오차 막대 끝 오른쪽 (자리가 좁으면 이름을 빼고 값만, 더 좁으면 생략) */
+      let ciDone = false;
+      if (o.ciLab && d.err) {
+        const tw = t => [...t].reduce((s, ch) => s + (ch > '\u1100' ? 10.6 : 6.2), 2), sp = bw / 2 - 11, halo = 'style="paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round"';
+        const pick = (lb, v) => { const a = `${lb} ${fmt(v)}`, b = fmt(v); return sp >= tw(a) ? a : sp >= tw(b) ? b : ''; };
+        const mt = pick('평균', d.value), ut = pick('상한', d.value + d.err), lt = pick('하한', d.value - d.err), a = A.Y(d.value + d.err), b = A.Y(d.value - d.err);
+        if (mt) { ciDone = true; g += `<text x="${r1(cx - 10)}" y="${r1(y1 - 5)}" text-anchor="end" class="tk vl" font-size="11" ${halo}><title>평균 ${fmt(d.value)}</title>${esc(mt)}</text>`; }
+        if (ut) g += `<text x="${r1(cx + 10)}" y="${r1(a + 3.8)}" class="tk vl cil" font-size="10.5" ${halo}><title>95% CI 상한 ${fmt(d.value + d.err)}</title>${esc(ut)}</text>`;
+        if (lt) g += `<text x="${r1(cx + 10)}" y="${r1(b + 3.8)}" class="tk vl cil" font-size="10.5" ${halo}><title>95% CI 하한 ${fmt(d.value - d.err)}</title>${esc(lt)}</text>`;
+      }
+      if (!ciDone && bw > 34) g += `<text x="${cx}" y="${r1(Math.min(top, y1) - 7)}" text-anchor="middle" class="tk vl">${fmt(d.value)}</text>`;
       if (!cl) g += catLabel(A, H, cx, d.name, bw);
       /* 클릭 가능한 막대: 열 전체를 덮는 투명한 영역 (data-act로 동작 연결) */
       if (d.act) g += `<rect class="bhit${d.on ? ' on' : ''}" x="${r1(A.m.l + bw * i + 1)}" y="${A.m.t}" width="${r1(Math.max(1, bw - 2))}" height="${r1(H - A.m.b + 28 - A.m.t)}" rx="6" data-act="${esc(d.act)}" data-m="${esc(d.m)}" role="button" tabindex="0" aria-label="${esc(d.name)} 적용"><title>${esc(d.tip || d.name)}</title></rect>`;
@@ -2246,7 +2292,8 @@ const C = (() => {
   function forest(W, H, o) {
     const it = o.items.filter(d => isFinite(d.m) && isFinite(d.lo)); if (!it.length) return empty(W, H);
     const lw = Math.min(130, W * .3), LG = lgOf(o, W, { shape: 'diamond' });
-    const A = axes(W, H, [S.min(it.map(d => d.lo)), S.max(it.map(d => d.hi))], [0, 1], { ml: lw, xl: o.xl, noY: true, xgrid: true, mt: LG ? LG.mt : 10 }); let g = A.g;
+    const x0 = S.min(it.map(d => d.lo)), x1 = S.max(it.map(d => d.hi)), xp = o.vlab ? (x1 - x0 || 1) * .22 : 0; /* 값 표시: 양 끝 글자 자리 */
+    const A = axes(W, H, [x0 - xp, x1 + xp], [0, 1], { ml: lw, xl: o.xl, noY: true, xgrid: true, mt: LG ? LG.mt : 10 }); let g = A.g;
     const rh = (H - A.m.t - A.m.b) / it.length, ref = r1(A.X(it[0].m));
     g += `<line x1="${ref}" x2="${ref}" y1="${A.m.t}" y2="${H - A.m.b}" stroke="${HL}" stroke-dasharray="4 4" stroke-opacity=".7"/>`;
     it.forEach((d, i) => {
@@ -2255,6 +2302,12 @@ const C = (() => {
       if (o.tips) g += `<rect x="${lw}" y="${r1(y - rh / 2)}" width="${r1(W - lw - A.m.r)}" height="${r1(rh)}" fill="transparent" class="hb" data-tip="${esc(`${d.name}\n점추정 ${S.f(d.m, 3)}\n구간 ${S.f(d.lo, 3)} ~ ${S.f(d.hi, 3)}\n폭 ${S.f(d.hi - d.lo, 3)}`)}"/>`;
       g += `<line x1="${r1(A.X(d.lo))}" x2="${r1(A.X(d.hi))}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2.5"/><line x1="${r1(A.X(d.lo))}" x2="${r1(A.X(d.lo))}" y1="${y - 6}" y2="${y + 6}" stroke="${col}" stroke-width="2"/><line x1="${r1(A.X(d.hi))}" x2="${r1(A.X(d.hi))}" y1="${y - 6}" y2="${y + 6}" stroke="${col}" stroke-width="2"/>`;
       g += `<rect x="${r1(A.X(d.m) - 6)}" y="${y - 6}" width="12" height="12" fill="${col}" transform="rotate(45 ${r1(A.X(d.m))} ${y})"/>`;
+      /* 하한 · 상한(좌우 끝)과 점추정값(가운데 위) 표시 */
+      if (o.vlab) {
+        const nf = v => S.f(v, o.dec ?? 2), fc = hi ? HL : 'var(--ink)', halo = `style="paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;fill:${fc}"`;
+        g += `<text x="${r1(A.X(d.lo) - 6)}" y="${y + 4}" text-anchor="end" class="tk" font-size="11"  ${halo}>${nf(d.lo)}</text><text x="${r1(A.X(d.hi) + 6)}" y="${y + 4}" class="tk" font-size="11"  ${halo}>${nf(d.hi)}</text>`;
+        if (rh >= 30) g += `<text x="${r1(A.X(d.m))}" y="${r1(y - 10)}" text-anchor="middle" class="tk" font-size="10.5" font-weight="600"  ${halo}>${nf(d.m)}</text>`;
+      }
     });
     return LG ? LG.rc(g) + LG.g : g;
   }
@@ -2398,7 +2451,7 @@ Object.assign(C, (() => {
         g += `<text x="${r1(x0 + w / 2)}" y="${r1(y0 + 18)}" text-anchor="middle" class="tk lg" font-weight="500">${esc(trunc(o.names[i], Math.max(3, Math.floor(w / 9))))}</text>`;
       } else {
         const [xl, xh] = R[j], [yl, yh] = R[i];
-        for (let q = 0; q < n; q += step) { const a = o.cols[j][q], b = o.cols[i][q]; if (!isFinite(a) || !isFinite(b)) continue; g += `<circle cx="${r1(x0 + 4 + (a - xl) / (xh - xl) * (w - 8))}" cy="${r1(y0 + h - 4 - (b - yl) / (yh - yl) * (h - 8))}" r="${w < 90 ? 1.6 : 2.3}" fill="${PAL[(o.c ? o.c[q] : 0) % PAL.length]}" fill-opacity=".6"/>`; }
+        if (!o.noPts) for (let q = 0; q < n; q += step) { const a = o.cols[j][q], b = o.cols[i][q]; if (!isFinite(a) || !isFinite(b)) continue; g += `<circle cx="${r1(x0 + 4 + (a - xl) / (xh - xl) * (w - 8))}" cy="${r1(y0 + h - 4 - (b - yl) / (yh - yl) * (h - 8))}" r="${w < 90 ? 1.6 : 2.3}" fill="${PAL[(o.c ? o.c[q] : 0) % PAL.length]}" fill-opacity=".6"/>`; }
         /* 적합선(최소제곱 직선): 그룹이 있으면 그룹 색별 실선 + 전체 점선 */
         const PX = q => x0 + 4 + (q - xl) / (xh - xl) * (w - 8), PY = q => y0 + h - 4 - (q - yl) / (yh - yl) * (h - 8);
         const fitLn = (ids, col, dash, nm) => {
@@ -2486,7 +2539,7 @@ Object.assign(C, (() => {
     }
     /* 점: 작은 점 (집단이 없으면 글자색 한 가지), 가까울수록 살짝 크게 */
     const pr0 = o.ps || 2.4;
-    pts.forEach(p => { const n3 = [nz(p.x, 0), nz(p.y, 1), nz(p.z, 2)]; if (custom && !inside(n3)) return; const q = pr(...n3); items.push({ d: q[2], s: `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="${Math.max(1.2, pr0 - q[2] * .5).toFixed(1)}" fill="${p.col || (o.mono ? 'var(--ink)' : PAL[(p.c || 0) % PAL.length])}" fill-opacity=".9">${p.t ? `<title>${esc(p.t)}</title>` : ''}</circle>` }); });
+    if (!o.noPts) pts.forEach(p => { const n3 = [nz(p.x, 0), nz(p.y, 1), nz(p.z, 2)]; if (custom && !inside(n3)) return; const q = pr(...n3); items.push({ d: q[2], s: `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="${Math.max(1.2, pr0 - q[2] * .5).toFixed(1)}" fill="${p.col || (o.mono ? 'var(--ink)' : PAL[(p.c || 0) % PAL.length])}" fill-opacity=".9">${p.t ? `<title>${esc(p.t)}</title>` : ''}</circle>` }); });
     items.sort((a, b) => b.d - a.d).forEach(it => { g += it.s; });
     /* 축 눈금: X는 (t,−1,−1), Y는 (1,t,−1), Z는 (−1,−1,t) 모서리를 따라 */
     /* 축마다 화면 바깥쪽(앞·아래, Z는 왼쪽) 모서리를 골라 눈금과 이름을 그 바깥에 둠 → 어느 각도에서도 겹치지 않음 */
@@ -2559,7 +2612,7 @@ Object.assign(C, (() => {
       }
       if (d) g += `<path d="${d}" fill="none" stroke="#111" stroke-opacity=".45" stroke-width="1"/>`;
     }
-    (o.pts || []).forEach(p => { g += `<circle cx="${r1(A.X(p.x))}" cy="${r1(A.Y(p.y))}" r="3.2" fill="#fff" stroke="#111" stroke-width="1.2">${p.t ? `<title>${esc(p.t)}</title>` : ''}</circle>`; });
+    (o.noPts ? [] : o.pts || []).forEach(p => { g += `<circle cx="${r1(A.X(p.x))}" cy="${r1(A.Y(p.y))}" r="3.2" fill="#fff" stroke="#111" stroke-width="1.2">${p.t ? `<title>${esc(p.t)}</title>` : ''}</circle>`; });
     if (o.mark) { const x = r1(A.X(o.mark.x)), y = r1(A.Y(o.mark.y)); g += `<path d="M${x - 9} ${y}H${x + 9}M${x} ${y - 9}V${y + 9}" stroke="#fff" stroke-width="5"/><path d="M${x - 9} ${y}H${x + 9}M${x} ${y - 9}V${y + 9}" stroke="${HL}" stroke-width="2.5"/>`; }
     return A.g.replace(/class="gl"/g, 'class="gl" stroke-opacity="0"') + g + CB.draw(W - 6, A.m.t, Math.min(Math.max(170, CB.edges.length * 17), H - A.m.t - A.m.b));
   }
@@ -3809,12 +3862,12 @@ const X = (() => {
         const cmp = lvls.map(p => { const e = S.tInv(1 - (1 - p / 100) / 2, df) * se; return { name: `${p}%${p === clT ? ' (선택)' : ''}`, m, lo: m - e, hi: m + e, p }; });
         const hiI = cmp.findIndex(c => c.p === clT);
         const card = `<div class="pecards"><div class="pec"><span>점추정 (x̄)</span><b>${F(m, 3)}</b><em>표준오차 ${F(se, 3)}</em></div><div class="pec hl"><span>구간추정 (${clT}% CI)</span><b>${F(m - et, 3)} ~ ${F(m + et, 3)}</b><em>x̄ ± t·SE = ${F(m, 2)} ± ${F(et, 3)}</em></div><div class="pec"><span>표본</span><b>n = ${n}</b><em>s = ${F(s, 3)}</em></div></div>`;
-        blocks.push({ t: `점추정과 구간추정 — ${MAN ? '직접 입력' : o.v}`, th: `점추정과 구간추정 · ${selCl} 신뢰수준 — ${srcSel}`, h: card + tbl(['모수', '점추정량', '점추정값', '표준오차', `${clT}% 신뢰구간`, '오차한계', '분포'], R, { txt: [0, 1, 4, 5, 6] }) + `<h3 class="obh">신뢰수준별 평균 구간 비교</h3>${fig((W, H) => C.forest(W, H, { items: cmp, xl: (MAN ? '평균' : o.v) + ' · 신뢰수준별 평균 구간', hi: hiI, tips: true }), 'mid', '신뢰수준별 구간 비교')}<p class="hint">제목의 신뢰수준과 변수를 바꾸면 아래 옵션과 모든 결과가 함께 바뀝니다. 신뢰수준이 높을수록 구간이 넓어집니다. 중앙값 구간은 순위 기반 근사입니다.</p>` });
+        blocks.push({ t: `점추정과 구간추정 — ${MAN ? '직접 입력' : o.v}`, th: `점추정과 구간추정 · ${selCl} 신뢰수준 — ${srcSel}`, h: card + tbl(['모수', '점추정량', '점추정값', '표준오차', `${clT}% 신뢰구간`, '오차한계', '분포'], R, { txt: [0, 1, 4, 5, 6] }) + `<h3 class="obh">신뢰수준별 평균 구간 비교</h3>${fig((W, H) => C.forest(W, H, { vlab: true, items: cmp, xl: (MAN ? '평균' : o.v) + ' · 신뢰수준별 평균 구간', hi: hiI, tips: true }), 'mid', '신뢰수준별 구간 비교')}<p class="hint">제목의 신뢰수준과 변수를 바꾸면 아래 옵션과 모든 결과가 함께 바뀝니다. 신뢰수준이 높을수록 구간이 넓어집니다. 중앙값 구간은 순위 기반 근사입니다.</p>` });
         cmts.push(cm('good', `점추정: ${MAN ? '입력한 표본' : E(o.v)}의 모평균 추정값은 x̄ = ${F(m, 3)}입니다. 구간추정: ${clT}% 신뢰구간은 ${F(m - et, 3)} ~ ${F(m + et, 3)} (오차한계 ±${F(et, 3)})이며, 90%이면 ±${F(S.tInv(.95, df) * se, 3)}, 99%이면 ±${F(S.tInv(.995, df) * se, 3)}로 바뀝니다.`));
       }
       if (MAN) return { blocks, cmts, save: { kind: 'note', name: '추론통계', txt: `직접 입력 평균 ${F(o.em, 3)} · ${clT}% 구간추정` } };
       const items = [{ name: '전체', m: all.mean, lo: all.lo, hi: all.hi, n: all.n }, ...(o.g ? by(o.v, o.g, lv(o.g)).filter(g => g.values.length > 1).map(g => { const d = S.describe(g.values, o.conf); return { name: g.name, m: d.mean, lo: d.lo, hi: d.hi, n: d.n }; }) : [])];
-      blocks.push({ t: `평균의 ${clT}% 신뢰구간 — ${o.v}`, th: `평균의 ${selCl} 신뢰구간 — ${selV}`, h: `<div class="g2 w32">${fig((W, H) => C.forest(W, H, { items, xl: o.v }), 'mid', '신뢰구간 포레스트 플롯')}${tbl(['집단', 'N', '평균', `${cl}% CI`, '오차한계'], items.map(d => [E(d.name), d.n, F(d.m, 2), ci([d.lo, d.hi], 2), '±' + F((d.hi - d.lo) / 2, 2)]))}</div>` });
+      blocks.push({ t: `평균의 ${clT}% 신뢰구간 — ${o.v}`, th: `평균의 ${selCl} 신뢰구간 — ${selV}`, h: `<div class="g2 w32">${fig((W, H) => C.forest(W, H, { vlab: true, items, xl: o.v }), 'mid', '신뢰구간 포레스트 플롯')}${tbl(['집단', 'N', '평균', `${cl}% CI`, '오차한계'], items.map(d => [E(d.name), d.n, F(d.m, 2), ci([d.lo, d.hi], 2), '±' + F((d.hi - d.lo) / 2, 2)]))}</div>` });
       cmts.push(cm('info', `${E(o.v)} 모평균의 ${cl}% 신뢰구간은 ${ci([all.lo, all.hi], 2)}입니다. 같은 방법으로 표본을 반복해 뽑으면 이런 구간의 ${cl}%가 참 평균을 포함한다는 뜻입니다.`));
 
       const ns = numC(), swr = ns.map(n => swRow(n, numv(n)));
@@ -4520,7 +4573,11 @@ const X = (() => {
     if (gl.length > 2 && gl[0] < gl[gl.length - 1] * .01) cmts.push(cm('warn', '입력 쪽 층의 기울기가 출력 쪽보다 100배 이상 작습니다(기울기 소실). ReLU 계열 활성화를 쓰거나 층 수를 줄여 보세요.'));
     if (last.va > (dl.hist.reduce((b, q) => Math.min(b, q.va), Infinity)) * 1.15) cmts.push(cm('warn', '검증 손실이 최저점보다 15% 이상 올라갔습니다. 조기 종료나 L2 감쇠가 필요할 수 있습니다.'));
     cmts.push(cm('good', '같은 데이터라면 머신러닝 탭의 단순한 모델과 성능을 비교해 보세요. 표 형식의 작은 데이터에서는 단순한 모델이 비슷하거나 더 나은 경우가 많습니다.'));
-    const arch = (AR ? tbl(['층', '출력 크기', '활성화', '파라미터'], AR.map(a => [a.name, a.shape, (ACTS.find(q => q[0] === a.act) || ['', a.act])[1], a.p ? `${a.f} = ${a.p.toLocaleString()}` : '0']), { txt: [0, 1, 2, 3] }) : tbl(['층', '노드', '활성화', '파라미터 (가중치 + 편향)'], sizes.map((n, l) => [lyName(l, Ls), n, l === 0 ? '—' : l === Ls - 1 ? (cls ? 'softmax' : '선형') : (ACTS.find(a => a[0] === o.act) || ['', o.act])[1], l === 0 ? '0' : `${sizes[l - 1]}×${n} + ${n} = ${n * sizes[l - 1] + n}`]), { txt: [0, 2, 3] })) + `<p class="hint">총 파라미터 ${net.params.toLocaleString()}개 · 학습 ${P.tr.X.length}개 · 검증 ${P.te.X.length}개 · ${F(dl.ms / 1000, 2)}초</p>`;
+    /* 비고: 입력층 = 입력 변수, 출력층 = 목표 변수 (분류면 범주도) */
+    const inRem = E([...o.xs, ...(fam && o.sm === 'win' && !cls ? [`과거 ${o.y}`] : [])].join(', ')) + (fam ? ` <small class="mut">(${o.sm === 'win' ? `시계열 창 ${o.sT}행` : '변수 순서를 시퀀스로'})</small>` : '');
+    const labs = dl.P && dl.P.labels, outRem = E(o.y) + (cls && labs && labs.length ? ` <small class="mut">(범주: ${labs.map(E).join(', ')})</small>` : ' <small class="mut">(예측값)</small>');
+    const remOf = (first, last) => first ? inRem : last ? outRem : '';
+    const arch = (AR ? tbl(['층', '출력 크기', '활성화', '파라미터', '비고'], AR.map((a, i) => [a.name, a.shape, (ACTS.find(q => q[0] === a.act) || ['', a.act])[1], a.p ? `${a.f} = ${a.p.toLocaleString()}` : '0', remOf(a.ty === 'in', a.ty === 'out')]), { txt: [0, 1, 2, 3, 4] }) : tbl(['층', '노드', '활성화', '파라미터 (가중치 + 편향)', '비고'], sizes.map((n, l) => [lyName(l, Ls), n, l === 0 ? '—' : l === Ls - 1 ? (cls ? 'softmax' : '선형') : (ACTS.find(a => a[0] === o.act) || ['', o.act])[1], l === 0 ? '0' : `${sizes[l - 1]}×${n} + ${n} = ${n * sizes[l - 1] + n}`, remOf(l === 0, l === Ls - 1)]), { txt: [0, 2, 3, 4] })) + `<p class="hint">총 파라미터 ${net.params.toLocaleString()}개 · 학습 ${P.tr.X.length}개 · 검증 ${P.te.X.length}개 · ${F(dl.ms / 1000, 2)}초</p>`;
     const every = Math.max(1, Math.floor(dl.E / 10)), log = dl.hist.filter(q => q.e % every === 0 || q.e === dl.ep).map(q => `Epoch ${String(q.e).padStart(4)}/${dl.E}  loss ${q.tr.toFixed(4)}  val_loss ${q.va.toFixed(4)}${isFinite(q.acc) ? `  val_acc ${q.acc.toFixed(3)}` : ''}`).join('\n');
     blocks.push({ t: '네트워크 구조', h: arch }, { t: '학습 로그', h: `<pre class="console">${E(log)}</pre>` });
     return { blocks, cmts, save: { kind: 'note', name: `딥러닝 ${it.en}`, txt: `${o.y} [${szShort}] ${cls ? `검증 정확도 ${F(dl.acc, 3)} · 임계값 ${o.thr}` : '검증 R² ' + F(dl.r2, 3)}` } };
@@ -4614,7 +4671,8 @@ const X = (() => {
     const custom = !Object.values(D.SAMPLES).some(s => s.name === st.ds.name);
     $('#side').innerHTML = `<div class="sg">${it('home')}${it('data')}</div><div class="sg"><h4>분석 파이프라인</h4>${['outlier', 'describe', 'visual', 'infer', 'test'].map(it).join('')}</div><div class="sg"><h4>모델링</h4>${it('ml')}${it('dl')}</div><div class="sg"><h4>리포트</h4>${it('decision')}</div>
       <div class="sg dsg${st.dsOpen ? ' open' : ''}"><h4 class="dsh">※ 데이터셋<button class="mtg dstg" data-act="dsTog" aria-expanded="${!!st.dsOpen}" title="${st.dsOpen ? '목록 숨기기' : '다른 데이터셋 보기'}">${st.dsOpen ? '숨김 ▴' : '표시 ▾'}</button></h4>${st.dsOpen ? '' : `<p class="dscur">선택된 데이터</p>`}<label class="dspick"><span>데이터셋 선택</span><select id="dssel" aria-label="데이터셋 선택">${custom ? `<option value="" selected>현재: ${E(st.ds.name)} (불러온 데이터)</option>` : ''}${Object.entries(D.SAMPLES).map(([k, v]) => `<option value="${k}"${st.ds.name === v.name ? ' selected' : ''}>${E(v.title)}</option>`).join('')}</select></label>${Object.entries(D.SAMPLES).filter(([k, v]) => st.dsOpen || st.ds.name === v.name).map(([k, v]) => `<button class="si ds${st.ds.name === v.name ? ' on' : ''}" data-act="ds" data-k="${k}" title="${E(v.title)}"><span class="dav" style="--tc:${v.col}">${E(v.name[0])}</span><span class="dsn">${E(v.name)}</span>${st.ds.name === v.name ? '<em class="dsuse">사용 중</em>' : ''}</button>`).join('')}${custom ? `<span class="si ds on"><span class="dav" style="--tc:#5f6368">${E(st.ds.name[0] || 'U')}</span><span>${E(st.ds.name)}</span></span>` : ''}</div>
-      <p class="sfoot">모든 계산은 이 브라우저 안에서 실행됩니다. 데이터는 어디에도 전송되지 않습니다.</p>`;
+      <p class="sfoot">모든 계산은 이 브라우저 안에서 실행됩니다. 데이터는 어디에도 전송되지 않습니다.</p>
+      <div class="smade"><span class="smav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0z"/></svg></span><span class="smt">made by <span class="smn">S.H Shin</span></span></div>`;
   }
   function thumb(id) {
     if (!isRan(id)) return { big: MOD[id].t, badge: '▶ 실행', draw: () => '', wait: true };
@@ -5253,7 +5311,7 @@ const X = (() => {
     o.yaw = Math.max(-180, Math.min(180, +o.yaw || 0)); o.pitch = Math.max(-10, Math.min(80, isFinite(+o.pitch) ? +o.pitch : 22));
     o.sfit = ok(o.sfit, ['none', 'plane', 'quad'], 'quad'); o.gm = ok(o.gm, ['idw', 'quad'], 'idw'); o.el = ok(o.el, BSUB.map(b => b[0]), 'auto');
     o.ry = ok(o.ry, nc, pickY()); o.facs = (o.facs || []).filter(c => nc.includes(c) && c !== o.ry).slice(0, 5); if (!o.facs.length) o.facs = pickX(o.ry, 3);
-    o.pk = ok(o.pk, ['quad', 'lin'], 'quad'); o.limDir = ok(o.limDir, ['below', 'above'], 'below'); o.goal = ok(o.goal, ['max', 'min', 'target'], 'max');
+    o.pk = ok(o.pk, ['quad', 'lin'], 'quad'); o.pts = ok(o.pts, ['on', 'off'], 'on'); o.limDir = ok(o.limDir, ['below', 'above'], 'below'); o.goal = ok(o.goal, ['max', 'min', 'target'], 'max');
     o.bins = Math.max(0, Math.min(60, Math.round(+o.bins || 0)));
     if (['histo', 'run', 'boxp'].includes(o.type)) { o.x = ok(o.x, nc, pref(nc, ['두께', ...YP], nc[0])); }
     if (o.type === 'histo') { const v = numv(o.x); if (!isFinite(o.lsl) || !isFinite(o.usl) || o.lsl >= o.usl || o._spec !== o.x) { const sp = o.x === '두께' && has('두께') ? [9.85, 10.15] : [rn(S.mean(v) - 3 * S.sd(v)), rn(S.mean(v) + 3 * S.sd(v))]; o.lsl = sp[0]; o.usl = sp[1]; o._spec = o.x; } }
@@ -5283,7 +5341,9 @@ const X = (() => {
      vpanel(o): 메뉴 아래 옵션 패널에 남기는 큰 옵션 (여러 변수 선택 · 슬라이더 · 수식 · 긴 글)
      축 변수는 그래프의 축 이름에서 고릅니다 (axw). */
   const AXK = { builder: 1, bubble: 1, contour: 1 };
-  function vtools(o) {
+  const PTS = ['splom', 's3d', 'surface', 'contour', 'cprof'], ptsOn = o => o.pts !== 'off';
+  const vtools = o => vtools0(o) + (PTS.includes(o.type) ? O.sel('pts', '점 표시 / 제거', [['on', '점 표시'], ['off', '점 제거 (그래프에서만)']], o.pts || 'on') : '');
+  function vtools0(o) {
     const t = o.type, nc = numC(), SEL = (k, l, ch) => O.sel(k, l, ch, o[k]);
     const GX3 = () => SEL('g', '집단 X1', gO()) + SEL('g2', '집단 X2', gO()) + SEL('g3', '집단 X3', gO());
     if (t === 'builder') return SEL('el', '그래프', BSUB.map(b => [b[0], b[2]])) + SEL('g', '그룹 / 색', gO());
@@ -5360,7 +5420,7 @@ const X = (() => {
     if (t === 'basic' && (s === 'box' || s === 'scatter')) return o.g || '';
     return '';
   }
-  const lgChips = (g, L, HID) => `<div class="lgchips" role="group" aria-label="${E(g)} 그룹 보이기/숨기기"><span class="lgct">${E(g)}</span>${L.map((l, i) => `<button class="lgchip${HID.has(l) ? ' off' : ''}" data-lg="${E(l)}" aria-pressed="${!HID.has(l)}" title="클릭: ${HID.has(l) ? '다시 보이기' : '숨기기'} · Ctrl+클릭: 이 그룹만"><i style="background:${C.PAL[i % C.PAL.length]}"></i>${E(l)}</button>`).join('')}<span class="lgch2">클릭 = 숨기기/보이기 · Ctrl+클릭 = 이 그룹만</span></div>`;
+  const lgChips = (g, L, HID) => `<div class="lgchips" role="group" aria-label="${E(g)} 그룹 보이기/숨기기"><span class="lgct">${E(g)}</span>${L.map((l, i) => `<button class="lgchip${HID.has(l) ? ' off' : ''}" data-lg="${E(l)}" aria-pressed="${!HID.has(l)}" title="클릭: ${HID.has(l) ? '다시 보이기' : '숨기기'} · Ctrl+클릭: 이 그룹만"><i style="background:${C.PAL[i % C.PAL.length]}"></i>${E(l)}</button>`).join('')}</div>`;
   function vrun(o) {
     const g = vgroup(o), L = g ? lv(g) : [];
     st.lgKey = g ? `${st.ds.name}|${g}` : ''; st.lgAll = L;
@@ -5379,6 +5439,7 @@ const X = (() => {
   }
   function vrunIn(o, G) {
     const t = o.type, cmts = [], blocks = [], it = item(t), title = `${it.en} · ${it.ko}`;
+    if (PTS.includes(t) && !ptsOn(o)) cmts.push(cm('info', '데이터 점을 그래프에서만 지웠습니다. 데이터와 적합선 · 곡면 · 등고선 · 통계값은 전체 관측치로 계산한 그대로입니다. 다시 보려면 제목 오른쪽 <b>점 표시 / 제거</b>에서 점 표시를 고르세요.'));
     const out = (h, side, note) => { blocks.unshift({ t: title, h }); if (side) blocks.push(...[].concat(side)); return { blocks, cmts, save: { kind: 'note', name: it.ko, txt: note || title } }; };
     if (t === 'basic' && o.sub === 'box') { const r = boxRun(o, cmts, true); return { blocks: [{ t: 'Graphs › Box Plot · 상자그림', h: r.h }, r.side], cmts, save: { kind: 'note', name: '상자그림', txt: r.note } }; }
     if (t === 'boxp') { const r = boxRun(o, cmts, false); return out(r.h, r.side, r.note); }
@@ -5424,14 +5485,16 @@ const X = (() => {
         return outB(fig((W, H) => C.scatter(W, H, { pts, xl: NB, yl: NB, legend: o.g ? L : [o.y], ltitle: o.g, lgx: LX, curves, op: el === 'line' ? .35 : .62, sel }), 'tall brush', 'Graph Builder'), { t: srows ? `그룹별 적합 요약 — 선택한 점 ${srows.length}개` : '그룹별 적합 요약', h: (srows ? '<p class="hint" style="margin-top:0">그래프에서 선택한 점만으로 계산했습니다. 오른쪽 세 열은 비교용 전체 데이터 값입니다.</p>' : '') + tbl(head, rs) }, `${o.y} × ${o.x}: r ${F(all.r, 2)}${srows ? ` (선택 ${srows.length}개)` : ''}`, brb);
       }
       if (xn && !o.y) {
+        /* 히스토그램 통계량 요약: 행 = 통계량, 열 = 전체 또는 그룹 */
+        const statT = (heads, dd) => { const md = d => isFinite(d.mode) ? F(d.mode) : '<span class="mut">없음</span>'; return tbl(['통계량', ...heads.map(E)], [['N', d => d.n], ['평균', d => F(d.mean)], ['표준편차', d => F(d.sd)], ['분산', d => F(d.var)], ['표준오차', d => F(d.se)], ['변동계수 (CV, %)', d => isFinite(d.cv) ? F(d.cv, 2) : '—'], ['최빈값', md], ['중앙값', d => F(d.median)], ['최댓값', d => F(d.max)], ['최솟값', d => F(d.min)]].map(([n, f]) => [n, ...dd.map(f)])) + '<p class="hint">표준편차 · 분산은 표본 기준(n − 1)입니다. 변동계수 = 표준편차 ÷ |평균| × 100. 최빈값이 \'없음\'이면 모든 값이 한 번씩만 나온 경우입니다.</p>'; };
         if (el === 'box') { const gs = o.g ? by(o.x, o.g, L).map((g, i) => ({ ...g, color: C.PAL[i % C.PAL.length] })).filter(g => g.values.length) : [{ name: o.x, values: numv(o.x) }]; cmts.push(cm('info', `${E(o.x)}의 분포를 ${o.g ? E(o.g) + '별로 ' : ''}상자그림으로 보여 줍니다. 상자가 겹치지 않을수록 집단 차이가 큽니다. 점선 ▸ 표시는 5% · 95% 분위수입니다.`)); return outB(fig((W, H) => C.box(W, H, { groups: gs, yl: NB, legend: o.g ? L : null, ltitle: o.g, lgx: LX, p595: true }), 'tall', '상자그림'), { t: o.g ? '수준별 요약 (분위수)' : '요약 (분위수)', h: qTable(o.g ? E(o.g) : '변수', gs) }); }
         if (o.g) {
           const gs = by(o.x, o.g, L).map((g, i) => ({ ...g, color: C.PAL[i % C.PAL.length] })), ds = gs.filter(g => g.values.length).map(g => ({ n: g.name, d: S.describe(g.values) }));
           cmts.push(cm('info', `${E(o.x)}의 분포를 ${E(o.g)}별 색으로 겹쳐 그렸습니다. 같은 구간을 쓰므로 막대 높이를 바로 비교할 수 있고, 곡선은 그룹마다 같은 평균 · 표준편차의 정규분포입니다. 평균: ${ds.map(x => `${E(x.n)} ${F(x.d.mean, 2)}`).join(', ')}.`));
-          return outB(fig((W, H) => C.hist(W, H, { groups: gs, normal: true, xl: NB, yl: NB, ltitle: o.g, legend: L, lgx: LX }), 'tall', '히스토그램'), { t: '그룹별 요약', h: tbl(['그룹', 'N', '평균', '표준편차', '왜도'], ds.map(x => [E(x.n), x.d.n, F(x.d.mean, 2), F(x.d.sd, 2), F(x.d.skew, 2)])) });
+          return outB(fig((W, H) => C.hist(W, H, { groups: gs, normal: true, xl: NB, yl: NB, ltitle: o.g, legend: L, lgx: LX }), 'tall', '히스토그램'), [{ t: `통계량 요약 — ${o.x}`, h: statT([...ds.map(x => x.n), '전체'], [...ds.map(x => x.d), S.describe(gs.flatMap(g => g.values))]) }, { t: '그룹별 요약', h: tbl(['그룹', 'N', '평균', '표준편차', '왜도'], ds.map(x => [E(x.n), x.d.n, F(x.d.mean, 2), F(x.d.sd, 2), F(x.d.skew, 2)])) }]);
         }
         const v = numv(o.x), d = S.describe(v); cmts.push(cm('info', `${E(o.x)}: 평균 ${F(d.mean, 2)}, 표준편차 ${F(d.sd, 2)}, 왜도 ${F(d.skew, 2)} (${Math.abs(d.skew) < .5 ? '대체로 대칭' : d.skew > 0 ? '오른쪽 꼬리' : '왼쪽 꼬리'}). 빨간 곡선은 같은 평균 · 표준편차의 정규분포입니다.`));
-        return outB(fig((W, H) => C.hist(W, H, { values: v, normal: true, xl: NB, yl: NB, legend: o.x }), 'tall', '히스토그램'));
+        return outB(fig((W, H) => C.hist(W, H, { values: v, normal: true, xl: NB, yl: NB, legend: o.x }), 'tall', '히스토그램'), { t: `통계량 요약 — ${o.x}`, h: statT([o.x], [d]) });
       }
       if (!xn && o.y) {
         const XL = lv(o.x).slice(0, 30), gs = by(o.y, o.x, XL).filter(g => g.values.length);
@@ -5447,11 +5510,11 @@ const X = (() => {
         let cells = null;
         if (useG) {
           cells = XL.flatMap(xl => LV.map(l => ({ xl, l, li: li(l), v: st.ds.rows.filter(r => String(r[o.x]) === xl && String(r[o.g]) === l && isNum(r[o.y])).map(r => r[o.y]) })));
-          if (el === 'bar') h = fig((W, H) => C.bars(W, H, { cluster: LV.length, legend: L, ltitle: o.g, lgx: LX, yl: NB, items: cells.map(c => { const d = c.v.length ? S.describe(c.v) : null; return { name: `${c.xl} · ${c.l}`, lab: c.xl, value: d ? d.mean : 0, err: d && d.n > 1 ? d.hi - d.mean : 0, color: C.PAL[c.li % C.PAL.length], tip: d ? `${c.xl} · ${c.l}: 평균 ${F(d.mean, 2)} (n = ${d.n})` : `${c.xl} · ${c.l}: 값 없음` }; }) }), 'tall', '평균 막대');
+          if (el === 'bar') h = fig((W, H) => C.bars(W, H, { ciLab: true, cluster: LV.length, legend: L, ltitle: o.g, lgx: LX, yl: NB, items: cells.map(c => { const d = c.v.length ? S.describe(c.v) : null; return { name: `${c.xl} · ${c.l}`, lab: c.xl, value: d ? d.mean : 0, err: d && d.n > 1 ? d.hi - d.mean : 0, color: C.PAL[c.li % C.PAL.length], tip: d ? `${c.xl} · ${c.l}: 평균 ${F(d.mean, 2)} (n = ${d.n})` : `${c.xl} · ${c.l}: 값 없음` }; }) }), 'tall', '평균 막대');
           else h = fig((W, H) => C.box(W, H, { cluster: LV.length, legend: L, ltitle: o.g, lgx: LX, p595: true, yl: NB, groups: cells.map(c => ({ name: `${c.xl} · ${c.l}`, lab: c.xl, values: c.v, color: C.PAL[c.li % C.PAL.length] })) }), 'tall', '상자그림');
           cmts.push(cm('info', `${E(o.x)} 수준마다 ${E(o.g)}별로 색을 나눠 나란히 그렸습니다. 같은 수준 안에서 색끼리 차이가 수준마다 다르면 두 요인의 교호작용을 의심하세요.`));
         }
-        else if (el === 'bar') h = fig((W, H) => C.bars(W, H, { items: gs.map((g, i) => { const d = S.describe(g.values); return { name: g.name, value: d.mean, err: d.n > 1 ? d.hi - d.mean : 0, color: C.PAL[i % C.PAL.length] }; }), yl: NB }), 'tall', '평균 막대');
+        else if (el === 'bar') h = fig((W, H) => C.bars(W, H, { ciLab: true, items: gs.map((g, i) => { const d = S.describe(g.values); return { name: g.name, value: d.mean, err: d.n > 1 ? d.hi - d.mean : 0, color: C.PAL[i % C.PAL.length] }; }), yl: NB }), 'tall', '평균 막대');
         else if (el === 'line') h = fig((W, H) => C.lines(W, H, { series: [{ name: o.y, pts: gs.map((g, j) => [j + 1, S.mean(g.values)]), dots: true }], xl: NB, yl: NB, xfix: true, xd: [.6, gs.length + .4], xcats: gs.map(g => g.name), leg1: true }), 'tall', '평균 선');
         else h = fig((W, H) => C.box(W, H, { groups: gs, yl: NB, p595: true }), 'tall', '상자그림');
         if (A) cmts.push(cm('info', `${E(o.x)}별 ${E(o.y)} 평균이 가장 높은 수준은 ${E(ds[0].n)}(${F(ds[0].d.mean, 2)}), 가장 낮은 수준은 ${E(ds[ds.length - 1].n)}(${F(ds[ds.length - 1].d.mean, 2)})입니다. 일원 분산분석 p ${A.p < .001 ? '< .001' : '= ' + FP(A.p)} → ${A.p < .05 ? '수준 간 차이가 유의합니다' : '수준 간 차이가 유의하지 않습니다'}.`));
@@ -5493,7 +5556,7 @@ const X = (() => {
         const R = vs.map((a, i) => vs.map((b, j) => i === j ? 1 : S.pearson(colsV[i], colsV[j]).r)); let best = [0, 1, 0]; vs.forEach((a, i) => vs.forEach((b, j) => { if (j > i && Math.abs(R[i][j]) > Math.abs(best[2])) best = [i, j, R[i][j]]; }));
         cmts.push(cm('info', `대각선은 각 변수의 분포(주황 실선 = 평균, 점선 = 평균 ± 1 표준편차 SD), 나머지 칸은 두 변수의 산점도와 최소제곱 적합선(Fit line)입니다.${o.g ? ' 적합선은 그룹 색별 실선이고, 점선은 전체입니다.' : ''} 가장 강한 관계는 ${E(vs[best[0]])} × ${E(vs[best[1]])} (r = ${F(best[2], 2)})입니다.`));
         if (vs.length > 2) { const hi = []; vs.forEach((a, i) => vs.forEach((b, j) => { if (j > i && Math.abs(R[i][j]) > .8) hi.push(`${a}–${b}`); })); if (hi.length) cmts.push(cm('warn', `|r| > 0.8인 쌍(${hi.map(E).join(', ')})은 회귀 모형에 함께 넣으면 다중공선성이 생길 수 있습니다.`)); }
-        return out(fig((W, H) => C.splom(W, H, { cols: colsV, names: vs, c, r: R, groups: o.g ? L : null }), 'tall sq', '산점도 행렬'));
+        return out(fig((W, H) => C.splom(W, H, { cols: colsV, names: vs, c, r: R, groups: o.g ? L : null, noPts: !ptsOn(o) }), 'tall sq', '산점도 행렬'));
       }
       if (t === 'parallel') {
         if (o.g) { const eta = vs.map((v, j) => { const gs = L.map((l, li) => colsV[j].filter((x, q) => c[q] === li)).filter(a => a.length > 1); const A = gs.length > 1 ? S.anova1(gs) : null; return [v, A ? A.eta2 : 0]; }).sort((a, b) => b[1] - a[1]); cmts.push(cm('info', `${E(o.g)} 집단이 가장 잘 갈라지는 축은 ${E(eta[0][0])} (η² = ${F(eta[0][1], 2)})이고, 가장 덜 갈라지는 축은 ${E(eta[eta.length - 1][0])}입니다.`)); }
@@ -5516,7 +5579,7 @@ const X = (() => {
         if (M.kind === 'quad') { const b = M.fit.b, Hs = [[2 * b[3], b[5]], [b[5], 2 * b[4]]], det = Hs[0][0] * Hs[1][1] - Hs[0][1] ** 2; const tp = det > 0 ? (Hs[0][0] < 0 ? '최대점이 있는 볼록한 언덕' : '최소점이 있는 오목한 그릇') : '말안장(한 방향은 오르고 다른 방향은 내림)'; const op = optimize(M, det > 0 && Hs[0][0] > 0 ? 'min' : 'max'); cmts.push(cm('good', `곡면 모양은 ${tp}입니다. 범위 안에서 ${det > 0 && Hs[0][0] > 0 ? '가장 낮은' : '가장 높은'} 예측값은 ${E(o.x)} = ${F(op.v[0], 2)}, ${E(o.y)} = ${F(op.v[1], 2)}일 때 ${F(op.y, 2)}입니다.`)); }
       } else cmts.push(cm('info', '점의 크기는 시점에서 가까울수록 큽니다. 회전·기울기 슬라이더로 돌려 보면 숨은 구조가 보입니다.'));
       const view = () => { const c = st.o[st.page]; return c && isFinite(c.yaw) ? c : o; }; /* 끌어서 회전한 값을 그릴 때마다 읽음 */
-      const h = fig((W, H) => C.p3d(W, H, { pts: t === 'surface' ? pts.map(p => ({ ...p, col: '#111' })) : pts, mesh, mono: !o.g, yaw: view().yaw, pitch: view().pitch, labels: [o.x, o.y, o.z] }), 'tall xl r3d" tabindex="0', '3D 그래프') + '<p class="hint">그래프나 왼쪽 위 회전 구를 마우스로 끌면 자유롭게 돌아갑니다 (좌우 = 회전, 위아래 = 기울기). 회전 구를 더블클릭하면 처음 시점으로, 그래프를 선택한 뒤 방향키로도 돌릴 수 있습니다. X·Y·Z 축 이름을 클릭하면 축 범위·눈금 간격·글자 크기·형식을 바꿀 수 있습니다.</p>';
+      const h = fig((W, H) => C.p3d(W, H, { pts: t === 'surface' ? pts.map(p => ({ ...p, col: '#111' })) : pts, mesh, mono: !o.g, noPts: !ptsOn(o), yaw: view().yaw, pitch: view().pitch, labels: [o.x, o.y, o.z] }), 'tall xl r3d" tabindex="0', '3D 그래프') + '<p class="hint">그래프나 왼쪽 위 회전 구를 마우스로 끌면 자유롭게 돌아갑니다 (좌우 = 회전, 위아래 = 기울기). 회전 구를 더블클릭하면 처음 시점으로, 그래프를 선택한 뒤 방향키로도 돌릴 수 있습니다. X·Y·Z 축 이름을 클릭하면 축 범위·눈금 간격·글자 크기·형식을 바꿀 수 있습니다.</p>';
       return out(h, M ? [{ t: '모형식', h: modelEq(M) }, { t: '적합 모형 계수', h: coefTable(M) }] : null);
     }
 
@@ -5529,7 +5592,7 @@ const X = (() => {
       let mx = [-Infinity, 0, 0]; Z.forEach((row, j) => row.forEach((z, i) => { if (z > mx[0]) mx = [z, xs[i], ys[j]]; }));
       cmts.push(cm('info', `색은 ${E(o.z)} 값(빨강 = 높음, 파랑 = 낮음), 선은 같은 값을 잇는 등고선입니다. ${E(o.z)}가 가장 높은 영역은 ${E(o.x)} ≈ ${F(mx[1], 2)}, ${E(o.y)} ≈ ${F(mx[2], 2)} 부근입니다 (${F(mx[0], 2)}).`));
       cmts.push(cm('good', o.gm === 'idw' ? '역거리 가중 보간은 데이터 점을 그대로 지나므로 점이 드문 영역은 믿기 어렵습니다. 매끄러운 경향을 보려면 2차 반응표면 방식을 고르세요.' : `2차 반응표면 R² = ${F(M.fit.r2, 3)}. 모형이 데이터를 ${M.fit.r2 > .7 ? '잘' : '어느 정도만'} 설명합니다.`));
-      return out(axw(fig((W, H) => C.contour(W, H, { xs, ys, Z, pts: rows.map(r => ({ x: r[o.x], y: r[o.y], t: `${o.z} ${r[o.z]}` })), xl: NB, yl: NB, zl: o.z, levels: 10, mark: { x: mx[1], y: mx[2] } }), 'tall', '등고선'), 'x', numC(), 'y', numC(), o), M ? { t: '반응표면 계수', h: coefTable(M) } : null);
+      return out(axw(fig((W, H) => C.contour(W, H, { xs, ys, Z, pts: rows.map(r => ({ x: r[o.x], y: r[o.y], t: `${o.z} ${r[o.z]}` })), xl: NB, yl: NB, zl: o.z, levels: 10, mark: { x: mx[1], y: mx[2] }, noPts: !ptsOn(o) }), 'tall', '등고선'), 'x', numC(), 'y', numC(), o), M ? { t: '반응표면 계수', h: coefTable(M) } : null);
     }
 
     if (t === 'ternary' || t === 'mprof') {
@@ -5575,11 +5638,11 @@ const X = (() => {
       }
       if (M.xs.length < 2) throw new Error('등고선 프로파일러는 X 요인이 2개 이상 필요합니다');
       const xs = lin(M.rng[0][0], M.rng[0][1], 30), ys = lin(M.rng[1][0], M.rng[1][1], 30), Z = ys.map(y => xs.map(x => { const v = cur.slice(); v[0] = x; v[1] = y; return M.pred(v); }));
-      let h = fig((W, H) => C.contour(W, H, { xs, ys, Z, xl: M.xs[0], yl: M.xs[1], zl: o.ry, levels: 10, lim: o.lim, limDir: o.limDir, mark: { x: cur[0], y: cur[1] }, pts: M.V.map((v, i) => ({ x: v[0], y: v[1], t: `${o.ry} ${M.Y[i]}` })) }), 'tall', '등고선 프로파일러');
+      let h = fig((W, H) => C.contour(W, H, { xs, ys, Z, xl: M.xs[0], yl: M.xs[1], zl: o.ry, levels: 10, lim: o.lim, limDir: o.limDir, mark: { x: cur[0], y: cur[1] }, noPts: !ptsOn(o), pts: M.V.map((v, i) => ({ x: v[0], y: v[1], t: `${o.ry} ${M.Y[i]}` })) }), 'tall', '등고선 프로파일러');
       if (isFinite(o.lim)) { const fl = Z.flat(), okc = fl.filter(z => o.limDir === 'below' ? z >= o.lim : z <= o.lim).length / fl.length; cmts.push(cm(okc > .5 ? 'info' : 'warn', `회색 영역은 ${E(o.ry)} ${o.limDir === 'below' ? '<' : '>'} ${o.lim}인 불만족 영역입니다. 현재 다른 요인 설정에서 ${E(M.xs[0])}–${E(M.xs[1])} 범위의 ${F(okc * 100, 0)}%가 규격을 만족합니다.`)); }
       else cmts.push(cm('info', '규격 한계를 입력하면 만족하지 못하는 영역이 회색으로 가려집니다.'));
       if (M.xs.length > 2) h += `<p class="hint">나머지 요인은 슬라이더 값(${M.xs.slice(2).map((c, i) => `${E(c)} = ${F(cur[i + 2], 2)}`).join(', ')})에 고정했습니다.</p>`;
-      return out(h + '<p class="hint">빨간 십자는 현재 설정, 흰 점은 실제 실험점입니다.</p>', [sensT, { t: '모형 계수', h: coefTable(M) }]);
+      return out(h + (ptsOn(o) ? '<p class="hint">빨간 십자는 현재 설정, 흰 점은 실제 실험점입니다.</p>' : '<p class="hint">빨간 십자는 현재 설정입니다. 실험점은 숨김 상태입니다 (데이터 점 → 표시).</p>'), [sensT, { t: '모형 계수', h: coefTable(M) }]);
     }
 
     if (t === 'run') {
@@ -7152,10 +7215,11 @@ const X = (() => {
   };
 
   /* ---------- 화면 조각 ---------- */
-  const rb = (act, icon, lab, id) => `<button type="button" class="rb" data-act="${act}" data-id="${id}" aria-label="${E(lab)}" title="${E(lab)}">${ic(icon)}</button>`;
-  SL.recNav = () => st.log.length ? `<ul class="recs" data-recs aria-label="저장된 분석 결과">${st.log.map(e => `<li class="ritem${e.id === st.rec ? ' on' : ''}" data-id="${e.id}"><button type="button" class="rnm" data-act="recOpen" data-id="${e.id}" title="${E(e.title)} · 끌어서 순서 이동, 더블클릭(F2) 이름 변경"${e.id === st.rec ? ' aria-current="true"' : ''}><span class="rtt">${E(e.title)}</span></button>${rb('recRen', 'edit', '이름 변경', e.id)}</li>`).join('')}</ul>` : '';
-  SL.recList = () => st.log.length ? `<p class="hint">항목을 누르면 저장한 결과가 열립니다. 끌어서 순서를 바꾸고(키보드는 Alt+↑↓), 연필 버튼이나 더블클릭으로 이름을 바꿉니다.</p><ul class="recl" data-recs>${st.log.map(e => `<li class="ritem" data-id="${e.id}"><span class="rgrip" aria-hidden="true">⠿</span><button type="button" class="rnm" data-act="recOpen" data-id="${e.id}"><span class="rtt">${E(e.title)}</span><small>${E(MOD[e.page] ? MOD[e.page].t : '')} · ${E(e.ds)} · ${when(e.time)}</small><small>${E(brief(e))}</small></button>${rb('recRen', 'edit', '이름 변경', e.id)}${rb('recDel', 'trash', '삭제', e.id)}</li>`).join('')}</ul>` : '<p class="empty">아직 저장한 결과가 없습니다. 각 분석 화면에서 <b>결과 저장</b>을 누르면 그때의 그래프와 표가 여기에 모입니다.</p>';
-  SL.recView = e => `<div class="rvh ritem" data-id="${e.id}"><button type="button" class="btn ghost sm" data-act="recBack">← 의사결정</button><h2 class="rvt"><span class="rtt">${E(e.title)}</span></h2>${rb('recRen', 'edit', '이름 변경', e.id)}${rb('recDel', 'trash', '삭제', e.id)}<p>${E(MOD[e.page] ? MOD[e.page].full || MOD[e.page].t : '')} · ${E(e.ds)} (${e.rows.toLocaleString()}행) · ${when(e.time)}에 저장한 화면</p></div><div class="rview">${e.html}</div>`;
+  const CAM = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+  const rb = (act, icon, lab, id) => `<button type="button" class="rb${icon === CAM ? ' rcap' : ''}" data-act="${act}" data-id="${id}" aria-label="${E(lab)}" title="${E(lab)}">${icon[0] === '<' ? icon : ic(icon)}</button>`, capB = id => rb('recCap', CAM, '캡쳐 (이미지로 저장 · 복사)', id);
+  SL.recNav = () => st.log.length ? `<ul class="recs" data-recs aria-label="저장된 분석 결과">${st.log.map(e => `<li class="ritem${e.id === st.rec ? ' on' : ''}" data-id="${e.id}"><button type="button" class="rnm" data-act="recOpen" data-id="${e.id}" title="${E(e.title)} · 끌어서 순서 이동, 더블클릭(F2) 이름 변경"${e.id === st.rec ? ' aria-current="true"' : ''}><span class="rtt">${E(e.title)}</span></button>${rb('recRen', 'edit', '이름 변경', e.id)}${capB(e.id)}</li>`).join('')}</ul>` : '';
+  SL.recList = () => st.log.length ? `<p class="hint">항목을 누르면 저장한 결과가 열립니다. 끌어서 순서를 바꾸고(키보드는 Alt+↑↓), 연필 버튼이나 더블클릭으로 이름을 바꿉니다. 오른쪽 카메라 버튼은 결과를 이미지(PNG)로 캡쳐합니다.</p><ul class="recl" data-recs>${st.log.map(e => `<li class="ritem" data-id="${e.id}"><span class="rgrip" aria-hidden="true">⠿</span><button type="button" class="rnm" data-act="recOpen" data-id="${e.id}"><span class="rtt">${E(e.title)}</span><small>${E(MOD[e.page] ? MOD[e.page].t : '')} · ${E(e.ds)} · ${when(e.time)}</small><small>${E(brief(e))}</small></button>${rb('recRen', 'edit', '이름 변경', e.id)}${rb('recDel', 'trash', '삭제', e.id)}${capB(e.id)}</li>`).join('')}</ul>` : '<p class="empty">아직 저장한 결과가 없습니다. 각 분석 화면에서 <b>결과 저장</b>을 누르면 그때의 그래프와 표가 여기에 모입니다.</p>';
+  SL.recView = e => `<div class="rvh ritem" data-id="${e.id}"><button type="button" class="btn ghost sm" data-act="recBack">← 의사결정</button><h2 class="rvt"><span class="rtt">${E(e.title)}</span></h2>${rb('recRen', 'edit', '이름 변경', e.id)}${rb('recDel', 'trash', '삭제', e.id)}${capB(e.id)}<p>${E(MOD[e.page] ? MOD[e.page].full || MOD[e.page].t : '')} · ${E(e.ds)} (${e.rows.toLocaleString()}행) · ${when(e.time)}에 저장한 화면</p></div><div class="rview">${e.html}</div>`;
 
   /* ---------- 동작 ---------- */
   const show = id => { st.rec = id; rerun(); const o = document.getElementById('out'); if (o) o.scrollTop = 0; };
@@ -7170,6 +7234,164 @@ const X = (() => {
     inp.addEventListener('keydown', k => { k.stopPropagation(); if (k.isComposing) return; if (k.key === 'Enter') end(true); else if (k.key === 'Escape') end(false); });
     inp.addEventListener('blur', () => end(true));
   }
+  /* ---------- 캡쳐: 저장한 결과(제목 · 그래프 · 표 · 해석 코멘트)를 PNG 이미지로 ---------- */
+  const NS = 'http://www.w3.org/1999/xhtml';
+  let capURL = null, capBlob = null;
+  function capNode(e, W) {
+    const R = document.documentElement, dark = R.dataset.theme ? R.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const d = document.createElementNS(NS, 'div'); d.className = 'pout capw';
+    d.style.cssText = `${R.style.cssText};${document.body.style.cssText};color-scheme:${dark ? 'dark' : 'light'};width:${W}px;padding:24px 28px 18px;overflow:visible;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5`;
+    const pg = MOD[e.page] ? MOD[e.page].full || MOD[e.page].t : '';
+    d.innerHTML = `<div class="caph"><h2>${E(e.title)}</h2><p>${E(pg)} · ${E(e.ds)} (${e.rows.toLocaleString()}행) · ${when(e.time)} 저장</p></div><div class="rview">${e.html}</div>${(e.cmts || []).length ? `<div class="capc"><h3>해석 코멘트</h3><ul>${e.cmts.map(c => `<li class="cc-${c.kind}">${c.txt}</li>`).join('')}</ul></div>` : ''}<p class="capf">StatLab · ${new Date().toLocaleString('ko-KR')} 캡쳐</p>`;
+    return d;
+  }
+  /* 화면에 실제로 배치된 그대로(위치·글꼴·색) 캔버스에 직접 그린다.
+     SVG 이미지(foreignObject)로 감싸면 웹 글꼴을 쓸 수 없어 글자 폭·줄바꿈이 달라지고 그림이 깨지므로 쓰지 않는다. */
+  const pxv = v => parseFloat(v) || 0, shown = c => !!c && c !== 'none' && c !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(c) && !/^url\(/.test(c);
+  const fontOf = s => `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+  const lsp = (cx, s) => { if ('letterSpacing' in cx) cx.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing; };
+  const baseY = (cx, str, top, h) => { const m = cx.measureText(str), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent; return a ? top + (h - a - d) / 2 + a : top + h * .8; };
+  const dash = (cx, b) => cx.setLineDash(b.st === 'dashed' ? [b.w * 3, b.w * 2] : b.st === 'dotted' ? [b.w, b.w] : []);
+  function box(cx, s, r) {
+    if (r.width <= 0 || r.height <= 0) return;
+    const m = Math.min(r.width, r.height) / 2, rr = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(k => { const v = s[`border${k}Radius`].split(' ')[0]; return Math.min(m, v.endsWith('%') ? pxv(v) / 100 * 2 * m : pxv(v)); }), round = rr.some(v => v > 0);
+    const path = (x, y, w, h, k = 0) => { cx.beginPath(); if (round && cx.roundRect) cx.roundRect(x, y, w, h, rr.map(v => Math.max(0, v - k))); else cx.rect(x, y, w, h); };
+    if (shown(s.backgroundColor)) { path(r.left, r.top, r.width, r.height); cx.fillStyle = s.backgroundColor; cx.fill(); }
+    const B = ['Top', 'Right', 'Bottom', 'Left'].map(k => { const b = { w: pxv(s[`border${k}Width`]), st: s[`border${k}Style`], c: s[`border${k}Color`] }; b.on = b.w > 0 && b.st !== 'none' && b.st !== 'hidden' && shown(b.c); return b; });
+    if (!B.some(b => b.on)) return;
+    if (round && B.every(b => b.on && b.w === B[0].w && b.c === B[0].c && b.st === B[0].st)) { const w = B[0].w; path(r.left + w / 2, r.top + w / 2, r.width - w, r.height - w, w / 2); cx.lineWidth = w; cx.strokeStyle = B[0].c; dash(cx, B[0]); cx.stroke(); cx.setLineDash([]); return; }
+    const L = r.left, T = r.top, Rr = r.right, Bt = r.bottom, h = i => B[i].w / 2;
+    [[L, T + h(0), Rr, T + h(0)], [Rr - h(1), T, Rr - h(1), Bt], [L, Bt - h(2), Rr, Bt - h(2)], [L + h(3), T, L + h(3), Bt]].forEach((q, i) => { const b = B[i]; if (!b.on) return; cx.beginPath(); cx.moveTo(q[0], q[1]); cx.lineTo(q[2], q[3]); cx.lineWidth = b.w; cx.strokeStyle = b.c; dash(cx, b); cx.stroke(); cx.setLineDash([]); });
+  }
+  /* 글자: 글자마다 화면 위치를 재서 줄·단어 단위로 같은 자리에 쓴다 */
+  function txt(n, cx, s) {
+    const str = n.data; if (!str.trim() || !shown(s.color)) return;
+    cx.font = fontOf(s); lsp(cx, s); cx.fillStyle = s.color; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
+    const up = s.textTransform === 'uppercase' ? c => c.toUpperCase() : s.textTransform === 'lowercase' ? c => c.toLowerCase() : c => c;
+    const rg = document.createRange(); let run = '', x = 0, t = 0, h = 0;
+    const flush = () => { if (run) cx.fillText(run, x, baseY(cx, run, t, h)); run = ''; };
+    for (let i = 0; i < str.length;) {
+      const j = i + (str.codePointAt(i) > 0xffff ? 2 : 1), ch = str.slice(i, j);
+      if (/\s/.test(ch)) { flush(); i = j; continue; }
+      rg.setStart(n, i); rg.setEnd(n, j); const rc = rg.getClientRects()[0];
+      if (!rc || !rc.width) { flush(); i = j; continue; }
+      if (run && Math.abs(rc.top - t) > 1) flush();
+      if (!run) { x = rc.left; t = rc.top; h = rc.height; }
+      run += up(ch); i = j;
+    }
+    flush();
+  }
+  function mark(el, cx, s) {
+    const lt = s.listStyleType, idx = [...el.parentNode.children].filter(c => c.tagName === 'LI').indexOf(el) + 1;
+    const str = lt === 'disc' ? '• ' : lt === 'circle' ? '◦ ' : lt === 'square' ? '▪ ' : lt === 'decimal' ? idx + '. ' : null; if (!str) return;
+    const rg = document.createRange(); rg.selectNodeContents(el); const r0 = [...rg.getClientRects()].find(r => r.width), b = el.getBoundingClientRect(); if (!r0) return;
+    const ms = getComputedStyle(el, '::marker');
+    cx.font = fontOf(s); lsp(cx, s); cx.fillStyle = shown(ms.color) ? ms.color : s.color; cx.textAlign = 'right'; cx.textBaseline = 'alphabetic';
+    cx.fillText(str, b.left, baseY(cx, str, r0.top, r0.height)); cx.textAlign = 'left';
+  }
+  const SVGP = ['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'opacity', 'display', 'visibility', 'stop-color', 'stop-opacity', 'marker-start', 'marker-mid', 'marker-end', 'paint-order', 'shape-rendering', 'vector-effect', 'clip-path', 'mask', 'mix-blend-mode'];
+  /* SVG 그래프: 도형은 계산된 스타일을 박아 넣은 사본을 그림으로 그리고, 글자는 위치를 재서 캔버스에 직접 쓴다 */
+  async function paintSvg(svg, cx, P) {
+    const r = svg.getBoundingClientRect(); if (r.width <= 0 || r.height <= 0) return;
+    const cl = svg.cloneNode(true), A = [...svg.querySelectorAll('*')], C = [...cl.querySelectorAll('*')], texts = [];
+    A.forEach((el, i) => {
+      const c = C[i], tg = el.tagName.toLowerCase();
+      if (tg === 'text') { texts.push(el); c.remove(); return; }
+      if (tg === 'title' || tg === 'desc' || tg === 'foreignobject' || tg === 'script') { c.remove(); return; }
+      const s = getComputedStyle(el); let css = '';
+      for (const p of SVGP) { const v = s.getPropertyValue(p); if (v) css += `${p}:${v};`; }
+      c.setAttribute('style', css); c.removeAttribute('class');
+    });
+    cl.removeAttribute('class'); cl.setAttribute('style', `overflow:${getComputedStyle(svg).overflow === 'visible' ? 'visible' : 'hidden'}`);
+    cl.setAttribute('width', r.width); cl.setAttribute('height', r.height); cl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const img = new Image();
+    try {
+      await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cl)); });
+      cx.drawImage(img, r.left, r.top, r.width, r.height);
+    } catch (x) { /* 도형을 못 그려도 글자는 계속 */ }
+    for (const t of texts) {
+      const ts = getComputedStyle(t); if (ts.display === 'none' || ts.visibility === 'hidden') continue;
+      const br = t.getBoundingClientRect(); if (!br.width && !br.height) continue;
+      let N = 0; try { N = t.getNumberOfChars(); } catch (x) { } if (!N) continue;
+      const M = t.getScreenCTM(); if (!M) continue;
+      let op = 1; for (let p = t; p && p !== svg; p = p.parentNode) op *= +getComputedStyle(p).opacity;
+      /* 공백 접기(SVG 기본 규칙)로 글자 번호를 맞춘다 */
+      const units = []; let k = 0, prevSp = true;
+      const walk = nd => { for (const c of nd.childNodes) { if (c.nodeType === 3) { const s = getComputedStyle(c.parentNode); let w = '', w0 = -1; for (const ch0 of c.data) { if (ch0 === '\n' || ch0 === '\r') continue; const ch = ch0 === '\t' ? ' ' : ch0; if (ch === ' ' && prevSp) continue; prevSp = ch === ' '; if (ch === ' ') { if (w) units.push({ w, k: w0, s }); w = ''; } else { if (!w) w0 = k; w += ch; } k += ch.length; } if (w) units.push({ w, k: w0, s }); } else if (c.nodeType === 1 && c.tagName.toLowerCase() !== 'title') walk(c); } };
+      walk(t);
+      if (k - (prevSp ? 1 : 0) !== N) { units.length = 0; units.push({ w: t.textContent.trim(), k: 0, s: ts }); }
+      cx.save();
+      cx.setTransform(P.sc * M.a, P.sc * M.b, P.sc * M.c, P.sc * M.d, P.sc * (M.e - P.ox), P.sc * (M.f - P.oy));
+      for (const u of units) {
+        let ex; try { ex = t.getExtentOfChar(u.k); } catch (x) { continue; }
+        const s = u.s; cx.font = fontOf(s); lsp(cx, s); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
+        const y = baseY(cx, u.w, ex.y, ex.height), fo = op * +s.fillOpacity, so = op * +s.strokeOpacity;
+        const fillIt = () => { if (shown(s.fill)) { cx.globalAlpha = P.a * fo; cx.fillStyle = s.fill; cx.fillText(u.w, ex.x, y); } };
+        const strokeIt = () => { const lw = pxv(s.strokeWidth); if (shown(s.stroke) && lw > 0) { cx.globalAlpha = P.a * so; cx.strokeStyle = s.stroke; cx.lineWidth = lw; cx.lineJoin = s.strokeLinejoin || 'round'; cx.strokeText(u.w, ex.x, y); } };
+        if (/^stroke/.test(s.paintOrder)) { strokeIt(); fillIt(); } else { fillIt(); strokeIt(); }
+      }
+      cx.restore();
+    }
+  }
+  async function paintEl(el, cx, P) {
+    const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') return;
+    const op = +s.opacity; if (op <= 0) return;
+    cx.save(); const a0 = P.a; P.a = a0 * op; cx.globalAlpha = P.a;
+    try {
+      if (el.tagName.toLowerCase() === 'svg') { await paintSvg(el, cx, P); return; }
+      if (s.display !== 'contents') {
+        const rs = s.display === 'inline' ? [...el.getClientRects()] : [el.getBoundingClientRect()];
+        rs.forEach(r => box(cx, s, r));
+        if (el.tagName === 'IMG' && el.complete && el.naturalWidth) try { const r = rs[0]; cx.drawImage(el, r.left, r.top, r.width, r.height); } catch (x) { }
+        if (s.display === 'list-item' && s.listStyleType !== 'none') mark(el, cx, s);
+        if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const r = rs[0]; if (r) { cx.beginPath(); cx.rect(r.left, r.top, r.width, r.height); cx.clip(); } }
+      }
+      for (const c of el.childNodes) { if (c.nodeType === 3) txt(c, cx, s); else if (c.nodeType === 1) await paintEl(c, cx, P); }
+    } finally { cx.restore(); P.a = a0; }
+  }
+  async function capture(e) {
+    const out = document.getElementById('out'), W = Math.round(Math.max(720, Math.min(1400, out ? out.clientWidth : 1000)));
+    const node = capNode(e, W), host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:-100000px;top:0;pointer-events:none'; host.appendChild(node); document.body.appendChild(host);
+    try {
+      node.getBoundingClientRect();
+      /* 화면에 쓰인 웹 글꼴(한글 조각 포함)을 다 받은 뒤에 그린다 */
+      if (document.fonts) { await document.fonts.ready; await new Promise(r => setTimeout(r, 60)); await document.fonts.ready; }
+      const o = node.getBoundingClientRect(), H = Math.ceil(o.height);
+      const sc = Math.max(1, Math.min(2, 16000 / H, 16000 / W)), cv = document.createElement('canvas'); cv.width = Math.round(W * sc); cv.height = Math.round(H * sc);
+      const cx = cv.getContext('2d'), P = { sc, ox: o.left, oy: o.top, a: 1 };
+      cx.setTransform(sc, 0, 0, sc, -o.left * sc, -o.top * sc);
+      await paintEl(node, cx, P);
+      return { blob: await new Promise((ok, no) => { try { cv.toBlob(b => b ? ok(b) : no(new Error('이미지를 만들지 못했습니다')), 'image/png'); } catch (x) { no(x); } }), W, H };
+    } finally { host.remove(); }
+  }
+  /* 파일 저장: claude.ai 안에서는 브라우저 다운로드가 막혀 있어 플랫폼의 저장(downloads) 기능을 쓴다 */
+  let dlP = null;
+  const dlGet = () => dlP || (dlP = window.claude && typeof window.claude.use === 'function' ? Promise.resolve().then(() => window.claude.use('downloads')).catch(() => null) : Promise.resolve(null));
+  setTimeout(dlGet, 0);
+  const fname = e => `StatLab_${e.title.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60)}_${new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '_')}.png`;
+  async function capOpen(id) {
+    const e = get(id); if (!e) return;
+    toast('캡쳐하는 중…');
+    let r; try { r = await capture(e); } catch (x) { console.error(x); toast('캡쳐하지 못했습니다: ' + x.message); return; }
+    if (capURL) URL.revokeObjectURL(capURL); capBlob = r.blob; capURL = URL.createObjectURL(r.blob);
+    SL.modal(`<div class="capdlg"><p class="hint">${E(e.title)} · ${r.W} × ${r.H}px (PNG, ${Math.max(1, Math.round(r.blob.size / 1024)).toLocaleString()} KB)</p><div class="capv"><img src="${capURL}" alt="${E(e.title)} 캡쳐 이미지"></div><div class="zfoot"><span class="sp"></span><button class="btn ghost" data-act="capCopy">${ic('copy')}클립보드에 복사</button><button class="btn pri" data-act="capSave" data-id="${e.id}">${ic('save')}PNG로 저장</button></div></div>`, { title: '결과 캡쳐', wide: true });
+  }
+  Object.assign(ACT, {
+    recCap: a => capOpen(a.dataset.id),
+    capSave: async a => {
+      const e = get(a.dataset.id); if (!capBlob || !e) return; const fn = fname(e);
+      if (window.claude) {
+        const dl = await Promise.race([dlGet(), new Promise(r => setTimeout(() => r(null), 5000))]);
+        if (!dl) { toast('이 화면에서는 파일 저장을 쓸 수 없습니다. 미리보기 이미지를 오른쪽 클릭해 "이미지를 다른 이름으로 저장"하거나 클립보드에 복사하세요'); return; }
+        try { const r = await dl.save({ filename: fn, data: capBlob }); toast(r && r.status === 'delivered' ? '이미지를 보냈습니다' : 'PNG 파일로 저장했습니다'); }
+        catch (x) { const c = x && x.code; toast(c === 'declined' ? '저장을 취소했습니다' : c === 'rate_limited' ? '잠시 뒤에 다시 눌러 주세요' : '파일로 저장하지 못했습니다. 미리보기 이미지를 오른쪽 클릭해 저장하거나 클립보드에 복사하세요'); }
+        return;
+      }
+      const l = document.createElement('a'); l.href = capURL; l.download = fn; document.body.appendChild(l); l.click(); l.remove(); toast('PNG 파일로 저장했습니다');
+    },
+    capCopy: async () => { if (!capBlob) return; try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': capBlob })]); toast('클립보드에 이미지를 복사했습니다'); } catch (x) { toast('이 브라우저에서는 복사할 수 없습니다. PNG로 저장을 이용하세요'); } }
+  });
   Object.assign(ACT, {
     ob: a => { if (st.page === 'decision' && st.rec) { st.rec = null; rerun(); } ob0(a); },
     recOpen: a => show(a.dataset.id),
@@ -7216,6 +7438,39 @@ const X = (() => {
     const li = e.detail === 2 && e.target.closest && e.target.closest('#pnav .ritem, .rvh');
     if (li && !e.target.closest('.rb, .btn, .rin')) { e.preventDefault(); e.stopPropagation(); rename(li); }
   }, true);
+})();
+</script>
+<script>
+/* brand.js — 위쪽 고정바의 제목(StatLab)을 사용자가 바꾸기: 연필 버튼 → 입력 창, 이 브라우저(localStorage)에 저장 */
+(() => {
+  'use strict';
+  const { ACT, E, toast } = SL, KEY = 'statlab.brand', DEF = 'StatLab', MAX = 24;
+  const get = () => { try { const v = localStorage.getItem(KEY); return v && v.trim() ? v.trim().slice(0, MAX) : DEF; } catch (e) { return DEF; } };
+  let cur = get();
+  function apply(name) {
+    const b = document.getElementById('brandName'); if (b) { b.textContent = name; b.title = name; }
+    const a = b && b.closest('a'); if (a) a.setAttribute('aria-label', `${name} 홈`);
+    const t = document.getElementById('tbar'); if (t) { t.setAttribute('aria-label', `${name} 바 접기`); t.title = `${name} 바 접기`; }
+    const s = document.getElementById('tbshow'); if (s) { const svg = s.querySelector('svg'); const lab = name === DEF ? `${name} 통계 분석` : name; s.textContent = lab; if (svg) s.prepend(svg); s.setAttribute('aria-label', `${lab} 바 펼치기`); s.title = `${name} 바 펼치기`; }
+  }
+  function save(name) { cur = name; try { if (name === DEF) localStorage.removeItem(KEY); else localStorage.setItem(KEY, name); } catch (e) { toast('이 브라우저에는 저장할 수 없어 이번 방문에만 적용됩니다'); } apply(name); }
+  Object.assign(ACT, {
+    brandEdit: () => {
+      const w = SL.modal(`<div class="brdlg"><label class="fld wide"><span>위쪽 바에 보일 제목 (최대 ${MAX}자)</span><input type="text" id="brIn" value="${E(cur)}" maxlength="${MAX}" spellcheck="false" autocomplete="off" autofocus></label><p class="hint">이 브라우저에만 저장됩니다. 비워 두거나 기본값을 누르면 ${DEF}로 돌아갑니다.</p><p class="err" id="brErr" role="alert" hidden></p><div class="zfoot"><button class="btn ghost" data-act="brandReset">기본값 (${DEF})</button><span class="sp"></span><button class="btn ghost" data-act="mclose">취소</button><button class="btn pri" data-act="brandOk">확인</button></div></div>`, { title: '제목 바꾸기' });
+      const inp = w.querySelector('#brIn');
+      inp.addEventListener('input', () => { const b = document.getElementById('brandName'); if (b) b.textContent = inp.value.trim() || DEF; });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ACT.brandOk(); } });
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
+      w.querySelector('.mbox').style.width = 'min(440px, 100%)';
+      SL.brandPrev = cur;
+    },
+    brandOk: () => { const inp = document.getElementById('brIn'); if (!inp) return; const v = inp.value.replace(/\s+/g, ' ').trim().slice(0, MAX) || DEF; save(v); SL.closeModal(true); toast(`제목을 '${v}'(으)로 바꿨습니다`); },
+    brandReset: () => { save(DEF); SL.closeModal(true); toast(`제목을 기본값 ${DEF}로 되돌렸습니다`); }
+  });
+  /* 취소 · 바깥 클릭 · Esc로 닫으면 미리보기 되돌림 */
+  const mo = new MutationObserver(() => { if (!document.getElementById('brIn')) { const b = document.getElementById('brandName'); if (b && b.textContent !== cur) apply(cur); } });
+  mo.observe(document.body, { childList: true });
+  apply(cur);
 })();
 </script>
 <script>
